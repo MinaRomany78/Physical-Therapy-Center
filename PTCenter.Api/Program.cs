@@ -2,9 +2,18 @@ using PTCenter.Api;
 using PTCenter.Application;
 using PTCenter.Infrastructure;
 using Scalar.AspNetCore;
+using PTCenter.Api.Realtime;
+using PTCenter.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSignalR();
+builder.Services.AddSingleton<ClinicConnections>();
+builder.Services.AddSingleton<ClinicChangeDispatcher>();
+builder.Services.AddSingleton<ICommittedClinicChangeSink>(services => services.GetRequiredService<ClinicChangeDispatcher>());
+builder.Services.AddHostedService(services => services.GetRequiredService<ClinicChangeDispatcher>());
+// Browser WebSocket and SSE clients use a query-string bearer token on this endpoint.
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 
 // Add services to the container.
 builder.Services
@@ -46,6 +55,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHub<ClinicChangesHub>("/api/realtime", options => options.CloseOnAuthenticationExpiration = true);
 
 app.Run();
 

@@ -57,7 +57,14 @@ public static class InfrastructureExtensions
 
         private IServiceCollection AddDataBaseConfiguration(IConfiguration configuration)
         {
-            services.AddDbContext<ApplicationDbContext>(x => x.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
+            services.AddSingleton<ClinicTransactionObserver>();
+            services.AddSingleton<ClinicSaveObserver>();
+            services.AddDbContext<ApplicationDbContext>((provider, options) =>
+            {
+                options.UseSqlServer(configuration.GetConnectionString("DefaultConnection"));
+                if (provider.GetService<ICommittedClinicChangeSink>() is not null)
+                    options.AddInterceptors(provider.GetRequiredService<ClinicSaveObserver>(), provider.GetRequiredService<ClinicTransactionObserver>());
+            });
             
             return services;
         }
@@ -86,7 +93,12 @@ public static class InfrastructureExtensions
                 })
                 .AddJwtBearer(o =>
                 {
-                    o.Events = new JwtBearerEvents { OnTokenValidated = async validation => {
+                    o.Events = new JwtBearerEvents { OnMessageReceived = message => {
+                        if (message.HttpContext.Request.Path.Equals("/api/realtime") &&
+                            message.HttpContext.Request.Query.TryGetValue("access_token", out var token) && token.Count == 1)
+                            message.Token = token[0];
+                        return Task.CompletedTask;
+                    }, OnTokenValidated = async validation => {
                         var db = validation.HttpContext.RequestServices.GetRequiredService<ApplicationDbContext>();
                         var id = validation.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
                         var user = await db.Users.AsNoTracking().SingleOrDefaultAsync(u => u.Id == id);
