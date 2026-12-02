@@ -152,7 +152,11 @@ public partial class BookingService
             PreviousRoomId=appointment.RoomId,PreviousRoomName=appointment.Room?.Name??"",NewStart=request.StartTime.UtcDateTime,NewEnd=request.StartTime.UtcDateTime+(appointment.EndTime-appointment.StartTime),NewRoomId=request.RoomId,NewRoomName=newRoom.Name,ClinicianId=clinician,Reason=request.Reason?.Trim()};
         appointment.StartTime=change.NewStart;appointment.EndTime=change.NewEnd;appointment.RoomId=change.NewRoomId;appointment.UpdatedBy=actor;
         if(appointment.TreatmentPlanSession!=null){appointment.TreatmentPlanSession.SessionDate=change.NewStart;appointment.TreatmentPlanSession.UpdatedBy=actor;}
-        db.AppointmentScheduleChanges.Add(change);await db.SaveChangesAsync();await transaction.CommitAsync();return Receipt(change);
+        db.AppointmentScheduleChanges.Add(change);
+        await db.SaveChangesAsync();
+        await new InboxWriter(db).AppointmentAsync(appointment, InboxKind.AppointmentChanged, $"schedule-audit:{change.Id}", actor);
+        await transaction.CommitAsync();
+        return Receipt(change);
     }
     public async Task<RescheduleSessionReceipt> RescheduleReceiptAsync(int id,string key,string actor)
     {

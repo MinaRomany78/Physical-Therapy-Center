@@ -6,6 +6,8 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
+using Microsoft.AspNetCore.DataProtection.Repositories;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -13,6 +15,9 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Logging;
+using System.Collections.Concurrent;
+using System.Xml.Linq;
 using Microsoft.IdentityModel.Tokens;
 using PTCenter.Application.Contracts.Bookings;
 using PTCenter.Domain.Entities;
@@ -24,17 +29,26 @@ namespace PTCenter.Tests;
 
 public sealed class BookingTestHost : WebApplicationFactory<Program>
 {
+    private sealed class TestKeys : IXmlRepository
+    {
+        private readonly ConcurrentQueue<XElement> keys = new();
+        public IReadOnlyCollection<XElement> GetAllElements() => keys.ToArray();
+        public void StoreElement(XElement element, string friendlyName) => keys.Enqueue(new XElement(element));
+    }
+
     internal const string Key = "Local-test-key-only-never-valid-in-production-123456789";
     public TestClinicClock Clock { get; } = new(new DateTimeOffset(2030, 2, 4, 10, 0, 0, TimeSpan.Zero));
     private readonly string databasePath = Path.Combine(Path.GetTempPath(), $"ptcenter-booking-tests-{Guid.NewGuid():N}.db");
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
+        builder.ConfigureLogging(logging => logging.ClearProviders().AddConsole());
         builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(new Dictionary<string, string?> {
             ["Jwt:Issuer"] = "ptcenter-local-tests", ["Jwt:Audience"] = "ptcenter-local-tests", ["Jwt:Key"] = Key, ["Jwt:ExpiryYears"] = "1",
             ["Logging:LogLevel:Default"] = "Warning"
         }));
         builder.ConfigureServices(services => {
+            services.Configure<KeyManagementOptions>(options => options.XmlRepository = new TestKeys());
             services.RemoveAll<TimeProvider>();
             services.AddSingleton<TimeProvider>(Clock);
             services.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options => {
@@ -47,7 +61,9 @@ public sealed class BookingTestHost : WebApplicationFactory<Program>
             services.RemoveAll<ApplicationDbContext>();
             services.RemoveAll<DbContextOptions<ApplicationDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<ApplicationDbContext>>();
-            services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(new SqliteConnectionStringBuilder { DataSource=databasePath, DefaultTimeout=15, Pooling=false, ForeignKeys=true }.ToString()));
+            services.AddDbContext<ApplicationDbContext>((provider, options) => options
+                .UseSqlite(new SqliteConnectionStringBuilder { DataSource=databasePath, DefaultTimeout=15, Pooling=false, ForeignKeys=true }.ToString())
+                .AddInterceptors(provider.GetRequiredService<ClinicSaveObserver>(), provider.GetRequiredService<ClinicTransactionObserver>()));
         });
     }
     internal async Task<string> TokenAsync(string role)

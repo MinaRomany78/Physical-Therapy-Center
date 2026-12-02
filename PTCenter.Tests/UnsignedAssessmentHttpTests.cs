@@ -3,7 +3,9 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using PTCenter.Api.Controllers;
 using PTCenter.Application.Contracts.Bookings;
+using PTCenter.Domain.Entities;
 using PTCenter.Domain.Entities.Enums;
 using PTCenter.Infrastructure.Persistence;
 using PTCenter.Infrastructure.Services;
@@ -25,6 +27,8 @@ public class UnsignedAssessmentHttpTests
         using var s=host.CreateClient(new(){BaseAddress=new("https://localhost")});await DoctorWorkspaceFixture.LoginAsync(s,"clinical.senior");
         var draft=new CompleteAssessmentRequest{AppointmentId=id,Diagnosis="Saved unsigned diagnosis",DoctorId=doctor,NumberOfSessions=0,FrequencyPerWeek=0,TreatmentType="Physio",Exercises="Draft exercise\nSecond line"};
         Assert.Equal(HttpStatusCode.OK,(await s.PutAsJsonAsync("/api/Bookings/assessments/draft",draft)).StatusCode);
+        Assert.DoesNotContain((await r.GetFromJsonAsync<InboxPage>("/api/notifications"))!.Items, n => n.Kind == InboxKind.PlanReady);
+        Assert.Single((await s.GetFromJsonAsync<InboxPage>("/api/notifications"))!.Items, n => n.Kind == InboxKind.AssessmentArrived);
         Assert.Equal(HttpStatusCode.OK,(await r.PutAsJsonAsync($"/api/Receptionist/appointments/{id}/status",AppointmentStatus.Completed)).StatusCode);
         using(var scope=host.Services.CreateScope()){var db=scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();Assert.NotNull((await db.Appointments.SingleAsync(a=>a.Id==id)).ActualCheckOut);Assert.Null((await db.Assessments.SingleAsync(a=>a.AppointmentId==id)).CompletedAt);Assert.Null((await db.Invoices.SingleAsync(i=>i.AppointmentId==id)).DeliveredAt);Assert.False(await db.TreatmentPlans.AnyAsync(p=>p.Assessment.PatientId==pid));}
         var tasks=await s.GetAsync("/api/Bookings/assessments/tasks");Assert.Equal(HttpStatusCode.OK,tasks.StatusCode);Assert.Contains((await tasks.Content.ReadFromJsonAsync<JsonElement>()).EnumerateArray(),a=>a.GetProperty("id").GetInt32()==id && a.GetProperty("actualCheckOut").ValueKind==JsonValueKind.String);
@@ -39,6 +43,10 @@ public class UnsignedAssessmentHttpTests
         Assert.DoesNotContain((await s.GetFromJsonAsync<JsonElement>("/api/Bookings/assessments/tasks")).EnumerateArray(),a=>a.GetProperty("id").GetInt32()==id);
         var context=await r.GetFromJsonAsync<JsonElement>($"/api/Bookings/patients/{pid}");
         var plan=context.GetProperty("plans").EnumerateArray().Single();
+        var ready = Assert.Single((await r.GetFromJsonAsync<InboxPage>("/api/notifications"))!.Items, n => n.Kind == InboxKind.PlanReady);
+        var target = await r.GetFromJsonAsync<InboxTarget>($"/api/notifications/{ready.Id}/target");
+        Assert.Equal(pid, target!.PatientId);
+        Assert.Equal(plan.GetProperty("id").GetInt32(), target.PlanId);
         Assert.Equal(2,plan.GetProperty("frequencyPerWeek").GetInt32());
         Assert.Empty(plan.GetProperty("bookedStartsAt").EnumerateArray());
         using(var scope=host.Services.CreateScope()){var db=scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();Assert.NotNull((await db.Invoices.SingleAsync(i=>i.AppointmentId==id)).DeliveredAt);Assert.Single(await db.TreatmentPlans.Where(p=>p.Assessment.PatientId==pid).ToListAsync());Assert.Empty(await db.Payments.ToListAsync());Assert.Single(await db.Invoices.ToListAsync());}

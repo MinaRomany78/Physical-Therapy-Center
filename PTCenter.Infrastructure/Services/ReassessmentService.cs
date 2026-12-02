@@ -15,14 +15,9 @@ public class ReassessmentService(ApplicationDbContext db, BookingService booking
     private static string Hash(object value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(value))));
     public async Task<List<ReassessmentView>> ListAsync(string actor, bool staff, bool senior = false, int? planId = null, int? requestId = null, bool includeHistory = false)
     {
-        var query = db.ReassessmentRequests.AsNoTracking();
+        var query = VisibleRequests(actor, staff, senior);
         if (requestId != null) query = query.Where(r => r.Id == requestId);
         if (planId != null) query = query.Where(r => r.TreatmentPlanId == planId);
-        if (!staff)
-        {
-            if (senior) query = query.Where(r => r.ReviewingSeniorId == actor || r.State == "Requested" && db.Patients.Any(p => p.Id == r.PatientId && db.Users.Any(u => u.Id == actor && u.Gender == p.ApplicationUser.Gender)));
-            else query = query.Where(r => db.TreatmentPlans.Any(p => p.Id == r.TreatmentPlanId && p.DoctorId == actor) || db.Appointments.Any(a => a.DoctorId == actor && a.TreatmentPlanSession != null && a.TreatmentPlanSession.TreatmentPlanId == r.TreatmentPlanId));
-        }
         var records = await query.OrderByDescending(r => r.RequestedAt).ToListAsync();
         var result = new List<ReassessmentView>();
         foreach (var r in records)
@@ -37,6 +32,18 @@ public class ReassessmentService(ApplicationDbContext db, BookingService booking
                 r.ResolvedBy == null ? null : await db.Users.Where(u => u.Id == r.ResolvedBy).Select(u => u.FullName).SingleOrDefaultAsync()));
         }
         return result;
+    }
+
+    public IQueryable<ReassessmentRequest> VisibleRequests(string actor, bool staff, bool senior)
+    {
+        var query = db.ReassessmentRequests.AsNoTracking();
+        if (staff) return query;
+        return senior
+            ? query.Where(r => r.ReviewingSeniorId == actor || r.State == "Requested" &&
+                db.Patients.Any(p => p.Id == r.PatientId && db.Users.Any(u => u.Id == actor && u.Gender == p.ApplicationUser.Gender)))
+            : query.Where(r => db.TreatmentPlans.Any(p => p.Id == r.TreatmentPlanId && p.DoctorId == actor) ||
+                db.Appointments.Any(a => a.DoctorId == actor && a.TreatmentPlanSession != null &&
+                    a.TreatmentPlanSession.TreatmentPlanId == r.TreatmentPlanId));
     }
     private async Task<ReassessmentView> View(int id) => (await ListAsync("", true, requestId: id, includeHistory: true)).Single(r => r.Id == id);
     public async Task<ReassessmentView> RequestAsync(int appointmentId, RequestReassessment request, string actor, bool supervisor)
@@ -61,7 +68,11 @@ public class ReassessmentService(ApplicationDbContext db, BookingService booking
             ActivePlanId = a.TreatmentPlanSession.TreatmentPlanId, RelatedAppointmentId = appointmentId, RequestedBy = actor,
             RequestedAt = DateTime.UtcNow, ReasonCategory = request.ReasonCategory, Notes = request.Notes.Trim(),
             Recommendation = request.Recommendation, OperationKey = request.OperationKey, Version = 1 };
-        db.ReassessmentRequests.Add(record); await db.SaveChangesAsync(); await transaction.CommitAsync(); return await View(record.Id);
+        db.ReassessmentRequests.Add(record);
+        await db.SaveChangesAsync();
+        await new InboxWriter(db).ReviewAsync(record, InboxKind.ReviewRequested, actor);
+        await transaction.CommitAsync();
+        return await View(record.Id);
     }
     public async Task<ReassessmentView> StartAsync(int id, StartReassessment request, string actor, bool supervisor)
     {
@@ -89,7 +100,10 @@ public class ReassessmentService(ApplicationDbContext db, BookingService booking
         if (r.State == "Cancelled" && r.CancellationReason == request.Reason.Trim()) { await transaction.CommitAsync(); return await View(id); }
         if (r.State is "Completed" or "Cancelled" || r.Version != request.ExpectedVersion) throw new ClinicalRuleException("Reassessment.ConcurrentEdit", "This request changed. Reload before cancelling.");
         r.State = "Cancelled"; r.ActivePlanId = null; r.CancellationReason = request.Reason.Trim(); r.ResolvedAt = DateTime.UtcNow; r.ResolvedBy = actor; r.Version++;
-        await db.SaveChangesAsync(); await transaction.CommitAsync(); return await View(id);
+        await db.SaveChangesAsync();
+        await new InboxWriter(db).ReviewAsync(r, InboxKind.ReviewCancelled, actor);
+        await transaction.CommitAsync();
+        return await View(id);
     }
     public async Task<ReassessmentView> CompleteAsync(int id, CompleteReassessment request, string actor, bool supervisor)
     {
@@ -125,6 +139,9 @@ public class ReassessmentService(ApplicationDbContext db, BookingService booking
         await db.SaveChangesAsync(); r.CompletedAssessmentId = assessment.Id;
         r.State = "Completed"; r.ActivePlanId = null; r.ResolvedAt = DateTime.UtcNow; r.ResolvedBy = actor; r.CompletionHash = hash;
         r.Decision = request.Decision; r.ReviewRequired = request.Decision != "Continue"; r.Version++;
-        await db.SaveChangesAsync(); await transaction.CommitAsync(); return await View(id);
+        await db.SaveChangesAsync();
+        await new InboxWriter(db).ReviewAsync(r, InboxKind.ReviewCompleted, actor);
+        await transaction.CommitAsync();
+        return await View(id);
     }
 }

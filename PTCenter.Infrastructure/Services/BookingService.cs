@@ -113,7 +113,7 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         var context = await ContextAsync(request.PatientId);
         var patient = await PatientAsync(request.PatientId);
         var errors = new List<string>();
-        if (patient.PaymentType is not ("SelfPay" or "Cash" or "Visa" or "Insurance" or "Card" or "Online" or "InstaPay")) errors.Add("FundingTypeRequired");
+        if (!ValidBookingFundingType(patient.PaymentType)) errors.Add("FundingTypeRequired");
         if (request.StartsAt.Count is < 1 or > 200) throw Rule("SessionCount", "Select between 1 and 200 appointments.");
         var treatment = context.HasCompletedAssessment;
         if (!treatment && (request.TreatmentPlanId != null || request.StartsAt.Count != 1)) errors.Add("AssessmentOnly");
@@ -127,7 +127,7 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
             if (!context.InsuranceApproved) errors.Add("InsuranceApprovalRequired");
             var excluded = excludeAppointment.HasValue && await db.Appointments.AnyAsync(a => a.Id == excludeAppointment && a.InsuranceFunded && a.Status != AppointmentStatus.Cancelled && a.Status != AppointmentStatus.NoShow) ? 1 : 0;
             if (context.RemainingApprovedSessions == null || request.StartsAt.Count > context.RemainingApprovedSessions + excluded) errors.Add("InsuranceLimit");
-            if (context.CopayPercentage is not decimal copay || copay < 0 || copay > 100) errors.Add("CopayRequired");
+            if (!ValidInsuranceCopay(context.CopayPercentage)) errors.Add("CopayRequired");
         }
         var clinicians = await CliniciansForAsync(patient, treatment ? "Doctor" : "Senior");
         if (!clinicians.Any(c => c.Id == request.ClinicianId)) errors.Add("ClinicianEligibility");
@@ -218,7 +218,8 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         var context = await ContextAsync(request.PatientId);
         if (context.HasCompletedAssessment)
         {
-            await CreateCourseBookingAsync(request, context);
+            var courseBatch = await CreateCourseBookingAsync(request, context);
+            await new InboxWriter(db).BookingAsync(courseBatch, request.ClinicianId, false, request.StartsAt.Count);
             await transaction.CommitAsync();
             return await ReceiptAsync(request.IdempotencyKey);
         }
@@ -268,6 +269,7 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
             if (context.HasCompletedAssessment) planSessions[i].PaymentStatus = total > 0 && paid == total ? PaymentStatus.Paid : PaymentStatus.Pending;
         }
         await db.SaveChangesAsync();
+        await new InboxWriter(db).BookingAsync(batch, request.ClinicianId, true, request.StartsAt.Count);
         await transaction.CommitAsync();
         return await ReceiptAsync(request.IdempotencyKey);
     }
@@ -304,13 +306,22 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         if(fullInterval.Count>0)throw Rule("Validation",string.Join(", ",fullInterval),409);}
         var context = await ContextAsync(appointment.PatientId);
         if (context.HasCompletedAssessment != (appointment.AppointmentType == "Session")) throw Rule("AssessmentOnly", "This appointment no longer matches the patient's clinical stage.");
+        var previousDoctor = appointment.DoctorId;
+        var previousSenior = appointment.SeniorId;
+        var previousStart = appointment.StartTime;
+        var previousRoom = appointment.RoomId;
         var duration=appointment.EndTime-appointment.StartTime;
         appointment.StartTime = request.StartTime.UtcDateTime; appointment.EndTime = appointment.StartTime+duration;
         appointment.DoctorId = appointment.AppointmentType == "Session" && !seniorCoverage ? request.ClinicianId : null;
         appointment.SeniorId = appointment.AppointmentType == "Assessment" || seniorCoverage ? request.ClinicianId : null;
         appointment.RoomId = request.RoomId;
         if (appointment.TreatmentPlanSession != null) appointment.TreatmentPlanSession.SessionDate = appointment.StartTime;
-        await db.SaveChangesAsync(); await transaction.CommitAsync();
+        await db.SaveChangesAsync();
+        if (previousDoctor != appointment.DoctorId || previousSenior != appointment.SeniorId ||
+            previousStart != appointment.StartTime || previousRoom != appointment.RoomId)
+            await new InboxWriter(db).AppointmentAsync(appointment, InboxKind.AppointmentChanged,
+                $"schedule:{appointment.Id}:{Guid.NewGuid():N}", null, previousDoctor, previousSenior);
+        await transaction.CommitAsync();
     }
 
     public async Task<List<BookingAccount>> AccountsAsync()
@@ -444,7 +455,9 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         }
         else throw Rule("InvalidTransition", "This status transition is not allowed. Check-in and check-out are separate staff actions.", 409);
         appointment.Status = status;
-        await db.SaveChangesAsync(); await transaction.CommitAsync();
+        await db.SaveChangesAsync();
+        if (status == AppointmentStatus.InProgress) await new InboxWriter(db).ArrivalAsync(appointment);
+        await transaction.CommitAsync();
     }
 
     public async Task<BookingPlan> CompleteAssessmentAsync(CompleteAssessmentRequest request, string actor, bool supervisor)
@@ -483,7 +496,9 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         plan.TreatmentType=request.TreatmentType; plan.Exercises=request.Exercises; plan.Status=StatusPlan.Active; plan.UpdatedBy=actor;
         for (var i = 1; i <= request.NumberOfSessions; i++) if(!plan.Sessions.Any(s=>s.SessionNumber==i)) plan.Sessions.Add(new TreatmentPlanSession { SessionNumber = i });
         await MarkAssessmentDeliveredAsync(appointment.Id, assessment.CompletedAt!.Value);
-        await db.SaveChangesAsync(); await transaction.CommitAsync();
+        await db.SaveChangesAsync();
+        await new InboxWriter(db).PlanAsync(patient.Id, plan.Id, actor);
+        await transaction.CommitAsync();
         return (await ContextAsync(patient.Id)).Plans.Single(p => p.Id == plan.Id);
     }
 
@@ -505,6 +520,8 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
             assessment.CompletedAt = DateTime.UtcNow; assessment.UpdatedBy = actor;
             if(assessment.AppointmentId is int signedAppointment) await MarkAssessmentDeliveredAsync(signedAppointment,assessment.CompletedAt.Value);
             await db.SaveChangesAsync();
+            var planId = await db.TreatmentPlans.Where(p => p.AssessmentId == id).Select(p => (int?)p.Id).SingleOrDefaultAsync();
+            if (planId is int ready) await new InboxWriter(db).PlanAsync(assessment.PatientId, ready, actor);
         }
         await transaction.CommitAsync();
     }
