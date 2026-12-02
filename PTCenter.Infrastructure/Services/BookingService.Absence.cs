@@ -95,7 +95,20 @@ public partial class BookingService
         history.Add(new(withdraw ? "Withdraw" : id == null ? "Record" : "Correct", actor, name, DateTime.UtcNow, previous?.Start, previous?.End, range.Start, range.End, r.Note?.Trim(), r.OperationKey, fingerprint));
         absence.DoctorId = r.ClinicianId; absence.AbsentDate = r.Date; absence.StartsAt = range.Start; absence.EndsAt = range.End; absence.Reason = r.Note?.Trim(); absence.Withdrawn = withdraw; absence.Version = id == null ? 1 : absence.Version + 1;
         absence.HistoryJson = JsonSerializer.Serialize(history); if (id == null) { absence.CreatedBy = actor; absence.OperationKey = r.OperationKey; db.DoctorAbsences.Add(absence); } else absence.UpdatedBy = actor;
-        await db.SaveChangesAsync(); await transaction.CommitAsync(); return await AbsenceView(absence);
+        await db.SaveChangesAsync();
+        if (!withdraw)
+        {
+            var candidates = await db.Appointments.AsNoTracking().Where(a => (a.DoctorId == r.ClinicianId || a.SeniorId == r.ClinicianId)
+                && a.StartTime < range.End && a.EndTime > range.Start).ToListAsync();
+            var otherAbsences = await db.DoctorAbsences.AsNoTracking()
+                .Where(a => a.Id != absence.Id && a.DoctorId == r.ClinicianId && !a.Withdrawn).ToListAsync();
+            var affected = candidates.Count(a => ClinicianAbsenceRules.Unstarted(a) &&
+                (previous == null || a.StartTime >= previous.Value.End || a.EndTime <= previous.Value.Start) &&
+                !otherAbsences.Any(other => ClinicianAbsenceRules.Overlaps(other, a.StartTime, a.EndTime)));
+            if (affected > 0) await new InboxWriter(db).AbsenceAsync(absence, actor, affected);
+        }
+        await transaction.CommitAsync();
+        return await AbsenceView(absence);
     }
     private async Task<Appointment> RecoveryAppointment(int id)
     {
@@ -221,11 +234,17 @@ public partial class BookingService
         var conflicts = await RecoveryConflicts(a, r.ClinicianId, clinician.Role, r.StartTime.UtcDateTime, r.RoomId);
         if (conflicts.Count > 0) throw Rule("RecoveryConflict", "This option is no longer available: " + string.Join(", ", conflicts) + ". Refresh the options.", 409);
         var audit = await RecoveryAudit(a, r.OperationKey, fingerprint, r.AbsenceId, actor, r.Action, r.Reason);
+        var previousDoctor = a.DoctorId;
+        var previousSenior = a.SeniorId;
         audit.ClinicianId = r.ClinicianId; audit.ClinicianName = clinician.Name; audit.NewStart = r.StartTime.UtcDateTime; audit.NewEnd = audit.NewStart + (a.EndTime - a.StartTime); audit.NewRoomId = r.RoomId; audit.NewRoomName = await db.Rooms.Where(x => x.Id == r.RoomId).Select(x => x.Name).SingleAsync();
         audit.GenderException = mismatch; audit.ConsentMethod = mismatch ? "Phone" : null; audit.ConsentRecordedAt = mismatch ? DateTime.UtcNow : null; audit.ConsentReason = mismatch ? r.ExceptionReason?.Trim() : null; audit.ContactOutcome = "Agreed";
         a.DoctorId = clinician.Role == "Doctor" ? r.ClinicianId : null; a.SeniorId = clinician.Role == "Senior" ? r.ClinicianId : null; a.StartTime = audit.NewStart; a.EndTime = audit.NewEnd; a.RoomId = r.RoomId; a.UpdatedBy = actor;
         if (a.TreatmentPlanSession != null) a.TreatmentPlanSession.SessionDate = a.StartTime;
-        db.AppointmentScheduleChanges.Add(audit); await db.SaveChangesAsync(); await tx.CommitAsync(); return new(id, r.OperationKey, r.Action, ScheduleVersion(a));
+        db.AppointmentScheduleChanges.Add(audit);
+        await db.SaveChangesAsync();
+        await new InboxWriter(db).AppointmentAsync(a, InboxKind.CoverageConfirmed, $"schedule-audit:{audit.Id}", actor, previousDoctor, previousSenior);
+        await tx.CommitAsync();
+        return new(id, r.OperationKey, r.Action, ScheduleVersion(a));
     }
     public async Task<RecoveryReceipt> RecordRecoveryContactAsync(int id, RecoveryContactRequest r, string actor)
     {

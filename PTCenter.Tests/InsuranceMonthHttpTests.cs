@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using PTCenter.Api.Controllers;
 using PTCenter.Application.Contracts.Billing;
 using PTCenter.Domain.Entities;
 using PTCenter.Domain.Entities.Enums;
@@ -74,10 +75,24 @@ public class InsuranceMonthHttpTests
     [Fact] public async Task Monthly_submissions_retain_individual_claims_and_multiple_batch_references_and_retry_once()
     {
         using var host=new BookingTestHost();await InsuranceMonthFixture.SeedAsync(host);using var client=Client(host);await ReceptionAccessFixture.LoginAsync(client,"Ceo");var ids=(await Sessions(client)).Items.Select(i=>i.Invoice.Id).ToArray();
+        using var owner = Client(host);
+        owner.DefaultRequestHeaders.Authorization = new("Bearer", await host.TokenAsync("Owner"));
+        using var reception = Client(host);
+        await ReceptionAccessFixture.LoginAsync(reception);
         var first=await Submit(client,ids[..2],"batch-a",reference:"STATEMENT-A");var second=await Submit(client,[ids[2]],"batch-b",reference:"STATEMENT-B");Assert.Equal(first,await Submit(client,ids[..2],"batch-a",reference:"STATEMENT-A"));
         Assert.Equal(HttpStatusCode.Conflict,(await client.PostAsJsonAsync("/api/Finance/insurance/monthly-claims",new MonthlyClaimRequest("batch-a",1,"2026-10",ids[..2],"CHANGED"))).StatusCode);
         var rows=await Sessions(client);Assert.Equal(2,rows.Items.Select(r=>r.SubmissionBatchId).Distinct().Count());Assert.Equal(3,rows.Items.Select(r=>r.ClaimId).Distinct().Count());Assert.Equal(240,rows.Totals.Submitted);
         var found=await Read<MonthlyClaimReceipt>(await client.GetAsync("/api/Finance/insurance/monthly-claims/operations/batch-a"));Assert.Equal(160,found.Amount);Assert.Equal("STATEMENT-A",found.Reference);
+        var notices = await owner.GetFromJsonAsync<InboxPage>("/api/notifications?category=finance");
+        Assert.Equal(2, notices!.Items.Length);
+        var firstNotice = Assert.Single(notices.Items, n => n.Kind == InboxKind.ClaimsSubmitted && n.Amount == 160);
+        var target = await owner.GetFromJsonAsync<InboxTarget>($"/api/notifications/{firstNotice.Id}/target");
+        Assert.Equal(1, target!.CompanyId);
+        Assert.Equal("2026-10", Assert.Single(target.Months!));
+        Assert.Equal("STATEMENT-A", target.Reference);
+        Assert.Empty((await client.GetFromJsonAsync<InboxPage>("/api/notifications?category=finance"))!.Items);
+        Assert.Empty((await reception.GetFromJsonAsync<InboxPage>("/api/notifications?category=finance"))!.Items);
+        Assert.Equal(HttpStatusCode.NotFound, (await reception.GetAsync($"/api/notifications/{firstNotice.Id}/target")).StatusCode);
         using var scope=host.Services.CreateScope();var db=scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();Assert.Equal(10,await db.Invoices.CountAsync());Assert.Equal(2,await db.InsuranceClaimSubmissions.CountAsync());Assert.Equal(0,await db.InsuranceChequeReceipts.CountAsync());
     }
     [Fact] public async Task December_cheque_settles_October_across_patients_once_and_preserves_balance_and_audit_allocations()
@@ -98,10 +113,18 @@ public class InsuranceMonthHttpTests
     [Fact] public async Task Cheques_are_confined_to_selected_months_and_explicit_multi_month_receipt_is_counted_once()
     {
         using var host=new BookingTestHost();await InsuranceMonthFixture.SeedAsync(host);using var client=Client(host);await ReceptionAccessFixture.LoginAsync(client,"Ceo");await Submit(client);var september=(await Submit(client,month:"2026-09",key:"september"))[0];
+        using var owner = Client(host);
+        owner.DefaultRequestHeaders.Authorization = new("Bearer", await host.TokenAsync("Owner"));
         var invalid=Cheque(claims:[september]);Assert.Equal(HttpStatusCode.Conflict,(await client.PostAsJsonAsync("/api/Finance/insurance/cheques/preview",invalid)).StatusCode);
         var receipt=await Record(client,Cheque(amount:90,months:["2026-09","2026-10"]));Assert.Equal(new[]{"2026-09","2026-10"},receipt.Allocations.Select(i=>i.ServiceMonth));
         var history=await Read<InsuranceReceiptHistory>(await client.GetAsync("/api/Finance/insurance/receipts?companyId=1&serviceMonth=2026-10"));Assert.Equal(90,history.ActualReceiptTotal);Assert.Equal(10,history.AllocatedToScope);Assert.Equal(2,history.Items[0].Allocations.Count);
         var company=await Read<InsuranceCompanyPage>(await client.GetAsync("/api/Finance/insurance/companies?companyId=1"));Assert.Equal(90,company.Totals.Receipts);Assert.Equal(1,company.Totals.ReceiptCount);
+        var notice = Assert.Single((await owner.GetFromJsonAsync<InboxPage>("/api/notifications?category=finance"))!.Items,
+            n => n.Kind == InboxKind.ChequeRecorded);
+        var target = await owner.GetFromJsonAsync<InboxTarget>($"/api/notifications/{notice.Id}/target");
+        Assert.Equal(receipt.Id, target!.ReceiptId);
+        Assert.Equal(90, target.Amount);
+        Assert.Equal(receipt.Allocations.Select(a => a.ServiceMonth), target.Months!);
     }
     [Fact] public async Task Duplicate_cheques_double_clicks_and_lost_response_reconciliation_never_create_another_receipt()
     {

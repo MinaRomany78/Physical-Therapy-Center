@@ -37,16 +37,20 @@ public partial class BookingService
             ?? throw Rule("StaffRequired", "An authenticated employee is required.", 403);
         var clinician = appointment.DoctorId ?? appointment.SeniorId ?? "";
         var clinicianName = await db.Users.Where(u => u.Id == clinician).Select(u => u.FullName).SingleOrDefaultAsync();
-        db.AppointmentScheduleChanges.Add(new AppointmentScheduleChange {
+        var audit = new AppointmentScheduleChange {
             AppointmentId = id, PatientId = appointment.PatientId, TreatmentPlanId = appointment.TreatmentPlanSession?.TreatmentPlanId,
             OperationKey = request.IdempotencyKey, RequestHash = fingerprint, ActorId = actor, ActorName = actorName, ChangedAt = CurrentUtc,
             Action = action, Reason = request.Reason.Trim(), PreviousStart = appointment.StartTime, PreviousEnd = appointment.EndTime,
             NewStart = appointment.StartTime, NewEnd = appointment.EndTime, PreviousRoomId = appointment.RoomId, NewRoomId = appointment.RoomId ?? 0,
             PreviousRoomName = appointment.Room?.Name ?? "", NewRoomName = appointment.Room?.Name ?? "", PreviousClinicianId = clinician,
             ClinicianId = clinician, PreviousClinicianName = clinicianName, ClinicianName = clinicianName
-        });
+        };
+        db.AppointmentScheduleChanges.Add(audit);
         appointment.Status = noShow ? AppointmentStatus.NoShow : AppointmentStatus.Cancelled;
         // NoShow retains its course/approval allocation. Money and clinical history are unchanged.
-        await db.SaveChangesAsync(); await transaction.CommitAsync();
+        await db.SaveChangesAsync();
+        await new InboxWriter(db).AppointmentAsync(appointment,
+            noShow ? InboxKind.AppointmentNoShow : InboxKind.AppointmentCancelled, $"schedule-audit:{audit.Id}", actor);
+        await transaction.CommitAsync();
     }
 }

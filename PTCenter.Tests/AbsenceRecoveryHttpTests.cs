@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using PTCenter.Api.Controllers;
 using PTCenter.Application.Contracts.Bookings;
 using PTCenter.Application.Contracts.Doctor;
 using PTCenter.Domain.Entities;
@@ -58,9 +59,20 @@ public class AbsenceRecoveryHttpTests
     {
         using var host = new BookingTestHost(); await DoctorWorkspaceFixture.SeedAsync(host); using var c = Client(host); await ReceptionAccessFixture.LoginAsync(c);
         var senior = await User(host, "clinical.senior"); var otherSenior = await User(host, "clinical.otherSenior"); var otherDoctor = await User(host, "clinical.otherdoctor");
-        var assessment = await Assessment(host, senior); await Save(c, Absence(senior)); var assessmentOptions = await Options(c, assessment); Assert.All(assessmentOptions.Matching, x => Assert.Equal("Senior", x.Role));
+        using var otherReception = Client(host);
+        otherReception.DefaultRequestHeaders.Authorization = new("Bearer", await host.TokenAsync("Receptionist"));
+        var assessment = await Assessment(host, senior);
+        await Save(c, Absence(senior));
+        var alert = Assert.Single((await otherReception.GetFromJsonAsync<InboxPage>("/api/notifications"))!.Items,
+            n => n.Kind == InboxKind.AbsenceAttention);
+        Assert.Equal(1, alert.ItemCount);
+        var target = await otherReception.GetFromJsonAsync<InboxTarget>($"/api/notifications/{alert.Id}/target");
+        Assert.Equal(assessment, Assert.Single(target!.Visits!).AppointmentId);
+        Assert.DoesNotContain((await c.GetFromJsonAsync<InboxPage>("/api/notifications"))!.Items, n => n.Kind == InboxKind.AbsenceAttention);
+        var assessmentOptions = await Options(c, assessment); Assert.All(assessmentOptions.Matching, x => Assert.Equal("Senior", x.Role));
         var wrong = Resolve(assessmentOptions, assessmentOptions.Matching.First()) with { ClinicianId = otherDoctor }; Assert.Equal(HttpStatusCode.Conflict, (await c.PostAsJsonAsync($"/api/Absences/appointments/{assessment}/resolve", wrong)).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await c.PostAsJsonAsync($"/api/Absences/appointments/{assessment}/resolve", Resolve(assessmentOptions, assessmentOptions.Matching.First(x => x.ClinicianId == otherSenior)))).StatusCode);
+        Assert.Equal("Resolved", (await otherReception.GetFromJsonAsync<InboxTarget>($"/api/notifications/{alert.Id}/target"))!.State);
         var treatment = await DoctorWorkspaceFixture.BookAsync(host, room: 1, day: 1); var doctor = await User(host, "access.doctor"); await Save(c, Absence(doctor) with { Date = Day.AddDays(1) });
         var options = await Options(c, treatment); var cover = options.Matching.First(x => x.ClinicianId == otherSenior); Assert.True(cover.CoveringTreatment);
         var finances = await Financials(host); var request = Resolve(options, cover);
@@ -69,6 +81,8 @@ public class AbsenceRecoveryHttpTests
         await DoctorWorkspaceFixture.LoginAsync(c, "access.doctor"); Assert.Equal(HttpStatusCode.Forbidden, (await c.GetAsync($"/api/Doctor/appointments/{treatment}")).StatusCode);
         await DoctorWorkspaceFixture.LoginAsync(c, "clinical.senior"); Assert.Equal(HttpStatusCode.Forbidden, (await c.GetAsync($"/api/Doctor/appointments/{treatment}")).StatusCode);
         await DoctorWorkspaceFixture.LoginAsync(c, "clinical.otherSenior"); var workspace = await c.GetFromJsonAsync<DoctorPatientWorkspace>($"/api/Doctor/appointments/{treatment}"); Assert.True(workspace!.Visit.CoveringTreatment);
+        var coverage = (await c.GetFromJsonAsync<InboxPage>("/api/notifications"))!.Items;
+        Assert.Equal(2, coverage.Count(n => n.Kind == InboxKind.CoverageConfirmed));
         Assert.Equal(HttpStatusCode.Conflict, (await c.PostAsJsonAsync($"/api/Doctor/appointments/{treatment}/start", new { })).StatusCode);
         host.Clock.Now = new DateTimeOffset(Day.AddDays(1).ToDateTime(new TimeOnly(12, 0)), TimeSpan.FromHours(2));
         await ReceptionAccessFixture.LoginAsync(c); Assert.Equal(HttpStatusCode.OK, (await c.PutAsJsonAsync($"/api/Bookings/appointments/{treatment}/status", 4)).StatusCode);

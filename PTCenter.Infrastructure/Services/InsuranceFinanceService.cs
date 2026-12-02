@@ -128,7 +128,11 @@ public sealed class InsuranceFinanceService(ApplicationDbContext db,TimeProvider
         var submission=new InsuranceClaimSubmission{InsuranceCompanyId=request.CompanyId,ServiceMonth=month,IdempotencyKey=request.IdempotencyKey,RequestHash=hash,Reference=reference,RecordedBy=actor,RecordedAt=time.GetUtcNow().UtcDateTime};
         db.InsuranceClaimSubmissions.Add(submission);await db.SaveChangesAsync(ct);
         foreach(var id in invoiceIds){var claim=await finance.SubmitClaimCoreAsync(new("monthly:"+Hash(request.IdempotencyKey)+":"+id,id,reference),actor);claim.SubmissionBatchId=submission.Id;}
-        await db.SaveChangesAsync(ct);await transaction.CommitAsync(ct);return await SubmissionAsync(submission.Id,ct);
+        await db.SaveChangesAsync(ct);
+        var committed = await SubmissionAsync(submission.Id, ct);
+        await new InboxWriter(db).InsurerAsync(InboxKind.ClaimsSubmitted, submission.Id, actor, committed.ClaimIds.Count, committed.Amount, ct);
+        await transaction.CommitAsync(ct);
+        return committed;
     }
     public async Task<MonthlyClaimReceipt> SubmissionAsync(int id,CancellationToken ct=default)
     {
@@ -190,6 +194,7 @@ public sealed class InsuranceFinanceService(ApplicationDbContext db,TimeProvider
         await db.SaveChangesAsync(ct);
         var allocated=await db.Payments.Where(p=>p.InsuranceChequeReceiptId==receipt.Id).ToListAsync(ct);
         if(allocated.Sum(p=>p.Amount)!=receipt.Amount)throw new InvalidOperationException("Cheque allocations do not reconcile.");
+        await new InboxWriter(db).InsurerAsync(InboxKind.ChequeRecorded, receipt.Id, actor, allocated.Count, receipt.Amount, ct);
         await transaction.CommitAsync(ct);return await ReceiptAsync(receipt.Id,ct);
     }
     public async Task<ChequeReceipt> ReceiptAsync(int id,CancellationToken ct=default)

@@ -71,6 +71,8 @@ public class TreatmentPlanService(
 
         await _context.TreatmentPlans.AddAsync(treatmentPlan);
         await _context.SaveChangesAsync();
+        if (assessment!.CompletedAt != null)
+            await new InboxWriter(_context).PlanAsync(assessment.PatientId, treatmentPlan.Id, actor);
 
         await transaction.CommitAsync();
         return await GetByIdAsync(treatmentPlan.Id);

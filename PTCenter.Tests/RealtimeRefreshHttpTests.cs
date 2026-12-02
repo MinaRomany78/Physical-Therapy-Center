@@ -104,7 +104,7 @@ public class RealtimeRefreshHttpTests
         return await DoctorWorkspaceFixture.LoginAsync(client, user);
     }
 
-    private static async Task<WebSocket> Connect(BookingTestHost host, string token)
+    internal static async Task<WebSocket> Connect(BookingTestHost host, string token)
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
         var client = host.Server.CreateWebSocketClient();
@@ -114,7 +114,7 @@ public class RealtimeRefreshHttpTests
         return socket;
     }
 
-    private static async Task<JsonNode?> Receive(WebSocket socket, CancellationToken token)
+    internal static async Task<JsonNode?> Receive(WebSocket socket, CancellationToken token)
     {
         var buffer = new byte[4096];
         using var data = new MemoryStream();
@@ -131,7 +131,9 @@ public class RealtimeRefreshHttpTests
     private static async Task<JsonNode> Change(WebSocket socket)
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-        var message = await Receive(socket, timeout.Token);
+        JsonNode? message;
+        do { message = await Receive(socket, timeout.Token); }
+        while (message is not null && message["target"]?.GetValue<string>() != "ClinicChanged");
         Assert.Equal("ClinicChanged", message?["target"]?.GetValue<string>());
         return message!["arguments"]![0]!;
     }
@@ -139,6 +141,10 @@ public class RealtimeRefreshHttpTests
     private static async Task NoChange(WebSocket socket)
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromMilliseconds(500));
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Receive(socket, timeout.Token));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
+        {
+            while (await Receive(socket, timeout.Token) is { } message)
+                Assert.NotEqual("ClinicChanged", message["target"]?.GetValue<string>());
+        });
     }
 }

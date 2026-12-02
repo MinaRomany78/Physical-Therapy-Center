@@ -8,7 +8,7 @@ namespace PTCenter.Infrastructure.Services;
 
 public partial class BookingService
 {
-    private async Task CreateCourseBookingAsync(BookingRequest request, BookingContext context)
+    private async Task<BookingBatch> CreateCourseBookingAsync(BookingRequest request, BookingContext context)
     {
         var finance = new CourseFinanceService(db);
         var quote = await finance.QuoteAsync(request, context, await PatientAsync(request.PatientId));
@@ -36,6 +36,7 @@ public partial class BookingService
         }
         await db.SaveChangesAsync();
         if (request.Deposit > 0) await finance.CollectAsync(agreement.Id, request.IdempotencyKey, request.Deposit, request.PaymentMethod!.Value);
+        return batch;
     }
     private async Task<BookingReceipt> CourseReceiptAsync(BookingBatch batch, List<Appointment> appointments)
     {

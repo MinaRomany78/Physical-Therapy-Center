@@ -6,6 +6,24 @@ namespace PTCenter.Infrastructure.Services;
 
 public partial class BookingService
 {
+    public async Task<bool> CanOpenReadyPlanAsync(int patientId, int planId)
+    {
+        if (!await BookablePatients().AnyAsync(p => p.Id == patientId)) return false;
+        var context = await ContextAsync(patientId);
+        var plan = context.Plans.SingleOrDefault(p => p.Id == planId);
+        if (!ValidBookingFundingType(context.PaymentType) ||
+            plan is not { RemainingSessions: > 0, FrequencyPerWeek: >= 1 and <= 7, StaffReviewRequired: false } ||
+            context.IsInsurance && (!context.InsuranceApproved || context.RemainingApprovedSessions is not > 0 ||
+                !ValidInsuranceCopay(context.CopayPercentage)))
+            return false;
+        return (await CliniciansForAsync(await PatientAsync(patientId), "Doctor", plan.DoctorId)).Count != 0;
+    }
+
+    private static bool ValidBookingFundingType(string? paymentType) =>
+        paymentType is "SelfPay" or "Cash" or "Visa" or "Insurance" or "Card" or "Online" or "InstaPay";
+
+    private static bool ValidInsuranceCopay(decimal? percentage) => percentage is >= 0 and <= 100;
+
     private IQueryable<Patient> BookablePatients() => db.Patients.Where(patient =>
         !db.Assessments.Any(a=>a.PatientId==patient.Id && a.CompletedAt!=null) ||
         db.TreatmentPlans.Any(plan=>plan.Assessment.PatientId==patient.Id && plan.Assessment.CompletedAt!=null && plan.Status==StatusPlan.Active &&

@@ -40,7 +40,10 @@ public partial class CourseFinanceService
     {
         await using var transaction=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         await ClinicMutationLock.AcquireAsync(db);
+        var replay = await db.InsuranceClaims.AnyAsync(c => c.IdempotencyKey == request.IdempotencyKey);
         var claim=await SubmitClaimCoreAsync(request,actor);
+        if (!replay)
+            await new InboxWriter(db).InsurerAsync(InboxKind.ClaimSubmitted, claim.Id, actor, 1, claim.Amount);
         await transaction.CommitAsync();return claim;
     }
 
@@ -83,6 +86,8 @@ public partial class CourseFinanceService
             return previous.Id;
         }
         var paymentId=await AllocateInsurerReceiptAsync(claimId,request.Amount,request.Method.ToString(),request.SettlementReference,key,DateTime.UtcNow);
+        var amount = await db.Payments.Where(p => p.Id == paymentId).Select(p => p.Amount).SingleAsync();
+        await new InboxWriter(db).InsurerAsync(InboxKind.InsurerSettlement, paymentId, db.ClinicActorId ?? "", 1, amount);
         await transaction.CommitAsync();return paymentId;
     }
 
