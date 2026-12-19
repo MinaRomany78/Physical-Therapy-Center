@@ -1,4 +1,4 @@
-﻿BEGIN TRANSACTION;
+BEGIN TRANSACTION;
 CREATE TABLE [InboxNotifications] (
     [Id] bigint NOT NULL IDENTITY,
     [RecipientId] nvarchar(450) NOT NULL,
@@ -29,4 +29,3 @@ VALUES (N'20261128160140_EmployeeNotificationInbox', N'10.0.2');
 
 COMMIT;
 GO
-

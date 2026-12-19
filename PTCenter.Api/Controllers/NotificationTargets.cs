@@ -9,7 +9,7 @@ namespace PTCenter.Api.Controllers;
 public sealed record InboxVisit(int AppointmentId, int PatientId, string PatientName, string Kind, string State, DateTime StartsAt);
 public sealed record InboxTarget(string Type, int? PatientId = null, int? PlanId = null, int? ReviewId = null,
     InboxVisit[]? Visits = null, string? State = null, int? CompanyId = null, string[]? Months = null,
-    int? ReceiptId = null, string? Reference = null, decimal? Amount = null, string? Decision = null);
+    int? ReceiptId = null, string? Reference = null, decimal? Amount = null, string? Decision = null, int? AssessmentId = null);
 
 public sealed class NotificationTargets(ApplicationDbContext db, BookingService bookings, ReassessmentService reviews)
 {
@@ -19,6 +19,15 @@ public sealed class NotificationTargets(ApplicationDbContext db, BookingService 
         var actor = item.RecipientId;
         switch (item.Kind)
         {
+            case InboxKind.AssessmentClosureRequired:
+                if (item.SourceKey.StartsWith(BookingService.AssessmentReminderPrefix + "assessment:", StringComparison.Ordinal))
+                {
+                    var assessment = await db.Assessments.AsNoTracking().Where(a => a.Id == id && a.SeniorId == actor)
+                        .Select(a => new { a.Id, a.PatientId }).SingleOrDefaultAsync(ct);
+                    return assessment is null ? null : new("assessment", PatientId: assessment.PatientId, AssessmentId: assessment.Id);
+                }
+                var assessmentVisits = await Visits(AuthorizedVisits(item).Where(a => a.Id == id && a.AppointmentType == "Assessment"), ct);
+                return assessmentVisits.Length == 0 ? null : new("appointments", Visits: assessmentVisits);
             case InboxKind.PlanReady:
                 var patient = await db.TreatmentPlans.Where(p => p.Id == id)
                     .Select(p => (int?)p.Assessment.PatientId).SingleOrDefaultAsync(ct);

@@ -71,7 +71,7 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
                         sessions.Count(s => s.TreatmentPlanId == p.Id && s.Status == SessionStatus.Completed && !used.Any(a => a.TreatmentPlanSessionId == s.Id))))
                 { FrequencyPerWeek = p.FrequencyPerWeek is >=1 and <=7 ? p.FrequencyPerWeek : null,
                   BookedStartsAt = used.Where(a=>a.Status!=AppointmentStatus.Cancelled && a.Status!=AppointmentStatus.NoShow).Select(a=>a.StartTime).OrderBy(t=>t).ToList() };
-            }).ToList()) { ApprovedSessions = info?.ApprovedSessions };
+            }).ToList()) { ApprovedSessions = info?.ApprovedSessions, OpenAssessments = await OpenAssessmentsAsync(patientId) };
         var finance = new CourseFinanceService(db);
         var reviews = await db.ReassessmentRequests.AsNoTracking().Where(r => r.PatientId == patientId && r.ReviewRequired).Select(r => new {r.TreatmentPlanId,r.RevisedPlanId}).ToListAsync();
         for(var index=0;index<result.Plans.Count;index++) {
@@ -106,7 +106,12 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         return await CliniciansForAsync(patient, context.HasCompletedAssessment || treatment ? "Doctor" : "Senior", plan?.DoctorId);
     }
 
-    public Task<BookingPreview> PreviewAsync(BookingRequest request) => PreviewCoreAsync(request);
+    public async Task<BookingPreview> PreviewAsync(BookingRequest request)
+    {
+        var preview = await PreviewCoreAsync(request);
+        if (preview.Errors.Contains("AssessmentAlreadyBooked")) await FollowUpAssessmentAsync(request.PatientId);
+        return preview;
+    }
 
     private async Task<BookingPreview> PreviewCoreAsync(BookingRequest request, int? excludeAppointment = null, bool checkFinancial = true, bool? fundingOverride = null)
     {
@@ -117,8 +122,9 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         if (request.StartsAt.Count is < 1 or > 200) throw Rule("SessionCount", "Select between 1 and 200 appointments.");
         var treatment = context.HasCompletedAssessment;
         if (!treatment && (request.TreatmentPlanId != null || request.StartsAt.Count != 1)) errors.Add("AssessmentOnly");
-        if (!treatment && await db.Appointments.AnyAsync(a => a.PatientId == request.PatientId && a.Id != excludeAppointment && a.AppointmentType == "Assessment" &&
-            (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.InProgress))) errors.Add("AssessmentAlreadyBooked");
+        // Reception departure does not sign clinical work. Block even after checkout or an older signed assessment.
+        if (context.OpenAssessments.Any(a => excludeAppointment == null || a.AppointmentId != excludeAppointment))
+            errors.Add("AssessmentAlreadyBooked");
         var plan = context.Plans.FirstOrDefault(p => p.Id == request.TreatmentPlanId);
         if (treatment && plan == null) errors.Add("PlanRequired");
         if (checkFinancial && treatment && plan != null && request.StartsAt.Count > plan.RemainingSessions) errors.Add("PlanLimit");
@@ -214,6 +220,15 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
             return await ReceiptAsync(existing.IdempotencyKey);
         }
         var preview = await PreviewCoreAsync(request);
+        if (preview.Errors.Contains("AssessmentAlreadyBooked"))
+        {
+            await QueueAssessmentFollowUpAsync(request.PatientId);
+            await db.SaveChangesAsync();
+            // Persist the reminder, but no booking, invoice or payment, before returning the rejection.
+            await transaction.CommitAsync();
+            throw Rule("AssessmentAlreadyBooked", "Awaiting response from the assigned senior. Close the existing assessment before booking again.", 409,
+                new { errors = preview.Errors, openAssessments = await OpenAssessmentsAsync(request.PatientId) });
+        }
         if (!preview.CanSave) throw Rule("Validation", string.Join(", ", preview.Errors.Concat(preview.Appointments.SelectMany(a => a.Conflicts))), 409, new { errors = preview.Errors, appointments = preview.Appointments });
         var context = await ContextAsync(request.PatientId);
         if (context.HasCompletedAssessment)

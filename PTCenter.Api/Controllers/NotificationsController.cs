@@ -111,7 +111,8 @@ internal static class NotificationAccess
         ["appointments"] = [InboxKind.AssessmentArrived, InboxKind.TreatmentArrived, InboxKind.AppointmentBooked,
             InboxKind.AppointmentChanged, InboxKind.AppointmentCancelled, InboxKind.AppointmentNoShow,
             InboxKind.AbsenceAttention, InboxKind.CoverageConfirmed],
-        ["clinical"] = [InboxKind.PlanReady, InboxKind.ReviewRequested, InboxKind.ReviewCompleted, InboxKind.ReviewCancelled],
+        ["clinical"] = [InboxKind.PlanReady, InboxKind.ReviewRequested, InboxKind.ReviewCompleted, InboxKind.ReviewCancelled,
+            InboxKind.AssessmentClosureRequired],
         ["finance"] = [InboxKind.ClaimsSubmitted, InboxKind.ClaimSubmitted, InboxKind.ChequeRecorded, InboxKind.InsurerSettlement]
     };
 }

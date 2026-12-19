@@ -50,6 +50,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<DoctorAbsence> DoctorAbsences { get; set; }
 
     public DbSet<Notification> Notifications { get; set; }
+    public DbSet<ReceptionDayReview> ReceptionDayReviews { get; set; }
     public DbSet<InboxNotification> InboxNotifications => Set<InboxNotification>();
     public DbSet<OTPVerify> OTPVerifies { get; set; }
     internal string? ClinicActorId => requestContext?.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);

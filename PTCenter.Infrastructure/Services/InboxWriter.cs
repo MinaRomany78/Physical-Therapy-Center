@@ -55,6 +55,10 @@ internal sealed class InboxWriter(ApplicationDbContext db)
             Employees(db.ClinicActorId, [role]).Where(r => r.Id == assigned));
     }
 
+    public Task AssessmentClosureAsync(int resourceId, string source, string seniorId) =>
+        AddAsync(InboxKind.AssessmentClosureRequired, resourceId, source,
+            Employees(null, ["Senior"]).Where(r => r.Id == seniorId));
+
     public Task BookingAsync(BookingBatch batch, string clinician, bool assessment, int count) =>
         AddAsync(InboxKind.AppointmentBooked, batch.Id, $"booking:{batch.Id}",
             Employees(db.ClinicActorId, [assessment ? "Senior" : "Doctor"]).Where(r => r.Id == clinician), count);

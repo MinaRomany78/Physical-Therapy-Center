@@ -81,8 +81,12 @@ public sealed partial class BookingDatabaseTests : IAsyncLifetime
     [Fact] public async Task Legacy_archived_patient_does_not_hide_or_break_saved_financial_accounts()
     {
         var assessment=Assessment("Paid");assessment.UnitPrice=100;assessment.Deposit=40;assessment.PaymentMethod=PaymentMethod.Cash;
-        await service.CreateAsync(assessment);
-        var plan=await PlanAsync();var request=Treatment(plan,1);request.StartsAt=[start.AddDays(2)];request.Deposit=40;request.PaymentMethod=PaymentMethod.Cash;
+        var assessmentReceipt=await service.CreateAsync(assessment);
+        var plan=await PlanAsync();
+        // The treatment course follows the signed assessment for this booked visit.
+        (await db.TreatmentPlans.Include(p=>p.Assessment).SingleAsync(p=>p.Id==plan)).Assessment.AppointmentId=assessmentReceipt.Appointments[0].Id;
+        await db.SaveChangesAsync();
+        var request=Treatment(plan,1);request.StartsAt=[start.AddDays(2)];request.Deposit=40;request.PaymentMethod=PaymentMethod.Cash;
         await service.CreateAsync(request);
         // Legacy state produced by the former deletion bug; no acceptance result is repaired.
         var legacy=(await db.Patients.FindAsync(patientId))!;legacy.IsDeleted=true;legacy.DeletedAt=DateTime.UtcNow;await db.SaveChangesAsync();
@@ -130,8 +134,8 @@ public sealed partial class BookingDatabaseTests : IAsyncLifetime
     }
     [Fact] public async Task Conflicts_reject_the_whole_batch_without_partial_booking_or_charge()
     {
-        var first=Assessment();await service.CreateAsync(first);
-        var second=Assessment();var ex=await Assert.ThrowsAsync<BookingRuleException>(()=>service.CreateAsync(second));
+        var plan=await PlanAsync();var first=Treatment(plan,1);await service.CreateAsync(first);
+        var second=Treatment(plan,1);var ex=await Assert.ThrowsAsync<BookingRuleException>(()=>service.CreateAsync(second));
         Assert.Contains("Conflict",ex.Message);Assert.Equal(1,await db.Appointments.CountAsync());Assert.Equal(1,await db.Invoices.CountAsync());Assert.Equal(1,await db.BookingBatches.CountAsync());
     }
     [Fact] public async Task Insurance_treatment_enforces_approval_and_remaining_limits_and_uses_percentage_as_percentage()
@@ -296,7 +300,7 @@ public sealed partial class BookingDatabaseTests : IAsyncLifetime
         await ArriveForTest(receipt.Appointments[0].Id);
         await service.TransitionAsync(receipt.Appointments[0].Id, AppointmentStatus.Completed);
         Assert.Single((await rooms.GetAvailableAsync(new() { StartsAt = [start] })).Value);
-        Assert.True((await service.PreviewAsync(Assessment())).CanSave);
+        Assert.Contains("AssessmentAlreadyBooked",(await service.PreviewAsync(Assessment())).Errors);
         var room = await db.Rooms.FindAsync(1); room!.IsActive = false; await db.SaveChangesAsync();
         Assert.Empty((await rooms.GetAvailableAsync(new() { StartsAt = [start] })).Value);
         Assert.Equal(PTCenter.Application.Contracts.Rooms.StatusRoom.Maintenance, (await rooms.GetByIdAsync(1)).Value.Status);

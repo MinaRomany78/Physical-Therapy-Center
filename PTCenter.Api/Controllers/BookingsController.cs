@@ -37,6 +37,15 @@ public class BookingsController(BookingService service, PTCenter.Infrastructure.
     public Task<IActionResult> RescheduleReceipt(int id,string key) => Execute(() => service.RescheduleReceiptAsync(id,key,User.FindFirstValue(ClaimTypes.NameIdentifier)??""));
     [HttpGet("patients/{id:int}")]
     public Task<IActionResult> Context(int id) => Execute(() => service.ContextAsync(id));
+    [HttpPost("patients/{id:int}/assessment-follow-up")]
+    [Authorize(Roles = PTCenter.Api.Authorization.ReceptionPermissions.Operations)]
+    public Task<IActionResult> AssessmentFollowUp(int id) => Execute(() => service.FollowUpAssessmentAsync(id));
+    [HttpGet("checkout-review")]
+    [Authorize(Roles = PTCenter.Api.Authorization.ReceptionPermissions.Operations)]
+    public Task<IActionResult> CheckoutReview() => Execute(() => service.CheckoutReviewAsync());
+    [HttpPost("checkout-review/complete")]
+    [Authorize(Roles = PTCenter.Api.Authorization.ReceptionPermissions.Operations)]
+    public Task<IActionResult> CompleteCheckoutReview() => Execute(() => service.CompleteCheckoutReviewAsync(User.FindFirstValue(ClaimTypes.NameIdentifier) ?? ""));
     [HttpGet("clinicians/workload")]
     public Task<IActionResult> Workload() => Execute(() => service.WorkloadAsync());
     [HttpGet("patients/{id:int}/clinicians")]

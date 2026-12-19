@@ -4,7 +4,8 @@ public enum InboxKind
 {
     AssessmentArrived, TreatmentArrived, PlanReady, ReviewRequested, ReviewCompleted,
     ReviewCancelled, AppointmentBooked, AppointmentChanged, AppointmentCancelled, AppointmentNoShow,
-    AbsenceAttention, CoverageConfirmed, ClaimsSubmitted, ClaimSubmitted, ChequeRecorded, InsurerSettlement
+    AbsenceAttention, CoverageConfirmed, ClaimsSubmitted, ClaimSubmitted, ChequeRecorded, InsurerSettlement,
+    AssessmentClosureRequired
 }
 
 public sealed class InboxNotification

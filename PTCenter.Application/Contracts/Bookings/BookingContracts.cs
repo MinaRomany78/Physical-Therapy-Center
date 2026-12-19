@@ -42,6 +42,16 @@ public record BookingContext(int PatientId, string PatientName, string Gender, s
     decimal? CopayPercentage, string? InsuranceCompanyName, List<BookingAssessment> Assessments, List<BookingPlan> Plans)
 {
     public int? ApprovedSessions { get; init; }
+    public List<OpenAssessment> OpenAssessments { get; init; } = [];
+}
+public record OpenAssessment(int? AppointmentId, int? AssessmentId, DateTime StartTime, string? SeniorId,
+    string? SeniorName, string Status, bool NeedsCheckout, bool RequiresSeniorResponse, bool NotificationSent);
+public record CheckoutReviewItem(int AppointmentId, int PatientId, string PatientName, DateTime StartTime,
+    string AppointmentType, string? ClinicianName, string Status, string RequiredAction, bool CanCheckout, bool CanMarkNoShow, bool CanNotifySenior);
+public record CheckoutReview(DateOnly Date, List<CheckoutReviewItem> Items, DateTime? ReviewedAt)
+{
+    public bool CanCloseDay => Items.Count == 0;
+    public bool IsClosed => CanCloseDay && ReviewedAt != null;
 }
 public record BookingClinician(string Id, string Name, string Gender, string Role, bool Preferred, int CurrentLoad);
 public record BookingSlot(DateTimeOffset StartTime, DateTimeOffset EndTime, List<string> Conflicts);
