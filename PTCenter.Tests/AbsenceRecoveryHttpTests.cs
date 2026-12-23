@@ -110,6 +110,8 @@ public class AbsenceRecoveryHttpTests
     {
         using var host = new BookingTestHost(); await DoctorWorkspaceFixture.SeedAsync(host); using var c = Client(host); await ReceptionAccessFixture.LoginAsync(c);
         var id = await DoctorWorkspaceFixture.BookAsync(host); var senior = await User(host, "clinical.senior"); var assessment = await Assessment(host, senior, room: 2);
+        using (var scope = host.Services.CreateScope())
+            await scope.ServiceProvider.GetRequiredService<BookingService>().TransitionAsync(assessment, AppointmentStatus.InProgress);
         var request = Absence(await User(host, "access.doctor")); var absence = await Save(c, request); var options = await Options(c, id); Assert.DoesNotContain(options.Matching, x => x.ClinicianId == senior);
         var replacement = options.Matching.First(x => x.Role == "Doctor"); var recovery = Resolve(options, replacement); var finances = await Financials(host);
         using (var scope = host.Services.CreateScope()) { var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>(); db.Appointments.Add(new() { PatientId = 2, DoctorId = replacement.ClinicianId, RoomId = replacement.RoomId, AppointmentType = "Session", StartTime = Start.UtcDateTime, EndTime = Start.UtcDateTime.AddHours(1), Status = AppointmentStatus.Pending }); await db.SaveChangesAsync(); }
@@ -151,7 +153,14 @@ public class AbsenceRecoveryHttpTests
             if (conflict == "DoctorSameRoom") { (await db.Rooms.SingleAsync(r => r.Id == 1)).Capacity = 3; db.Appointments.Add(Extra(1, candidate.ClinicianId)); }
             if (conflict == "RoomConflict") db.Appointments.Add(Extra(1, await User(host, "clinical.otherSenior")));
             if (conflict == "PatientConflict") db.Appointments.Add(Extra(2, await User(host, "clinical.senior"), 1));
-            if (conflict == "SeniorAssessment") db.Appointments.Add(Extra(2, candidate.ClinicianId, 2, "Assessment"));
+            if (conflict == "SeniorAssessment")
+            {
+                // Only an arrived, unsigned assessment occupies the Senior; an arrival estimate does not.
+                var activeAssessment = Extra(2, candidate.ClinicianId, 2, "Assessment");
+                activeAssessment.Status = AppointmentStatus.InProgress;
+                activeAssessment.ActualCheckIn = Start.UtcDateTime.AddMinutes(-5);
+                db.Appointments.Add(activeAssessment);
+            }
             if (conflict == "SeniorTreatment") { var coverage = Extra(2); coverage.SeniorId = candidate.ClinicianId; db.Appointments.Add(coverage); }
             if (conflict == "PartialAbsence") db.DoctorAbsences.Add(new() { DoctorId = candidate.ClinicianId, AbsentDate = Day, StartsAt = Start.UtcDateTime.AddMinutes(45), EndsAt = Start.UtcDateTime.AddMinutes(75) });
             await db.SaveChangesAsync();

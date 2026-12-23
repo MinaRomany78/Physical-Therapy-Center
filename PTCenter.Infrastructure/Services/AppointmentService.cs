@@ -88,7 +88,8 @@ public class AppointmentService(ApplicationDbContext context, BookingService boo
                 CreatedAt = x.CreatedAt
             })
             .ToListAsync();
-
+        var eligible = await bookings.AssessmentNoShowEligibleIdsAsync(items.Where(a => a.AppointmentType == "Assessment").Select(a => a.Id));
+        foreach (var item in items) item.CanMarkNoShow = eligible.Contains(item.Id);
         return Result.Success(new PagedResponse<AppointmentResponse>
         {
             Items = items,
@@ -116,6 +117,7 @@ public class AppointmentService(ApplicationDbContext context, BookingService boo
         var response = MapResponse(appointment);
         if (response.DoctorName == null && appointment.SeniorId != null) response.DoctorName = await _context.Users.Where(u => u.Id == appointment.SeniorId).Select(u => u.FullName).SingleOrDefaultAsync();
         response.AssessmentCompleted = await _context.Assessments.AnyAsync(a => a.AppointmentId == id && a.CompletedAt != null);
+        if (appointment.AppointmentType == "Assessment") response.CanMarkNoShow = (await bookings.AssessmentNoShowEligibleIdsAsync([id])).Contains(id);
         return Result.Success(response);
     }
 

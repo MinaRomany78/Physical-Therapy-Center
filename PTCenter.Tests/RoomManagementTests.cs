@@ -118,7 +118,8 @@ public sealed partial class BookingDatabaseTests
     [Fact]
     public async Task Active_occupancy_and_selected_time_availability_are_reported_separately_with_capacity_limits()
     {
-        var receipt = await service.CreateAsync(Assessment());
+        var request = Treatment(await PlanAsync(), 1); request.Deposit = 100; request.PaymentMethod = PaymentMethod.Cash;
+        var receipt = await service.CreateAsync(request);
         await ArriveForTest(receipt.Appointments.Single().Id);
         var rooms = new RoomService(db);
         Assert.Empty((await rooms.GetAvailableAsync(new() { StartsAt = [start] })).Value);

@@ -75,7 +75,7 @@ public sealed partial class BookingDatabaseTests : IAsyncLifetime
         Assert.Equal(0,result.TotalAmount);Assert.Equal("FreeAssessment",result.WaiverReason);
         Assert.Equal(InvoiceStatus.Waived,(await db.Invoices.SingleAsync()).Status);
         Assert.Empty(await db.Payments.ToListAsync());
-        var appointment=await db.Appointments.SingleAsync();Assert.Equal(TimeSpan.FromHours(1),appointment.EndTime-appointment.StartTime);
+        var appointment=await db.Appointments.SingleAsync();Assert.Equal(appointment.StartTime,appointment.EndTime);
         Assert.Null(appointment.ActualCheckOut);
     }
     [Fact] public async Task Legacy_archived_patient_does_not_hide_or_break_saved_financial_accounts()
@@ -269,7 +269,7 @@ public sealed partial class BookingDatabaseTests : IAsyncLifetime
     [Fact] public async Task Room_availability_excludes_reservations_for_any_selected_slot_and_cancellation_releases_them()
     {
         var rooms = new RoomService(db);
-        var receipt = await service.CreateAsync(Assessment());
+        var receipt = await service.CreateAsync(Treatment(await PlanAsync(), 1));
         Assert.Empty((await rooms.GetAvailableAsync(new() { StartsAt = [start] })).Value);
         Assert.Single((await rooms.GetAvailableAsync(new() { StartsAt = [start.AddHours(1)] })).Value);
         Assert.Empty((await rooms.GetAvailableAsync(new() { StartsAt = [start.AddDays(1), start] })).Value);
@@ -320,7 +320,7 @@ public sealed partial class BookingDatabaseTests : IAsyncLifetime
         var receipt = await service.CreateAsync(request);
         Assert.Single(receipt.Appointments);
         Assert.Equal(request.StartsAt[0], receipt.Appointments[0].StartTime);
-        request.StartsAt = [start.AddMinutes(30)];
+        request.StartsAt = [start.AddHours(1)];
         Assert.Contains("OutsideWorkingHours", (await service.PreviewAsync(request)).Appointments[0].Conflicts);
     }
 }

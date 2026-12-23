@@ -68,6 +68,7 @@ public partial class BookingService
             var a=rows.Single(r=>r.Id==original.Id);var bills=invoices.Where(i=>i.AppointmentId==a.Id).ToList();
             return new PTCenter.Application.Contracts.Bookings.BookedAppointment(a.Id,a.TreatmentPlanSessionId,
                 new DateTimeOffset(DateTime.SpecifyKind(a.StartTime,DateTimeKind.Utc)),new DateTimeOffset(DateTime.SpecifyKind(a.EndTime,DateTimeKind.Utc))) {
+                TimingMode=a.AppointmentType=="Assessment"?"ApproximateArrival":"FixedDuration",
                 ClinicianId=a.DoctorId??a.SeniorId,ClinicianName=names.GetValueOrDefault(a.DoctorId??a.SeniorId??""),RoomId=a.RoomId,RoomName=a.Room?.Name,
                 TreatmentPlanId=a.TreatmentPlanSession?.TreatmentPlanId,SessionNumber=a.TreatmentPlanSession?.SessionNumber,
                 CourseAgreementId=bills.Select(i=>i.CourseAgreementId).FirstOrDefault(),InvoiceIds=bills.Select(i=>i.Id).ToList()

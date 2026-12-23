@@ -112,7 +112,8 @@ public class ReceptionistService(ApplicationDbContext context, BookingService bo
                 Status = x.Status.ToString()
             })
             .ToListAsync();
-
+        var eligible = await bookings.AssessmentNoShowEligibleIdsAsync(sessions.Where(a => a.AppointmentType == "Assessment").Select(a => a.Id));
+        foreach (var session in sessions) session.CanMarkNoShow = eligible.Contains(session.Id);
         var pagedResponse = new PagedResponse<TodaySessionResponse>
         {
             Items = sessions,

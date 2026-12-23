@@ -15,12 +15,17 @@ public class RoomService(ApplicationDbContext context) : IRoomService
 
     public async Task<Result<List<RoomResponse>>> GetAvailableAsync(RoomAvailabilityRequest request)
     {
+        if (request.AppointmentType is not ("Assessment" or "Session"))
+            return Result.Failure<List<RoomResponse>>(new("Room.InvalidAppointmentType", "Select assessment or treatment availability.", 400));
         if (request.StartsAt.Count is < 1 or > 200 || request.StartsAt.Any(start => start > DateTimeOffset.MaxValue.AddHours(-1)))
             return Result.Failure<List<RoomResponse>>(new("Room.InvalidTimes", "Select between 1 and 200 valid appointment times.", 400));
         var intervals = request.StartsAt.Select(start => (Start: start.UtcDateTime, End: start.UtcDateTime.AddHours(1))).ToArray();
         var earliest = intervals.Min(slot => slot.Start);
         var latest = intervals.Max(slot => slot.End);
         var rooms = await _context.Rooms.AsNoTracking().Where(room => room.IsActive && room.Capacity > 0).OrderBy(room => room.Id).ToListAsync();
+        // An assessment arrival estimate assigns a candidate room without reserving an interval.
+        if (request.AppointmentType == "Assessment")
+            return Result.Success(await MapRoomsAsync(rooms, availableForRequestedTimes: true));
         var reservations = await _context.Appointments.AsNoTracking()
             .Where(a => a.RoomId != null && a.ActualCheckOut == null && (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.InProgress) &&
                 (a.Status == AppointmentStatus.InProgress && a.ActualCheckOut == null || a.StartTime < latest && a.EndTime > earliest))
@@ -89,7 +94,7 @@ public class RoomService(ApplicationDbContext context) : IRoomService
         if (request.Capacity <= 0)
             return Result.Failure<RoomResponse>(RoomErrors.InvalidCapacity);
 
-        var reservations=await _context.Appointments.AsNoTracking().Where(a=>a.RoomId==id && a.ActualCheckOut==null && (a.Status==AppointmentStatus.Pending || a.Status==AppointmentStatus.InProgress) && (a.EndTime>DateTime.UtcNow || a.Status==AppointmentStatus.InProgress && a.ActualCheckIn!=null)).ToListAsync();
+        var reservations=await _context.Appointments.AsNoTracking().Where(a=>a.RoomId==id && a.ActualCheckOut==null && (a.Status==AppointmentStatus.Pending || a.Status==AppointmentStatus.InProgress) && (a.AppointmentType!="Assessment" && a.EndTime>DateTime.UtcNow || a.Status==AppointmentStatus.InProgress && a.ActualCheckIn!=null)).ToListAsync();
         if(reservations.Count>0 && (ClinicalCapacity.Peak(reservations.Min(a=>a.StartTime),reservations.Max(a=>a.EndTime),reservations)>request.Capacity || reservations.Count(a=>ClinicalCapacity.Occupied(a))>request.Capacity))
             return Result.Failure<RoomResponse>(new("Room.CapacityReserved","Existing reservations or checked-in patients exceed this capacity. Review the appointments before reducing it.",409));
 
@@ -99,7 +104,7 @@ public class RoomService(ApplicationDbContext context) : IRoomService
                 x.RoomId == id &&
                 x.ActualCheckOut == null &&
                 (x.Status == AppointmentStatus.Pending || x.Status == AppointmentStatus.InProgress) &&
-                (x.EndTime > DateTime.UtcNow || x.Status == AppointmentStatus.InProgress && x.ActualCheckIn != null));
+                (x.AppointmentType != "Assessment" && x.EndTime > DateTime.UtcNow || x.Status == AppointmentStatus.InProgress && x.ActualCheckIn != null));
 
             if (hasFutureAppointments)
                 return Result.Failure<RoomResponse>(
@@ -134,7 +139,7 @@ public class RoomService(ApplicationDbContext context) : IRoomService
                 x.RoomId == id &&
                 x.ActualCheckOut == null &&
                 (x.Status == AppointmentStatus.Pending || x.Status == AppointmentStatus.InProgress) &&
-                (x.EndTime > DateTime.UtcNow || x.Status == AppointmentStatus.InProgress && x.ActualCheckIn != null));
+                (x.AppointmentType != "Assessment" && x.EndTime > DateTime.UtcNow || x.Status == AppointmentStatus.InProgress && x.ActualCheckIn != null));
 
             if (hasFutureAppointments)
                 return Result.Failure(RoomErrors.RoomHasFutureAppointments);

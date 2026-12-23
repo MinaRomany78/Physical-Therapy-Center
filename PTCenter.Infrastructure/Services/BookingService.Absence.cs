@@ -39,7 +39,7 @@ public partial class BookingService
     private async Task<RecoveryBooking> RecoveryRow(Appointment a, List<DoctorAbsence> absences)
     {
         var clinician = a.DoctorId ?? a.SeniorId ?? "";
-        var ids = absences.Where(x => x.DoctorId == clinician && ClinicianAbsenceRules.Overlaps(x, a.StartTime, a.EndTime)).Select(x => x.Id).ToList();
+        var ids = absences.Where(x => x.DoctorId == clinician && ClinicianAbsenceRules.Overlaps(x, a)).Select(x => x.Id).ToList();
         var contact = await db.AppointmentScheduleChanges.AsNoTracking().Where(c => c.AppointmentId == a.Id && c.AbsenceId != null && ids.Contains(c.AbsenceId.Value) && c.ContactOutcome != null)
             .OrderByDescending(c => c.ChangedAt).ThenByDescending(c => c.Id).Select(c => c.ContactOutcome).FirstOrDefaultAsync();
         return new(a.Id, a.PatientId, a.Patient.ApplicationUser.FullName, a.Patient.ApplicationUser.Gender.ToString(), a.AppointmentType, clinician,
@@ -49,18 +49,18 @@ public partial class BookingService
     {
         var absences = await db.DoctorAbsences.AsNoTracking().Where(a => !a.Withdrawn).ToListAsync();
         var query = RecoveryAppointments.AsNoTracking().Where(a => a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.InProgress);
-        if (date != null) { var start = ClinicCalendar.DayStart(date.Value); var end = ClinicCalendar.DayStart(date.Value.AddDays(1)); query = query.Where(a => a.StartTime < end && a.EndTime > start); }
+        if (date != null) { var start = ClinicCalendar.DayStart(date.Value); var end = ClinicCalendar.DayStart(date.Value.AddDays(1)); query = query.Where(a => a.StartTime < end && (a.AppointmentType == "Assessment" ? a.StartTime >= start : a.EndTime > start)); }
         var rows = new List<RecoveryBooking>();
         foreach (var a in (await query.OrderBy(a => a.StartTime).ThenBy(a => a.Id).ToListAsync()).Where(ClinicianAbsenceRules.Unstarted))
         {
-            if (absences.Any(x => x.DoctorId == (a.DoctorId ?? a.SeniorId) && ClinicianAbsenceRules.Overlaps(x, a.StartTime, a.EndTime))) rows.Add(await RecoveryRow(a, absences));
+            if (absences.Any(x => x.DoctorId == (a.DoctorId ?? a.SeniorId) && ClinicianAbsenceRules.Overlaps(x, a))) rows.Add(await RecoveryRow(a, absences));
         }
         return rows;
     }
     public async Task<AbsenceImpact> AbsenceImpactAsync(AbsenceRequest r)
     {
         await RecoveryClinician(r.ClinicianId); var period = AbsencePeriod(r);
-        var rows = await RecoveryAppointments.AsNoTracking().Where(a => (a.DoctorId == r.ClinicianId || a.SeniorId == r.ClinicianId) && a.StartTime < period.End && a.EndTime > period.Start).OrderBy(a => a.StartTime).ToListAsync();
+        var rows = await RecoveryAppointments.AsNoTracking().Where(a => (a.DoctorId == r.ClinicianId || a.SeniorId == r.ClinicianId) && a.StartTime < period.End && (a.AppointmentType == "Assessment" ? a.StartTime >= period.Start : a.EndTime > period.Start)).OrderBy(a => a.StartTime).ToListAsync();
         var result = new List<RecoveryBooking>(); foreach (var a in rows.Where(ClinicianAbsenceRules.Unstarted)) result.Add(await RecoveryRow(a, []));
         return new(period.Start, period.End, ClinicCalendar.Zone.Id, result);
     }
@@ -99,12 +99,12 @@ public partial class BookingService
         if (!withdraw)
         {
             var candidates = await db.Appointments.AsNoTracking().Where(a => (a.DoctorId == r.ClinicianId || a.SeniorId == r.ClinicianId)
-                && a.StartTime < range.End && a.EndTime > range.Start).ToListAsync();
+                && a.StartTime < range.End && (a.AppointmentType == "Assessment" ? a.StartTime >= range.Start : a.EndTime > range.Start)).ToListAsync();
             var otherAbsences = await db.DoctorAbsences.AsNoTracking()
                 .Where(a => a.Id != absence.Id && a.DoctorId == r.ClinicianId && !a.Withdrawn).ToListAsync();
             var affected = candidates.Count(a => ClinicianAbsenceRules.Unstarted(a) &&
-                (previous == null || a.StartTime >= previous.Value.End || a.EndTime <= previous.Value.Start) &&
-                !otherAbsences.Any(other => ClinicianAbsenceRules.Overlaps(other, a.StartTime, a.EndTime)));
+                (previous == null || a.StartTime >= previous.Value.End || (a.AppointmentType == "Assessment" ? a.StartTime < previous.Value.Start : a.EndTime <= previous.Value.Start)) &&
+                !otherAbsences.Any(other => ClinicianAbsenceRules.Overlaps(other, a)));
             if (affected > 0) await new InboxWriter(db).AbsenceAsync(absence, actor, affected);
         }
         await transaction.CommitAsync();
@@ -126,15 +126,17 @@ public partial class BookingService
     private async Task<List<string>> RecoveryConflicts(Appointment a, string clinician, string role, DateTime start, int room)
     {
         var hours = await db.DoctorSchedules.AsNoTracking().Where(h => h.DoctorId == clinician).ToListAsync(); var absences = await db.DoctorAbsences.AsNoTracking().Where(x => x.DoctorId == clinician && !x.Withdrawn).ToListAsync();
-        var duration = a.EndTime - a.StartTime;
+        var duration = a.AppointmentType == "Assessment" ? TimeSpan.Zero : a.EndTime - a.StartTime;
         var conflicts = WorkingTimeConflicts(new DateTimeOffset(DateTime.SpecifyKind(start, DateTimeKind.Utc)), hours, absences, duration);
         if((await WeeklyLimitAsync(a))?.Conflict(start) is {} frequencyConflict)conflicts.Add(frequencyConflict);
         // Keep-time replacement remains possible for an arrived, unstarted appointment whose scheduled time just passed.
         if (start == a.StartTime) conflicts.Remove("TimeInPast");
         var target = await db.Rooms.AsNoTracking().SingleOrDefaultAsync(r => r.Id == room && r.IsActive && r.Capacity > 0);
         if (target == null) { conflicts.Add("RoomRequired"); return conflicts; }
+        if (a.AppointmentType == "Assessment" && a.ActualCheckIn == null) return conflicts.Distinct().ToList();
         var others = await db.Appointments.AsNoTracking().Where(x => x.Id != a.Id && x.Status != AppointmentStatus.Cancelled && x.Status != AppointmentStatus.NoShow && x.Status != AppointmentStatus.Completed).ToListAsync();
-        conflicts.AddRange(ClinicalCapacity.Conflicts(start, start + duration, a.PatientId, clinician, room, others, role == "Doctor" && a.AppointmentType == "Session", target.Capacity, actual: true));
+        conflicts.AddRange(ClinicalCapacity.Conflicts(start, start + (duration == TimeSpan.Zero ? TimeSpan.FromTicks(1) : duration), a.PatientId, clinician, room, others, role == "Doctor" && a.AppointmentType == "Session", target.Capacity, actual: true,
+            completedAssessments: await CompletedAssessmentIdsAsync(others)));
         return conflicts.Distinct().ToList();
     }
     public async Task<RecoveryOptions> RecoveryOptionsAsync(int id, DateOnly? date = null)
@@ -147,13 +149,14 @@ public partial class BookingService
         var otherAppointments = await db.Appointments.AsNoTracking().Where(x => x.Id != a.Id && x.Status != AppointmentStatus.Cancelled && x.Status != AppointmentStatus.NoShow && x.Status != AppointmentStatus.Completed).ToListAsync();
         var weeklyLimit=await WeeklyLimitAsync(a);
         var matching = new List<RecoveryCandidate>(); var exceptions = new List<RecoveryCandidate>(); var nearest = new List<RecoveryCandidate>();
-        var duration = a.EndTime - a.StartTime;
+        var duration = a.AppointmentType == "Assessment" ? TimeSpan.Zero : a.EndTime - a.StartTime;
+        var completedAssessments = await CompletedAssessmentIdsAsync(otherAppointments);
         RecoveryCandidate? Candidate(BookingClinician clinician, DateTime start)
         {
             if(weeklyLimit?.Conflict(start)!=null)return null;
             var working = WorkingTimeConflicts(new DateTimeOffset(DateTime.SpecifyKind(start, DateTimeKind.Utc)), allHours.Where(h => h.DoctorId == clinician.Id), absences.Where(x => x.DoctorId == clinician.Id), duration);
             if (start == a.StartTime) working.Remove("TimeInPast"); if (working.Count > 0) return null;
-            foreach (var room in rooms) if (ClinicalCapacity.Conflicts(start, start + duration, a.PatientId, clinician.Id, room.Id, otherAppointments, clinician.Role == "Doctor" && a.AppointmentType == "Session", room.Capacity, actual: true).Count == 0) return new(clinician.Id, clinician.Name, clinician.Role, clinician.Gender, clinician.Gender == row.PatientGender, a.AppointmentType == "Session" && clinician.Role == "Senior", start, start + duration, room.Id, room.Name);
+            foreach (var room in rooms) if (a.AppointmentType == "Assessment" && a.ActualCheckIn == null || ClinicalCapacity.Conflicts(start, start + (duration == TimeSpan.Zero ? TimeSpan.FromTicks(1) : duration), a.PatientId, clinician.Id, room.Id, otherAppointments, clinician.Role == "Doctor" && a.AppointmentType == "Session", room.Capacity, actual: true, completedAssessments: completedAssessments).Count == 0) return new(clinician.Id, clinician.Name, clinician.Role, clinician.Gender, clinician.Gender == row.PatientGender, a.AppointmentType == "Session" && clinician.Role == "Senior", start, start + duration, room.Id, room.Name);
             return null;
         }
         foreach (var clinician in clinicians) { var c = Candidate(clinician, a.StartTime); if (c != null) (c.GenderMatch ? matching : exceptions).Add(c); }
@@ -219,7 +222,7 @@ public partial class BookingService
     {
         if (ScheduleVersion(a) != version) throw Rule("StaleSchedule", "This appointment changed. Your selection is retained; reload the available options.", 409);
         var x = await db.DoctorAbsences.AsNoTracking().SingleOrDefaultAsync(x => x.Id == absence);
-        if (x == null || x.DoctorId != (a.DoctorId ?? a.SeniorId) || !ClinicianAbsenceRules.Overlaps(x, a.StartTime, a.EndTime)) throw Rule("RecoveryResolved", "The recorded absence no longer affects this booking.", 409);
+        if (x == null || x.DoctorId != (a.DoctorId ?? a.SeniorId) || !ClinicianAbsenceRules.Overlaps(x, a)) throw Rule("RecoveryResolved", "The recorded absence no longer affects this booking.", 409);
     }
     public async Task<RecoveryReceipt> ResolveAbsenceAsync(int id, RecoveryRequest r, string actor)
     {
@@ -236,7 +239,7 @@ public partial class BookingService
         var audit = await RecoveryAudit(a, r.OperationKey, fingerprint, r.AbsenceId, actor, r.Action, r.Reason);
         var previousDoctor = a.DoctorId;
         var previousSenior = a.SeniorId;
-        audit.ClinicianId = r.ClinicianId; audit.ClinicianName = clinician.Name; audit.NewStart = r.StartTime.UtcDateTime; audit.NewEnd = audit.NewStart + (a.EndTime - a.StartTime); audit.NewRoomId = r.RoomId; audit.NewRoomName = await db.Rooms.Where(x => x.Id == r.RoomId).Select(x => x.Name).SingleAsync();
+        audit.ClinicianId = r.ClinicianId; audit.ClinicianName = clinician.Name; audit.NewStart = r.StartTime.UtcDateTime; audit.NewEnd = audit.NewStart + (a.AppointmentType == "Assessment" ? TimeSpan.Zero : a.EndTime - a.StartTime); audit.NewRoomId = r.RoomId; audit.NewRoomName = await db.Rooms.Where(x => x.Id == r.RoomId).Select(x => x.Name).SingleAsync();
         audit.GenderException = mismatch; audit.ConsentMethod = mismatch ? "Phone" : null; audit.ConsentRecordedAt = mismatch ? DateTime.UtcNow : null; audit.ConsentReason = mismatch ? r.ExceptionReason?.Trim() : null; audit.ContactOutcome = "Agreed";
         a.DoctorId = clinician.Role == "Doctor" ? r.ClinicianId : null; a.SeniorId = clinician.Role == "Senior" ? r.ClinicianId : null; a.StartTime = audit.NewStart; a.EndTime = audit.NewEnd; a.RoomId = r.RoomId; a.UpdatedBy = actor;
         if (a.TreatmentPlanSession != null) a.TreatmentPlanSession.SessionDate = a.StartTime;
@@ -267,6 +270,6 @@ public partial class BookingService
     public async Task RequireNotAbsentAsync(Appointment a)
     {
         var clinician = a.DoctorId ?? a.SeniorId; var absences = await db.DoctorAbsences.AsNoTracking().Where(x => x.DoctorId == clinician && !x.Withdrawn).ToListAsync();
-        if (absences.Any(x => ClinicianAbsenceRules.Overlaps(x, a.StartTime, a.EndTime))) throw Rule("ClinicianAbsent", "Needs attention: resolve this booking or correct the absence before starting treatment.", 409);
+        if (absences.Any(x => ClinicianAbsenceRules.Overlaps(x, a))) throw Rule("ClinicianAbsent", "Needs attention: resolve this booking or correct the absence before starting treatment.", 409);
     }
 }

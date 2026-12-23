@@ -54,7 +54,10 @@ public record CheckoutReview(DateOnly Date, List<CheckoutReviewItem> Items, Date
     public bool IsClosed => CanCloseDay && ReviewedAt != null;
 }
 public record BookingClinician(string Id, string Name, string Gender, string Role, bool Preferred, int CurrentLoad);
-public record BookingSlot(DateTimeOffset StartTime, DateTimeOffset EndTime, List<string> Conflicts);
+public record BookingSlot(DateTimeOffset StartTime, DateTimeOffset EndTime, List<string> Conflicts)
+{
+    public string TimingMode { get; init; } = "FixedDuration";
+}
 public record BookingPreview(List<BookingSlot> Appointments, List<string> Errors, decimal TotalAmount,
     decimal PatientAmount, decimal InsuranceAmount, decimal Deposit, decimal RemainingAmount, string? WaiverReason)
 {
@@ -64,6 +67,7 @@ public record BookingPreview(List<BookingSlot> Appointments, List<string> Errors
 }
 public record BookedAppointment(int Id, int? TreatmentPlanSessionId, DateTimeOffset StartTime, DateTimeOffset EndTime)
 {
+    public string TimingMode { get; init; } = "FixedDuration";
     public string? ClinicianId { get; init; }
     public string? ClinicianName { get; init; }
     public int? RoomId { get; init; }

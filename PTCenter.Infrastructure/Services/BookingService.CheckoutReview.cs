@@ -23,9 +23,11 @@ public partial class BookingService
                 a.AppointmentType == "Assessment" && !db.Assessments.Any(s => s.AppointmentId == a.Id && s.CompletedAt != null) ? "SeniorSignoff" :
                 a.AppointmentType == "Session" && a.TreatmentEndedAt == null ? "FinishTreatment" : "Checkout",
                 a.ActualCheckIn != null && a.ActualCheckOut == null && a.Status == AppointmentStatus.InProgress && (a.AppointmentType != "Session" || a.TreatmentEndedAt != null),
-                a.Status == AppointmentStatus.Pending && a.ActualCheckIn == null && a.ActualCheckOut == null && a.TreatmentStartedAt == null && a.EndTime <= CurrentUtc,
+                a.AppointmentType != "Assessment" && a.Status == AppointmentStatus.Pending && a.ActualCheckIn == null && a.ActualCheckOut == null && a.TreatmentStartedAt == null && a.EndTime <= CurrentUtc,
                 a.AppointmentType == "Assessment" && (a.EndTime <= CurrentUtc || a.ActualCheckIn != null) && !db.Assessments.Any(s => s.AppointmentId == a.Id && s.CompletedAt != null)))
             .ToListAsync();
+        var eligible = await AssessmentNoShowEligibleIdsAsync(rows.Where(r => r.AppointmentType == "Assessment").Select(r => r.AppointmentId));
+        rows = rows.Select(r => r.AppointmentType == "Assessment" ? r with { CanMarkNoShow = eligible.Contains(r.AppointmentId) } : r).ToList();
         var reviewed = await db.ReceptionDayReviews.AsNoTracking().Where(r => r.ClinicDate == today).Select(r => (DateTime?)r.ReviewedAt).SingleOrDefaultAsync();
         return new(today, rows, reviewed);
     }

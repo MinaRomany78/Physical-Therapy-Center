@@ -90,7 +90,10 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
                       join userRole in db.Roles on membership.RoleId equals userRole.Id
                       where user.IsActive && userRole.Name == role && (gender == null || user.Gender == gender)
                       select new { user.Id, user.FullName, user.Gender, user.LockoutEnd }).ToListAsync();
-        var active = await db.Appointments.AsNoTracking().Where(a => a.Status == AppointmentStatus.InProgress && (a.DoctorId != null && a.TreatmentStartedAt != null && a.TreatmentEndedAt == null || a.SeniorId != null && a.ActualCheckIn != null && a.ActualCheckOut == null))
+        var active = await db.Appointments.AsNoTracking().Where(a =>
+            a.Status == AppointmentStatus.InProgress && a.DoctorId != null && a.TreatmentStartedAt != null && a.TreatmentEndedAt == null ||
+            a.SeniorId != null && a.ActualCheckIn != null && (a.Status == AppointmentStatus.InProgress || a.Status == AppointmentStatus.Completed) &&
+                (a.AppointmentType == "Assessment" ? !db.Assessments.Any(s => s.AppointmentId == a.Id && s.CompletedAt != null) : a.Status == AppointmentStatus.InProgress && a.ActualCheckOut == null))
             .Select(a => new { a.DoctorId, a.SeniorId }).ToListAsync();
         return users.Where(u => u.LockoutEnd == null || u.LockoutEnd <= DateTimeOffset.UtcNow)
             .Select(u => new BookingClinician(u.Id, u.FullName, u.Gender.ToString(), role, u.Id == preferred, active.Count(a => a.DoctorId == u.Id || a.SeniorId == u.Id)))
@@ -146,21 +149,21 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         if(treatment && plan?.FrequencyPerWeek == null) errors.Add("FrequencyRequired");
         foreach (var start in request.StartsAt)
         {
-            var end = start.AddMinutes(60);
+            var end = treatment ? start.AddMinutes(60) : start;
             var local = TimeZoneInfo.ConvertTime(start, ClinicTimeZone);
             var localEnd = TimeZoneInfo.ConvertTime(end, ClinicTimeZone);
             var conflicts = new List<string>();
             if(plan?.FrequencyPerWeek is int frequency && weekly.GetValueOrDefault(ClinicCalendar.Week(start)) + request.StartsAt.Count(s=>ClinicCalendar.Week(s)==ClinicCalendar.Week(start)) > frequency)
                 conflicts.Add("WeeklyFrequencyLimit");
-            conflicts.AddRange(WorkingTimeConflicts(start, schedules, absences));
-            if (request.StartsAt.Count(s => s < end && s.AddMinutes(60) > start) > 1) conflicts.Add("DuplicateSlot");
+            conflicts.AddRange(WorkingTimeConflicts(start, schedules, absences, treatment ? null : TimeSpan.Zero));
+            if (treatment && request.StartsAt.Count(s => s < end && s.AddMinutes(60) > start) > 1) conflicts.Add("DuplicateSlot");
             var utc = start.UtcDateTime; var utcEnd = end.UtcDateTime;
             var overlaps = await db.Appointments.AsNoTracking().Where(a => a.Id != excludeAppointment &&
                 a.Status != AppointmentStatus.Cancelled && a.Status != AppointmentStatus.NoShow && a.Status != AppointmentStatus.Completed &&
                 (a.StartTime < utcEnd && a.EndTime > utc || a.Status == AppointmentStatus.InProgress && a.ActualCheckOut == null) &&
                 (a.PatientId == request.PatientId || a.RoomId == request.RoomId || a.DoctorId == request.ClinicianId || a.SeniorId == request.ClinicianId)).ToListAsync();
-            conflicts.AddRange(IntervalConflicts(start, request.PatientId, request.ClinicianId, request.RoomId, overlaps, treatment, roomCapacity));
-            slots.Add(new(start.ToUniversalTime(), end.ToUniversalTime(), conflicts));
+            if (treatment) conflicts.AddRange(IntervalConflicts(start, request.PatientId, request.ClinicianId, request.RoomId, overlaps, treatment, roomCapacity));
+            slots.Add(new(start.ToUniversalTime(), end.ToUniversalTime(), conflicts) { TimingMode = treatment ? "FixedDuration" : "ApproximateArrival" });
         }
         if (treatment && plan != null && checkFinancial)
         {
@@ -325,7 +328,7 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         var previousSenior = appointment.SeniorId;
         var previousStart = appointment.StartTime;
         var previousRoom = appointment.RoomId;
-        var duration=appointment.EndTime-appointment.StartTime;
+        var duration=appointment.AppointmentType == "Assessment" ? TimeSpan.Zero : appointment.EndTime-appointment.StartTime;
         appointment.StartTime = request.StartTime.UtcDateTime; appointment.EndTime = appointment.StartTime+duration;
         appointment.DoctorId = appointment.AppointmentType == "Session" && !seniorCoverage ? request.ClinicianId : null;
         appointment.SeniorId = appointment.AppointmentType == "Assessment" || seniorCoverage ? request.ClinicianId : null;
@@ -456,9 +459,8 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
             var clinicianId = appointment.DoctorId ?? appointment.SeniorId;
             if (appointment.InsuranceFunded && !(await ContextAsync(appointment.PatientId)).InsuranceApproved)
                 throw Rule("InsuranceApprovalRequired", "Insurance-funded treatment requires current verified approval.", 409);
-            if (await db.Appointments.Where(ClinicalCapacity.Occupancy).AnyAsync(a => a.Id != id &&
-                (a.PatientId == appointment.PatientId ||
-                appointment.SeniorId != null && (a.DoctorId == appointment.SeniorId || a.SeniorId == appointment.SeniorId))))
+            if (await db.Appointments.Where(ClinicalCapacity.Occupancy).AnyAsync(a => a.Id != id && a.PatientId == appointment.PatientId) ||
+                appointment.SeniorId != null && await SeniorHasActiveVisitAsync(appointment.SeniorId, id))
                 throw Rule("ActualOccupancy", "The patient or room is still occupied. Record departure before reusing the room.", 409);
             var roomCapacity = await db.Rooms.Where(r=>r.Id==appointment.RoomId && r.IsActive).Select(r=>r.Capacity).SingleOrDefaultAsync();
             var roomLoad = await db.Appointments.Where(ClinicalCapacity.Occupancy).CountAsync(a=>a.Id!=id && a.RoomId==appointment.RoomId);
@@ -504,7 +506,7 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         }
         var assessment = existing ?? new Assessment { AppointmentId = appointment.Id, PatientId = patient.Id, SeniorId = appointment.SeniorId!, CreatedBy = actor };
         assessment.Diagnosis = request.Diagnosis.Trim(); assessment.ConditionType = request.TreatmentType;
-        assessment.Priority = "Routine"; assessment.CompletedAt = DateTime.UtcNow; assessment.AssessmentDate = DateTime.UtcNow; assessment.UpdatedBy = actor;
+        assessment.Priority = "Routine"; assessment.CompletedAt = CurrentUtc; assessment.AssessmentDate = CurrentUtc; assessment.UpdatedBy = actor;
         assessment.DraftJson = null;
         var plan = existing?.TreatmentPlan;
         if (plan != null)
@@ -538,7 +540,7 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         }
         if (string.IsNullOrWhiteSpace(assessment.Diagnosis)) throw Rule("ClinicalDetailsRequired", "A saved diagnosis is required before completion.");
         if (assessment.CompletedAt == null) {
-            assessment.CompletedAt = DateTime.UtcNow; assessment.UpdatedBy = actor;
+            assessment.CompletedAt = CurrentUtc; assessment.UpdatedBy = actor;
             if(assessment.AppointmentId is int signedAppointment) await MarkAssessmentDeliveredAsync(signedAppointment,assessment.CompletedAt.Value);
             await db.SaveChangesAsync();
             var planId = await db.TreatmentPlans.Where(p => p.AssessmentId == id).Select(p => (int?)p.Id).SingleOrDefaultAsync();

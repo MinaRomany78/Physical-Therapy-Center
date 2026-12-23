@@ -135,7 +135,9 @@ public class BookingHttpTests
         var reconciled = (await client.GetFromJsonAsync<BookingReceipt>($"/api/Bookings/operations/{request.IdempotencyKey}"))!;
         var unavailable = await client.PostAsJsonAsync("/api/Rooms/availability", new { request.StartsAt });
         Assert.Equal(HttpStatusCode.OK, unavailable.StatusCode);
-        Assert.Empty((await unavailable.Content.ReadFromJsonAsync<List<PTCenter.Application.Contracts.Rooms.RoomResponse>>())!);
+        var unreserved = Assert.Single((await unavailable.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>()).EnumerateArray());
+        Assert.Equal("Available", unreserved.GetProperty("status").GetString());
+        Assert.Equal(0, unreserved.GetProperty("currentLoad").GetInt32());
         Assert.Equal(receipt.Appointments[0].Id,reconciled.Appointments[0].Id);
         var directory = await client.GetFromJsonAsync<System.Text.Json.JsonElement>("/api/Appointments/GetAll");
         var appointmentJson = directory.GetProperty("items")[0];

@@ -14,7 +14,7 @@ public static class ClinicalCapacity
         a.Status is AppointmentStatus.Pending or AppointmentStatus.InProgress && a.ActualCheckOut == null;
     public static int Peak(DateTime start, DateTime end, IEnumerable<Appointment> source, bool actual = false)
     {
-        var points = source.Where(a => a.StartTime < end && a.EndTime > start || actual && Occupied(a))
+        var points = source.Where(a => a.AppointmentType != "Assessment" && a.StartTime < end && a.EndTime > start || actual && Occupied(a))
             .SelectMany(a => new[] {
                 (At: actual && Occupied(a) ? start : (a.StartTime < start ? start : a.StartTime), Delta: 1),
                 (At: actual && Occupied(a) ? end : (a.EndTime > end ? end : a.EndTime), Delta: -1)
@@ -23,14 +23,15 @@ public static class ClinicalCapacity
         foreach(var p in points) { load += p.Delta; peak = Math.Max(peak, load); }
         return peak;
     }
-    public static List<string> Conflicts(DateTime start, DateTime end, int patient, string clinician, int room, IEnumerable<Appointment> source, bool doctorTreatment, int roomCapacity = 1, bool actual = false)
+    public static List<string> Conflicts(DateTime start, DateTime end, int patient, string clinician, int room, IEnumerable<Appointment> source, bool doctorTreatment, int roomCapacity = 1, bool actual = false, IReadOnlySet<int>? completedAssessments = null)
     {
         var appointments = source.Where(Live).ToList();
-        bool Intersects(Appointment a) => a.StartTime < end && a.EndTime > start;
+        bool Intersects(Appointment a) => a.AppointmentType != "Assessment" && a.StartTime < end && a.EndTime > start;
         var conflicts = new List<string>();
         if (appointments.Any(a => a.PatientId == patient && (Intersects(a) || actual && Occupied(a)))) conflicts.Add("PatientConflict");
         if (Peak(start,end,appointments.Where(a => a.RoomId == room),actual) >= roomCapacity) conflicts.Add("RoomConflict");
-        var related = appointments.Where(a => a.DoctorId == clinician || a.SeniorId == clinician).Where(a => a.TreatmentEndedAt == null).ToList();
+        var related = appointments.Where(a => a.DoctorId == clinician || a.SeniorId == clinician)
+            .Where(a => a.TreatmentEndedAt == null && (a.AppointmentType != "Assessment" || actual && !(completedAssessments?.Contains(a.Id) ?? false))).ToList();
         var seniors = related.Where(a => a.SeniorId == clinician);
         if (seniors.Any(a => Intersects(a) || actual && Occupied(a))) conflicts.Add("ClinicianConflict");
         var doctors = related.Where(a => a.DoctorId == clinician && (Intersects(a) || actual && Running(a))).ToList();

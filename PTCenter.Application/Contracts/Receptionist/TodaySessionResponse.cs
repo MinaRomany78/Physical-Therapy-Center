@@ -8,6 +8,7 @@ namespace PTCenter.Application.Contracts.Receptionist
         {
             public int Id { get; set; }
             public bool AssessmentCompleted { get; set; }
+            public bool CanMarkNoShow { get; set; }
             public int PatientId { get; set; }
             public string? DoctorId { get; set; }
             public string? SeniorId { get; set; }

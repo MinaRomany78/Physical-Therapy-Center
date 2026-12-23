@@ -22,8 +22,9 @@ public partial class BookingService
         var local=TimeZoneInfo.ConvertTime(start,ClinicTimeZone);var end=TimeZoneInfo.ConvertTime(start.Add(duration??TimeSpan.FromMinutes(60)),ClinicTimeZone);var conflicts=new List<string>();
         if(start<=CurrentInstant)conflicts.Add("TimeInPast");
         if(!schedules.Any())conflicts.Add("WorkingHoursNotConfigured");
-        else if(!schedules.Any(s=>s.DayOfWeek==(int)local.DayOfWeek && s.StartTime<=TimeOnly.FromDateTime(local.DateTime) && s.EndTime>=TimeOnly.FromDateTime(end.DateTime) && local.Date==end.Date))conflicts.Add("OutsideWorkingHours");
-        if(absences.Any(a=>ClinicianAbsenceRules.Overlaps(a,start.UtcDateTime,end.UtcDateTime)))conflicts.Add("ClinicianAbsent");
+        else if(!schedules.Any(s=>s.DayOfWeek==(int)local.DayOfWeek && s.StartTime<=TimeOnly.FromDateTime(local.DateTime) &&
+            (duration == TimeSpan.Zero ? s.EndTime>TimeOnly.FromDateTime(local.DateTime) : s.EndTime>=TimeOnly.FromDateTime(end.DateTime)) && local.Date==end.Date))conflicts.Add("OutsideWorkingHours");
+        if(absences.Any(a=>ClinicianAbsenceRules.Overlaps(a,start.UtcDateTime,duration == TimeSpan.Zero ? start.UtcDateTime.AddTicks(1) : end.UtcDateTime)))conflicts.Add("ClinicianAbsent");
         return conflicts;
     }
 
@@ -107,7 +108,7 @@ public partial class BookingService
         if(weeklyLimit?.Conflict(ClinicCalendar.DayStart(date)) is {} frequencyConflict)notices.Add(frequencyConflict);
         if(hours.Count==0)notices.Add("WorkingHoursNotConfigured");if(absences.Count>0)notices.Add("ClinicianAbsent");
         var localTimes=new SortedSet<DateTime>();
-        var duration=appointment.EndTime-appointment.StartTime;
+        var duration=appointment.AppointmentType == "Assessment" ? TimeSpan.Zero : appointment.EndTime-appointment.StartTime;
         foreach(var schedule in hours.Where(s=>s.DayOfWeek==(int)dayStart.DayOfWeek)) {
             var first=date.ToDateTime(schedule.StartTime);var last=date.ToDateTime(schedule.EndTime)-duration;
             for(var time=first;time<=last;time=time.AddMinutes(30))localTimes.Add(time);
@@ -122,7 +123,7 @@ public partial class BookingService
             var start=new DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(local,ClinicTimeZone));
             if(weeklyLimit?.Conflict(start.UtcDateTime)!=null)continue;
             if(WorkingTimeConflicts(start,hours,absences,duration).Count>0)continue;
-            foreach(var room in rooms)if(ClinicalCapacity.Conflicts(start.UtcDateTime,start.UtcDateTime+duration,appointment.PatientId,clinician,room.Id,candidates,doctorTreatment,room.Capacity).Count==0)slots.Add(new(start.UtcDateTime,start.UtcDateTime+duration,room.Id,room.Name,room.Capacity));
+            foreach(var room in rooms)if(appointment.AppointmentType == "Assessment" || ClinicalCapacity.Conflicts(start.UtcDateTime,start.UtcDateTime+duration,appointment.PatientId,clinician,room.Id,candidates,doctorTreatment,room.Capacity).Count==0)slots.Add(new(start.UtcDateTime,start.UtcDateTime+duration,room.Id,room.Name,room.Capacity));
         }
         return new(id,ScheduleVersion(appointment),appointment.StartTime,appointment.EndTime,appointment.RoomId,clinician,clinicianName,date,slots,notices);
     }

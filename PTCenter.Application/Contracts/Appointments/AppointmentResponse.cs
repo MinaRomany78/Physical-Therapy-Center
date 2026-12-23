@@ -13,6 +13,7 @@ namespace PTCenter.Application.Contracts.Appointments
         public DateTime? TreatmentStartedAt { get; set; }
         public DateTime? TreatmentEndedAt { get; set; }
         public bool AssessmentCompleted { get; set; }
+        public bool CanMarkNoShow { get; set; }
         public int PatientId { get; set; }
         public string PatientName { get; set; } = default!;
         public string? DoctorId { get; set; }

@@ -29,8 +29,12 @@ public partial class BookingService
         if (appointment.Status != AppointmentStatus.Pending || appointment.ActualCheckIn != null || appointment.ActualCheckOut != null ||
             appointment.TreatmentStartedAt != null || appointment.TreatmentEndedAt != null)
             throw Rule("AttendanceLocked", "Only an unarrived, unstarted pending appointment can be closed through this action.", 409);
-        if (noShow && appointment.EndTime >= CurrentUtc)
-            throw Rule("NoShowTooEarly", "No-show can be recorded only after the scheduled appointment end.", 409);
+        if (noShow && (appointment.AppointmentType == "Assessment"
+                ? !(await AssessmentNoShowEligibleIdsAsync([id])).Contains(id)
+                : appointment.EndTime >= CurrentUtc))
+            throw Rule("NoShowTooEarly", appointment.AppointmentType == "Assessment"
+                ? "An unarrived assessment can be marked no-show only after the clinic's working day ends in Africa/Cairo."
+                : "No-show can be recorded only after the scheduled appointment end.", 409);
         if (!noShow && appointment.StartTime <= CurrentUtc)
             throw Rule("CancellationWindow", "Only an upcoming unarrived appointment can be cancelled.", 409);
         var actorName = await db.Users.Where(u => u.Id == actor).Select(u => u.FullName).SingleOrDefaultAsync()
