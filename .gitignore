@@ -5,6 +5,7 @@
 
 # User-specific files
 .tools/
+.demo/
 *.rsuser
 *.suo
 *.user

@@ -37,7 +37,7 @@ public sealed class BookingTestHost : WebApplicationFactory<Program>
     }
 
     internal const string Key = "Local-test-key-only-never-valid-in-production-123456789";
-    public TestClinicClock Clock { get; } = new(new DateTimeOffset(2030, 2, 4, 10, 0, 0, TimeSpan.Zero));
+    public TestClinicClock Clock { get; } = new(new DateTimeOffset(2030, 2, 4, 9, 50, 0, TimeSpan.Zero));
     private readonly string databasePath = Path.Combine(Path.GetTempPath(), $"ptcenter-booking-tests-{Guid.NewGuid():N}.db");
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {

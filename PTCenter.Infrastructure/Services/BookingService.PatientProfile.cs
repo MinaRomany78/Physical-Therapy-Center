@@ -17,10 +17,10 @@ public partial class BookingService
     // Booking/reschedule availability uses planned reservations; live occupancy is enforced at arrival/start.
     private static List<string> IntervalConflicts(DateTimeOffset start,int patientId,string clinicianId,int roomId,IEnumerable<Appointment> candidates,bool doctorTreatment=true,int roomCapacity=1)
         => ClinicalCapacity.Conflicts(start.UtcDateTime,start.UtcDateTime.AddMinutes(60),patientId,clinicianId,roomId,candidates,doctorTreatment,roomCapacity);
-    private static List<string> WorkingTimeConflicts(DateTimeOffset start,IEnumerable<DoctorSchedule> schedules,IEnumerable<DoctorAbsence> absences,TimeSpan? duration=null)
+    private List<string> WorkingTimeConflicts(DateTimeOffset start,IEnumerable<DoctorSchedule> schedules,IEnumerable<DoctorAbsence> absences,TimeSpan? duration=null)
     {
         var local=TimeZoneInfo.ConvertTime(start,ClinicTimeZone);var end=TimeZoneInfo.ConvertTime(start.Add(duration??TimeSpan.FromMinutes(60)),ClinicTimeZone);var conflicts=new List<string>();
-        if(start<=DateTimeOffset.UtcNow)conflicts.Add("TimeInPast");
+        if(start<=CurrentInstant)conflicts.Add("TimeInPast");
         if(!schedules.Any())conflicts.Add("WorkingHoursNotConfigured");
         else if(!schedules.Any(s=>s.DayOfWeek==(int)local.DayOfWeek && s.StartTime<=TimeOnly.FromDateTime(local.DateTime) && s.EndTime>=TimeOnly.FromDateTime(end.DateTime) && local.Date==end.Date))conflicts.Add("OutsideWorkingHours");
         if(absences.Any(a=>ClinicianAbsenceRules.Overlaps(a,start.UtcDateTime,end.UtcDateTime)))conflicts.Add("ClinicianAbsent");

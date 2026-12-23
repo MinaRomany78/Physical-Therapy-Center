@@ -1,0 +1,2154 @@
+{
+  "dataset": "egyptian-clinic-v3-20261222-20261222",
+  "anchor": "2026-12-22",
+  "backend_tests": {
+    "PASS": 298
+  },
+  "matrix_verification": {
+    "PASS": 418,
+    "EXECUTED_SETUP_NOT_INDEPENDENTLY_ASSERTED": 1,
+    "LIMITATION": 2,
+    "NOT_EXECUTED_UNSUPPORTED": 4,
+    "NOT_EXECUTED": 8
+  },
+  "matrix_rows": 433,
+  "seed_checks": {
+    "PASS": 62,
+    "LIMITATION": 2
+  },
+  "supplemental_checks": {
+    "PASS": 33
+  },
+  "trx_times": {
+    "creation": "2026-12-22T20:29:03.0907286+02:00",
+    "queuing": "2026-12-22T20:29:03.0907290+02:00",
+    "start": "2026-12-22T20:28:57.1616771+02:00",
+    "finish": "2026-12-22T20:30:54.3908654+02:00"
+  },
+  "created_counts": {
+    "AppointmentScheduleChanges": 18,
+    "Appointments": 1080,
+    "AspNetRoleClaims": 0,
+    "AspNetRoles": 0,
+    "AspNetUserClaims": 0,
+    "AspNetUserLogins": 0,
+    "AspNetUserRoles": 136,
+    "AspNetUserTokens": 0,
+    "AspNetUsers": 136,
+    "Assessments": 107,
+    "BookingBatches": 217,
+    "ClinicSettings": 0,
+    "DoctorAbsences": 0,
+    "DoctorSchedules": 60,
+    "InboxNotifications": 1260,
+    "InsuranceChequeReceipts": 9,
+    "InsuranceClaimSubmissions": 9,
+    "InsuranceClaims": 211,
+    "InsuranceCompanies": 3,
+    "InsuranceDetails": 41,
+    "InsuranceDocuments": 0,
+    "Invoices": 1188,
+    "Notifications": 0,
+    "OTPVerifies": 0,
+    "Patients": 120,
+    "Payments": 778,
+    "ReAssessments": 7,
+    "ReassessmentRequests": 13,
+    "ReceptionDayReviews": 0,
+    "Rooms": 6,
+    "SessionNotes": 0,
+    "TreatmentCourseAgreements": 105,
+    "TreatmentPlanSessions": 1130,
+    "TreatmentPlans": 105,
+    "TreatmentSessionRecords": 616
+  },
+  "business_fingerprint": "50E280A5E8EFB6CE0F90D3C317356E2490FB0A58C8A54C4B07EC1D86C1F10DF6",
+  "tests": [
+    {
+      "id": "TST-5DD3C25E3C68",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Assessment_requires_Senior_and_treatment_can_be_covered_by_Senior_with_real_clinical_completion_once",
+      "result": "PASS",
+      "duration": "00:00:06.1999220",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:58"
+    },
+    {
+      "id": "TST-CAE3C36EFD32",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Corrected_absence_recalculates_unresolved_cases_and_preserves_legacy_full_day_semantics",
+      "result": "PASS",
+      "duration": "00:00:03.2554207",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:174"
+    },
+    {
+      "id": "TST-AB16C563C216",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Covered_Senior_remains_named_and_reschedulable_in_the_existing_patient_profile",
+      "result": "PASS",
+      "duration": "00:00:10.1922443",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:200"
+    },
+    {
+      "id": "TST-4A68AB27C226",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Every_recovery_confirmation_revalidates_clinician_patient_room_and_absence_conflicts(conflict: \"DoctorCapacity\")",
+      "result": "PASS",
+      "duration": "00:00:03.9803481",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:140"
+    },
+    {
+      "id": "TST-8A7AB80E1758",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Every_recovery_confirmation_revalidates_clinician_patient_room_and_absence_conflicts(conflict: \"DoctorSameRoom\")",
+      "result": "PASS",
+      "duration": "00:00:03.8933227",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:140"
+    },
+    {
+      "id": "TST-3C346BFF6D64",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Every_recovery_confirmation_revalidates_clinician_patient_room_and_absence_conflicts(conflict: \"PartialAbsence\")",
+      "result": "PASS",
+      "duration": "00:00:04.0563116",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:140"
+    },
+    {
+      "id": "TST-636960F9FD3B",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Every_recovery_confirmation_revalidates_clinician_patient_room_and_absence_conflicts(conflict: \"PatientConflict\")",
+      "result": "PASS",
+      "duration": "00:00:04.1737263",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:140"
+    },
+    {
+      "id": "TST-1A75A5FB406C",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Every_recovery_confirmation_revalidates_clinician_patient_room_and_absence_conflicts(conflict: \"RoomConflict\")",
+      "result": "PASS",
+      "duration": "00:00:04.2146176",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:140"
+    },
+    {
+      "id": "TST-E7CA5B6D6BCA",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Every_recovery_confirmation_revalidates_clinician_patient_room_and_absence_conflicts(conflict: \"SeniorAssessment\")",
+      "result": "PASS",
+      "duration": "00:00:04.1149936",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:140"
+    },
+    {
+      "id": "TST-29A4E41AD960",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Every_recovery_confirmation_revalidates_clinician_patient_room_and_absence_conflicts(conflict: \"SeniorTreatment\")",
+      "result": "PASS",
+      "duration": "00:00:04.4757685",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:140"
+    },
+    {
+      "id": "TST-E66E2B834EF3",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Full_day_and_partial_absences_count_partial_overlap_deduplicate_exclude_started_and_preserve_schedule",
+      "result": "PASS",
+      "duration": "00:00:05.3686159",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:39"
+    },
+    {
+      "id": "TST-571701CB8056",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Gender_exception_requires_phone_agreement_is_audited_and_contacts_remain_open",
+      "result": "PASS",
+      "duration": "00:00:04.6912338",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:97"
+    },
+    {
+      "id": "TST-56D5B0323C97",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Reschedule_changes_one_appointment_and_two_reception_edits_cannot_overwrite_each_other",
+      "result": "PASS",
+      "duration": "00:00:04.2284571",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:163"
+    },
+    {
+      "id": "TST-B57AE7BBD15D",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Saved_room_capacity_is_respected_and_recovery_retains_nonstandard_original_duration",
+      "result": "PASS",
+      "duration": "00:00:04.1147657",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:185"
+    },
+    {
+      "id": "TST-93E04F84ADCD",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Senior_assessment_conflict_and_taken_slots_reject_atomically_and_correction_keeps_agreed_moves",
+      "result": "PASS",
+      "duration": "00:00:04.2639597",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:109"
+    },
+    {
+      "id": "TST-7FEE1CF18A83",
+      "test": "PTCenter.Tests.AbsenceRecoveryHttpTests.Unauthorized_absence_and_recovery_requests_are_denied_and_stale_edits_do_not_overwrite",
+      "result": "PASS",
+      "duration": "00:00:03.4095676",
+      "source": "PTCenter.Tests/AbsenceRecoveryHttpTests.cs:122"
+    },
+    {
+      "id": "TST-7D5751798361",
+      "test": "PTCenter.Tests.AssessmentReminderHttpTests.Legacy_draft_reminder_resolves_through_the_shared_inbox_and_checks_current_senior_assignment",
+      "result": "PASS",
+      "duration": "00:00:04.0885520",
+      "source": "PTCenter.Tests/AssessmentReminderHttpTests.cs:16"
+    },
+    {
+      "id": "TST-20EECBAEDA61",
+      "test": "PTCenter.Tests.AssessmentReminderHttpTests.Reminder_is_durable_scoped_to_assigned_senior_and_opens_existing_visit",
+      "result": "PASS",
+      "duration": "00:00:06.9067293",
+      "source": "PTCenter.Tests/AssessmentReminderHttpTests.cs:50"
+    },
+    {
+      "id": "TST-380E5B02EFD0",
+      "test": "PTCenter.Tests.AttendancePolicyTests.Arrival_uses_Cairo_calendar_date_allows_same_day_early_arrival_and_rejects_other_days",
+      "result": "PASS",
+      "duration": "00:00:03.4234214",
+      "source": "PTCenter.Tests/AttendancePolicyTests.cs:16"
+    },
+    {
+      "id": "TST-C3C978DC3A45",
+      "test": "PTCenter.Tests.AttendancePolicyTests.Cancellation_requires_reason_and_employee_and_cannot_bypass_protected_status_transitions",
+      "result": "PASS",
+      "duration": "00:00:03.5516551",
+      "source": "PTCenter.Tests/AttendancePolicyTests.cs:77"
+    },
+    {
+      "id": "TST-BCD9728520FC",
+      "test": "PTCenter.Tests.AttendancePolicyTests.No_show_waits_for_end_is_audited_once_and_retains_money_and_course_allocation",
+      "result": "PASS",
+      "duration": "00:00:04.1009527",
+      "source": "PTCenter.Tests/AttendancePolicyTests.cs:40"
+    },
+    {
+      "id": "TST-4A51EAEA7466",
+      "test": "PTCenter.Tests.BookingDatabaseTests.A_legacy_session_update_cannot_claim_payment_or_actual_completion",
+      "result": "PASS",
+      "duration": "00:00:00.1143455",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:231"
+    },
+    {
+      "id": "TST-65952AD54299",
+      "test": "PTCenter.Tests.BookingDatabaseTests.A_new_assessment_requires_rescheduling_the_existing_active_appointment",
+      "result": "PASS",
+      "duration": "00:00:00.1047186",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:253"
+    },
+    {
+      "id": "TST-75412F9F0636",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Actual_check_in_and_out_are_explicit_and_completion_is_counted_once",
+      "result": "PASS",
+      "duration": "00:00:00.2041374",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:159"
+    },
+    {
+      "id": "TST-4FF89C9F0696",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Actual_payment_method_is_required_and_invoice_payment_retry_cannot_duplicate_collection",
+      "result": "PASS",
+      "duration": "00:00:00.1442508",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:199"
+    },
+    {
+      "id": "TST-A6F66B0C4B9F",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Ambiguous_historical_prices_require_review_without_adding_or_rewriting_charges",
+      "result": "PASS",
+      "duration": "00:00:00.0517301",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:126"
+    },
+    {
+      "id": "TST-E42C3245DDEF",
+      "test": "PTCenter.Tests.BookingDatabaseTests.An_overdue_appointment_remains_occupied_until_explicit_check_out",
+      "result": "PASS",
+      "duration": "00:00:00.1405783",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:241"
+    },
+    {
+      "id": "TST-325E5D9EC930",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Arrival_treatment_notes_completion_and_departure_are_distinct_and_replay_safe",
+      "result": "PASS",
+      "duration": "00:00:00.4340515",
+      "source": "PTCenter.Tests/DoctorWorkspaceTests.cs:33"
+    },
+    {
+      "id": "TST-D9E860FD1383",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Availability_and_atomic_save_reject_real_conflicts_and_preserve_draft_target(conflict: \"absence\")",
+      "result": "PASS",
+      "duration": "00:00:00.3869073",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:87"
+    },
+    {
+      "id": "TST-25A18A65E49B",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Availability_and_atomic_save_reject_real_conflicts_and_preserve_draft_target(conflict: \"doctor\")",
+      "result": "PASS",
+      "duration": "00:00:00.2984080",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:87"
+    },
+    {
+      "id": "TST-0176EAC64112",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Availability_and_atomic_save_reject_real_conflicts_and_preserve_draft_target(conflict: \"maintenance\")",
+      "result": "PASS",
+      "duration": "00:00:00.4333699",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:87"
+    },
+    {
+      "id": "TST-9C069477CFA9",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Availability_and_atomic_save_reject_real_conflicts_and_preserve_draft_target(conflict: \"patient\")",
+      "result": "PASS",
+      "duration": "00:00:00.2869447",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:87"
+    },
+    {
+      "id": "TST-E6B8BDD4E6D1",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Availability_and_atomic_save_reject_real_conflicts_and_preserve_draft_target(conflict: \"room\")",
+      "result": "PASS",
+      "duration": "00:00:00.2806554",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:87"
+    },
+    {
+      "id": "TST-9D549D38E6C6",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Availability_and_atomic_save_reject_real_conflicts_and_preserve_draft_target(conflict: \"zeroCapacity\")",
+      "result": "PASS",
+      "duration": "00:00:00.2586428",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:87"
+    },
+    {
+      "id": "TST-46C5142F0DC7",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Availability_uses_injected_clinic_clock_for_historical_replay_and_past_rejection",
+      "result": "PASS",
+      "duration": "00:00:00.0223618",
+      "source": "PTCenter.Tests/BookingClockTests.cs:7"
+    },
+    {
+      "id": "TST-C417E6EA2ECD",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Available_times_use_saved_Cairo_hours_across_DST_without_converting_invalid_midnight(year: 2027, month: 1, day: 15, utcHour: 6)",
+      "result": "PASS",
+      "duration": "00:00:00.0852180",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:134"
+    },
+    {
+      "id": "TST-8E7BD7882C50",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Available_times_use_saved_Cairo_hours_across_DST_without_converting_invalid_midnight(year: 2027, month: 4, day: 30, utcHour: 5)",
+      "result": "PASS",
+      "duration": "00:00:00.1011639",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:134"
+    },
+    {
+      "id": "TST-463A8A7DDC31",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Billing_rejects_changed_retry_details_without_another_receipt",
+      "result": "PASS",
+      "duration": "00:00:00.1259448",
+      "source": "PTCenter.Tests/ReceptionFinancialAuditTests.cs:71"
+    },
+    {
+      "id": "TST-01F43B8189E6",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Bulk_checks_each_interval_and_actual_overdue_treatments_keep_their_capacity",
+      "result": "PASS",
+      "duration": "00:00:00.6485026",
+      "source": "PTCenter.Tests/DoctorWorkspaceTests.cs:74"
+    },
+    {
+      "id": "TST-4D3B596935DF",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Bulk_package_allocates_discount_deposit_and_installments_without_marking_all_sessions_paid",
+      "result": "PASS",
+      "duration": "00:00:00.2456857",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:117"
+    },
+    {
+      "id": "TST-69B3A6B59B43",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Cancellation_and_reschedule_reuse_session_invoice_and_payment_coverage",
+      "result": "PASS",
+      "duration": "00:00:00.5503703",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:62"
+    },
+    {
+      "id": "TST-19F4B1B5634D",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Cancelled_or_no_show_assessments_do_not_block_rebooking(status: Cancelled)",
+      "result": "PASS",
+      "duration": "00:00:00.0966143",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:86"
+    },
+    {
+      "id": "TST-27A3C76DEFF1",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Cancelled_or_no_show_assessments_do_not_block_rebooking(status: NoShow)",
+      "result": "PASS",
+      "duration": "00:00:00.0672544",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:86"
+    },
+    {
+      "id": "TST-91D696045B66",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Cash_free_assessment_creates_waiver_and_no_payment",
+      "result": "PASS",
+      "duration": "00:00:00.0958137",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:72"
+    },
+    {
+      "id": "TST-0BD8CC38083A",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Cash_paid_assessment_cannot_be_booked_with_a_Doctor_or_wrong_gender_Senior",
+      "result": "PASS",
+      "duration": "00:00:00.0174812",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:113"
+    },
+    {
+      "id": "TST-0B78A21F6416",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Cent_allocation_conserves_totals_and_nonnegative_patient_insurer_shares",
+      "result": "PASS",
+      "duration": "00:00:00.0149867",
+      "source": "PTCenter.Tests/ReceptionFinancialAuditTests.cs:60"
+    },
+    {
+      "id": "TST-356987C11703",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Checkout_review_carries_over_older_unsigned_visits_and_cannot_be_signed_early",
+      "result": "PASS",
+      "duration": "00:00:00.1576053",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:112"
+    },
+    {
+      "id": "TST-0BE74E6C6329",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Clinical_signoff_releases_the_block_and_checkout_completes_the_daily_review",
+      "result": "PASS",
+      "duration": "00:00:00.1105001",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:97"
+    },
+    {
+      "id": "TST-A0A9EB370B46",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Compatible_historical_charges_and_receipts_are_reused_without_rewriting_amounts",
+      "result": "PASS",
+      "duration": "00:00:00.1390253",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:117"
+    },
+    {
+      "id": "TST-43BF8BCD4891",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Completed_assessment_and_plan_are_saved_atomically_by_assigned_Senior",
+      "result": "PASS",
+      "duration": "00:00:00.2834293",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:169"
+    },
+    {
+      "id": "TST-555FB6AD987D",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Conflicts_reject_the_whole_batch_without_partial_booking_or_charge",
+      "result": "PASS",
+      "duration": "00:00:00.2484053",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:135"
+    },
+    {
+      "id": "TST-39BB5EBE6C9F",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Consumed_legacy_sessions_without_a_reconcilable_invoice_are_not_charged_again",
+      "result": "PASS",
+      "duration": "00:00:00.0666253",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:161"
+    },
+    {
+      "id": "TST-68FD29ADC03B",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Context_requires_explicit_completion_not_severity_or_empty_cache",
+      "result": "PASS",
+      "duration": "00:00:00.0354825",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:65"
+    },
+    {
+      "id": "TST-56F64861AD29",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Copay_collection_does_not_mark_unsettled_insurer_liability_paid",
+      "result": "PASS",
+      "duration": "00:00:00.0831186",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:191"
+    },
+    {
+      "id": "TST-961FF4B290A1",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Daily_reporting_uses_Cairo_boundaries_including_23_and_25_hour_days(instant: \"2026-04-24T12:00:00Z\", start: \"2026-04-23T22:00:00Z\", end: \"2026-04-24T21:00:00Z\")",
+      "result": "PASS",
+      "duration": "00:00:00.0003415",
+      "source": "PTCenter.Tests/ReceptionFinancialAuditTests.cs:20"
+    },
+    {
+      "id": "TST-DCFFD998BB59",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Daily_reporting_uses_Cairo_boundaries_including_23_and_25_hour_days(instant: \"2026-10-29T12:00:00Z\", start: \"2026-10-28T21:00:00Z\", end: \"2026-10-29T22:00:00Z\")",
+      "result": "PASS",
+      "duration": "00:00:00.0000518",
+      "source": "PTCenter.Tests/ReceptionFinancialAuditTests.cs:20"
+    },
+    {
+      "id": "TST-6150FAC14E1D",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Daily_reporting_uses_Cairo_boundaries_including_23_and_25_hour_days(instant: \"2026-10-31T12:00:00Z\", start: \"2026-10-30T22:00:00Z\", end: \"2026-10-31T22:00:00Z\")",
+      "result": "PASS",
+      "duration": "00:00:00.0004609",
+      "source": "PTCenter.Tests/ReceptionFinancialAuditTests.cs:20"
+    },
+    {
+      "id": "TST-B85139BC8F84",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Daily_review_reopens_if_another_unresolved_visit_is_booked_after_completion",
+      "result": "PASS",
+      "duration": "00:00:00.0924475",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:125"
+    },
+    {
+      "id": "TST-3862EC352E00",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Dashboard_and_today_sessions_use_Cairo_day_and_actual_patient_and_insurer_receipts",
+      "result": "PASS",
+      "duration": "00:00:00.1782194",
+      "source": "PTCenter.Tests/ReceptionFinancialAuditTests.cs:26"
+    },
+    {
+      "id": "TST-9F7BA7263F77",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Departed_unsigned_assessment_blocks_preview_and_commit_without_another_charge",
+      "result": "PASS",
+      "duration": "00:00:00.5338348",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:12"
+    },
+    {
+      "id": "TST-1C599311AB75",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Direct_commit_rejection_persists_the_senior_reminder_and_deduplicates_repeated_attempts",
+      "result": "PASS",
+      "duration": "00:00:00.2012793",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:35"
+    },
+    {
+      "id": "TST-14C97C2F83FC",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Early_checkout_releases_the_original_reserved_interval_without_reactivating_maintenance_rooms",
+      "result": "PASS",
+      "duration": "00:00:00.0795054",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:296"
+    },
+    {
+      "id": "TST-19F1B6735DFF",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Explicit_insurer_receipts_never_pay_a_patients_balance_or_check_in_gate(payer: \"Insurance\")",
+      "result": "PASS",
+      "duration": "00:00:00.1476115",
+      "source": "PTCenter.Tests/ReceptionFinancialAuditTests.cs:49"
+    },
+    {
+      "id": "TST-DB544D536ABE",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Explicit_insurer_receipts_never_pay_a_patients_balance_or_check_in_gate(payer: \"Insurer\")",
+      "result": "PASS",
+      "duration": "00:00:00.4370963",
+      "source": "PTCenter.Tests/ReceptionFinancialAuditTests.cs:49"
+    },
+    {
+      "id": "TST-5EAB3E6214F0",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Full_interval_sweep_allows_two_distinct_rooms_and_rejects_third_partial_overlap",
+      "result": "PASS",
+      "duration": "00:00:00.8325291",
+      "source": "PTCenter.Tests/DoctorWorkspaceTests.cs:56"
+    },
+    {
+      "id": "TST-397108A9C278",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Fully_allocated_directory_excludes_plan_until_cancellation_but_keeps_general_directory_and_other_plans",
+      "result": "PASS",
+      "duration": "00:00:00.4979439",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:40"
+    },
+    {
+      "id": "TST-DFDA81BAB2CE",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Future_assessment_blocks_duplicates_without_requesting_premature_signoff",
+      "result": "PASS",
+      "duration": "00:00:00.0481088",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:51"
+    },
+    {
+      "id": "TST-55EB46BDA9CE",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Future_planned_capacity_is_separate_from_actual_overdue_start_capacity",
+      "result": "PASS",
+      "duration": "00:00:00.0019120",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:70"
+    },
+    {
+      "id": "TST-41044BFB41AC",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Historical_completed_status_does_not_invent_treatment_or_departure_timestamps",
+      "result": "PASS",
+      "duration": "00:00:00.0756175",
+      "source": "PTCenter.Tests/DoctorWorkspaceTests.cs:130"
+    },
+    {
+      "id": "TST-1490AF50E441",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Historical_package_shortfall_can_be_collected_across_saved_batch_invoices",
+      "result": "PASS",
+      "duration": "00:00:00.4153744",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:144"
+    },
+    {
+      "id": "TST-656A5EF6C62D",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Ineligible_records_are_not_reopened_by_either_reschedule_path(status: Cancelled)",
+      "result": "PASS",
+      "duration": "00:00:00.2248683",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:109"
+    },
+    {
+      "id": "TST-E2043DE66F4B",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Ineligible_records_are_not_reopened_by_either_reschedule_path(status: Completed)",
+      "result": "PASS",
+      "duration": "00:00:00.2444390",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:109"
+    },
+    {
+      "id": "TST-6997DFFFFF3E",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Ineligible_records_are_not_reopened_by_either_reschedule_path(status: InProgress)",
+      "result": "PASS",
+      "duration": "00:00:00.2308839",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:109"
+    },
+    {
+      "id": "TST-68F478C78329",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Ineligible_records_are_not_reopened_by_either_reschedule_path(status: NoShow)",
+      "result": "PASS",
+      "duration": "00:00:00.2184300",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:109"
+    },
+    {
+      "id": "TST-9CC14FA6C9D9",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Inline_reschedule_preserves_course_other_sessions_finances_and_audits_once(dayOffset: 0)",
+      "result": "PASS",
+      "duration": "00:00:00.3414901",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:55"
+    },
+    {
+      "id": "TST-998279F9D144",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Inline_reschedule_preserves_course_other_sessions_finances_and_audits_once(dayOffset: 5)",
+      "result": "PASS",
+      "duration": "00:00:00.9801411",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:55"
+    },
+    {
+      "id": "TST-6A9F605B30A7",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Installment_collection_is_atomic_idempotent_and_updates_actual_package_coverage",
+      "result": "PASS",
+      "duration": "00:00:00.1489864",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:178"
+    },
+    {
+      "id": "TST-AA3306665964",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Insurance_copay_extremes_reconcile_and_partial_receipts_return_exact_patient_shortfall(copay: 0)",
+      "result": "PASS",
+      "duration": "00:00:00.1686293",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:52"
+    },
+    {
+      "id": "TST-14AF86D82972",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Insurance_copay_extremes_reconcile_and_partial_receipts_return_exact_patient_shortfall(copay: 100)",
+      "result": "PASS",
+      "duration": "00:00:00.1944510",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:52"
+    },
+    {
+      "id": "TST-9FC82F9972F3",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Insurance_copay_extremes_reconcile_and_partial_receipts_return_exact_patient_shortfall(copay: 20)",
+      "result": "PASS",
+      "duration": "00:00:00.2606496",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:52"
+    },
+    {
+      "id": "TST-3886BF07DADE",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Insurance_discount_and_two_discount_modes_are_rejected_atomically",
+      "result": "PASS",
+      "duration": "00:00:00.0992128",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:102"
+    },
+    {
+      "id": "TST-6A2FD09E3D31",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Insurance_earnings_claims_and_actual_settlements_remain_separate",
+      "result": "PASS",
+      "duration": "00:00:01.0567055",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:83"
+    },
+    {
+      "id": "TST-0D670EDF64C0",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Insurance_package_uses_saved_copay_and_only_approved_sessions(copay: 0, shortfall: 0)",
+      "result": "PASS",
+      "duration": "00:00:00.2528751",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:75"
+    },
+    {
+      "id": "TST-CE447AFD837F",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Insurance_package_uses_saved_copay_and_only_approved_sessions(copay: 100, shortfall: 100)",
+      "result": "PASS",
+      "duration": "00:00:00.2297547",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:75"
+    },
+    {
+      "id": "TST-DEBF55578409",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Insurance_package_uses_saved_copay_and_only_approved_sessions(copay: 20, shortfall: 20)",
+      "result": "PASS",
+      "duration": "00:00:00.2215300",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:75"
+    },
+    {
+      "id": "TST-39131ECBC581",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Insurance_treatment_enforces_approval_and_remaining_limits_and_uses_percentage_as_percentage",
+      "result": "PASS",
+      "duration": "00:00:00.1245104",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:141"
+    },
+    {
+      "id": "TST-C17BC75FA145",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Invalid_financial_agreements_never_create_bookings_or_payments",
+      "result": "PASS",
+      "duration": "00:00:00.1305590",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:218"
+    },
+    {
+      "id": "TST-0D464634BA58",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Legacy_archived_patient_does_not_hide_or_break_saved_financial_accounts",
+      "result": "PASS",
+      "duration": "00:00:00.3713322",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:81"
+    },
+    {
+      "id": "TST-F3D6BD423CD3",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Legacy_completed_sessions_consume_plan_capacity_without_inventing_appointments",
+      "result": "PASS",
+      "duration": "00:00:00.0464916",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:258"
+    },
+    {
+      "id": "TST-16B705BEDFC7",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Legacy_unsigned_draft_also_blocks_booking_and_notifies_its_senior",
+      "result": "PASS",
+      "duration": "00:00:00.0520182",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:73"
+    },
+    {
+      "id": "TST-1D9EFC2ACB21",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Live_occupied_room_does_not_reserve_future_planned_slots_indefinitely",
+      "result": "PASS",
+      "duration": "00:00:00.1245981",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:280"
+    },
+    {
+      "id": "TST-6C71F44FF0B7",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Merge_absence_and_retained_Senior_reschedules_enforce_weekly_limit_without_financial_mutation",
+      "result": "PASS",
+      "duration": "00:00:00.6173772",
+      "source": "PTCenter.Tests/Pr6MergeIntegrationTests.cs:38"
+    },
+    {
+      "id": "TST-D1291F3416A5",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Merge_absence_recovery_does_not_offer_a_move_into_a_full_prescribed_week",
+      "result": "PASS",
+      "duration": "00:00:00.2027176",
+      "source": "PTCenter.Tests/Pr6MergeIntegrationTests.cs:29"
+    },
+    {
+      "id": "TST-CAAC6528DF72",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Merge_enriched_booking_receipt_identifies_covering_Senior_and_retains_original_invoice_links",
+      "result": "PASS",
+      "duration": "00:00:00.2763238",
+      "source": "PTCenter.Tests/Pr6MergeIntegrationTests.cs:58"
+    },
+    {
+      "id": "TST-C4DF8423C360",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Nonconcurrent_partial_overlaps_do_not_become_a_false_third_patient",
+      "result": "PASS",
+      "duration": "00:00:00.2552427",
+      "source": "PTCenter.Tests/DoctorWorkspaceTests.cs:66"
+    },
+    {
+      "id": "TST-39446A2BD2D1",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Older_signed_assessment_does_not_hide_another_unsigned_assessment",
+      "result": "PASS",
+      "duration": "00:00:00.0465589",
+      "source": "PTCenter.Tests/OpenAssessmentBookingTests.cs:61"
+    },
+    {
+      "id": "TST-0B1AFED5C5EE",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Package_discount_applies_once_to_prescribed_course(kind: \"Fixed\", value: 10, total: 290)",
+      "result": "PASS",
+      "duration": "00:00:00.1620657",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:16"
+    },
+    {
+      "id": "TST-FFA2727E249E",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Package_discount_applies_once_to_prescribed_course(kind: \"None\", value: 0, total: 300)",
+      "result": "PASS",
+      "duration": "00:00:00.1834887",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:16"
+    },
+    {
+      "id": "TST-9DBB6EEC4362",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Package_discount_applies_once_to_prescribed_course(kind: \"Percent\", value: 10, total: 270)",
+      "result": "PASS",
+      "duration": "00:00:00.1653736",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:16"
+    },
+    {
+      "id": "TST-82CE02BC270E",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Package_is_reused_across_batches_and_rounding_sums_exactly",
+      "result": "PASS",
+      "duration": "00:00:00.1553730",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:37"
+    },
+    {
+      "id": "TST-4D7E80BF922D",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Paid_assessment_requires_explicit_price_and_booking_is_not_payment",
+      "result": "PASS",
+      "duration": "00:00:00.0367341",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:99"
+    },
+    {
+      "id": "TST-C7273046BB17",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Patient_shortfall_still_blocks_start_while_insurer_outstanding_does_not",
+      "result": "PASS",
+      "duration": "00:00:00.8315191",
+      "source": "PTCenter.Tests/DoctorWorkspaceTests.cs:87"
+    },
+    {
+      "id": "TST-76050165CF03",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Pending_insurance_assessment_is_waived_with_no_liability",
+      "result": "PASS",
+      "duration": "00:00:00.0726115",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:106"
+    },
+    {
+      "id": "TST-CCE2FED7736A",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Per_session_discount_requires_actual_payment_for_that_session(kind: \"Fixed\", value: 12.5, price: 87.5)",
+      "result": "PASS",
+      "duration": "00:00:00.1017974",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:26"
+    },
+    {
+      "id": "TST-839AC3268F1C",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Per_session_discount_requires_actual_payment_for_that_session(kind: \"Percent\", value: 12.5, price: 87.5)",
+      "result": "PASS",
+      "duration": "00:00:00.1125348",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:26"
+    },
+    {
+      "id": "TST-D72F1A3B6305",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Per_session_gate_and_summary_do_not_use_another_sessions_receipts",
+      "result": "PASS",
+      "duration": "00:00:00.2085352",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:133"
+    },
+    {
+      "id": "TST-44F1A41C292E",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Profile_print_times_keep_Reception_and_clinical_events_separate",
+      "result": "PASS",
+      "duration": "00:00:02.6320627",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:32"
+    },
+    {
+      "id": "TST-B8F86AC78A90",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Profile_separates_patient_coverage_from_insurer_settlement_and_multiple_courses",
+      "result": "PASS",
+      "duration": "00:00:00.2278527",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:126"
+    },
+    {
+      "id": "TST-2B7F03D70664",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Reassessment_is_a_direct_clinical_review_even_with_unpaid_patient_and_unapproved_insurance",
+      "result": "PASS",
+      "duration": "00:00:00.6660180",
+      "source": "PTCenter.Tests/DoctorWorkspaceTests.cs:99"
+    },
+    {
+      "id": "TST-437E7F1B8B3B",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Rescheduling_preserves_appointment_invoice_payment_and_package_balances",
+      "result": "PASS",
+      "duration": "00:00:00.1153667",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:150"
+    },
+    {
+      "id": "TST-CC713F8D7D42",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Retry_replays_committed_records_and_rejects_changed_intent",
+      "result": "PASS",
+      "duration": "00:00:00.1786567",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:128"
+    },
+    {
+      "id": "TST-4F2C99BDFB6C",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Review_cancellation_requires_reason_and_does_not_change_ordinary_treatment",
+      "result": "PASS",
+      "duration": "00:00:00.1641360",
+      "source": "PTCenter.Tests/DoctorWorkspaceTests.cs:122"
+    },
+    {
+      "id": "TST-D8F6DA1C0B3E",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Room_availability_excludes_reservations_for_any_selected_slot_and_cancellation_releases_them",
+      "result": "PASS",
+      "duration": "00:00:00.0989884",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:269"
+    },
+    {
+      "id": "TST-C7DA9DB97088",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Room_capacity_sweeps_partial_intervals_and_keeps_one_doctors_patients_in_different_rooms",
+      "result": "PASS",
+      "duration": "00:00:00.0014053",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:17"
+    },
+    {
+      "id": "TST-574C72B9810E",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Saved_availability_and_absences_are_enforced_before_any_records_are_created",
+      "result": "PASS",
+      "duration": "00:00:00.0555876",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:210"
+    },
+    {
+      "id": "TST-E61D0C290676",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Saving_explicit_Cairo_working_hours_unblocks_a_missing_schedule_and_allows_booking",
+      "result": "PASS",
+      "duration": "00:00:00.0993963",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:308"
+    },
+    {
+      "id": "TST-764E28BEFB43",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Slot_discovery_does_not_introduce_a_new_booking_horizon_policy",
+      "result": "PASS",
+      "duration": "00:00:00.1188096",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:139"
+    },
+    {
+      "id": "TST-5DA75F2FC466",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Slot_list_excludes_itself_and_uses_Cairo_day_and_UTC_with_saved_hours",
+      "result": "PASS",
+      "duration": "00:00:00.3192340",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:76"
+    },
+    {
+      "id": "TST-397F306E46AC",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Stale_expected_version_rejects_second_receptionist_change_and_changed_retry_intent",
+      "result": "PASS",
+      "duration": "00:00:00.2853655",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:117"
+    },
+    {
+      "id": "TST-D8536B4DACDB",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Ten_bulk_rows_keep_dates_assignments_sessions_and_financial_links_after_reload",
+      "result": "PASS",
+      "duration": "00:00:00.5717170",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:63"
+    },
+    {
+      "id": "TST-36745564D34A",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Two_paid_package_sessions_do_not_cover_a_third_and_collection_is_idempotent",
+      "result": "PASS",
+      "duration": "00:00:00.2212848",
+      "source": "PTCenter.Tests/CourseFinanceTests.cs:48"
+    },
+    {
+      "id": "TST-E6230C69ECF8",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Unknown_funding_is_not_silently_treated_as_cash",
+      "result": "PASS",
+      "duration": "00:00:00.0208609",
+      "source": "PTCenter.Tests/BookingDatabaseTests.cs:264"
+    },
+    {
+      "id": "TST-03E982EA4074",
+      "test": "PTCenter.Tests.BookingDatabaseTests.Weekly_frequency_counts_existing_bookings_and_released_cancellations",
+      "result": "PASS",
+      "duration": "00:00:00.2986075",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:28"
+    },
+    {
+      "id": "TST-C1812522582D",
+      "test": "PTCenter.Tests.BookingHttpTests.Authenticated_preview_booking_and_reconciliation_use_real_local_database_records",
+      "result": "PASS",
+      "duration": "00:00:02.4137752",
+      "source": "PTCenter.Tests/BookingHttpTests.cs:105"
+    },
+    {
+      "id": "TST-105C95494FDB",
+      "test": "PTCenter.Tests.BookingHttpTests.Booking_requires_authenticated_staff_and_preserves_role_restrictions",
+      "result": "PASS",
+      "duration": "00:00:00.8924525",
+      "source": "PTCenter.Tests/BookingHttpTests.cs:94"
+    },
+    {
+      "id": "TST-13D0391EAF6F",
+      "test": "PTCenter.Tests.BookingMigrationTests.Absence_recovery_migration_is_additive_and_preserves_legacy_day_absences_and_finances",
+      "result": "PASS",
+      "duration": "00:00:03.5253258",
+      "source": "PTCenter.Tests/BookingMigrationTests.cs:61"
+    },
+    {
+      "id": "TST-222DF6894B09",
+      "test": "PTCenter.Tests.BookingMigrationTests.Daily_checkout_review_migration_is_additive_and_does_not_rewrite_clinical_or_financial_records",
+      "result": "PASS",
+      "duration": "00:00:00.9953554",
+      "source": "PTCenter.Tests/BookingMigrationTests.cs:11"
+    },
+    {
+      "id": "TST-A30FE4D7B7C3",
+      "test": "PTCenter.Tests.BookingMigrationTests.Doctor_migration_is_additive_and_does_not_infer_history_or_touch_financial_records",
+      "result": "PASS",
+      "duration": "00:00:00.7821553",
+      "source": "PTCenter.Tests/BookingMigrationTests.cs:69"
+    },
+    {
+      "id": "TST-77CC50DD141B",
+      "test": "PTCenter.Tests.BookingMigrationTests.Merged_migration_chain_retains_registration_cheque_and_clinical_models_without_schema_drift",
+      "result": "PASS",
+      "duration": "00:00:01.8440353",
+      "source": "PTCenter.Tests/BookingMigrationTests.cs:25"
+    },
+    {
+      "id": "TST-C9E355296F5F",
+      "test": "PTCenter.Tests.BookingMigrationTests.SqlServer_migration_matches_the_current_model_and_generates_without_a_database_connection",
+      "result": "PASS",
+      "duration": "00:00:01.2387770",
+      "source": "PTCenter.Tests/BookingMigrationTests.cs:79"
+    },
+    {
+      "id": "TST-583AE4790D08",
+      "test": "PTCenter.Tests.CeoTablePaginationTests.Delivered_invoice_pages_do_not_page_totals_or_change_the_saved_scope(size: 10)",
+      "result": "PASS",
+      "duration": "00:00:08.1793120",
+      "source": "PTCenter.Tests/CeoTablePaginationTests.cs:72"
+    },
+    {
+      "id": "TST-7B921B9582EF",
+      "test": "PTCenter.Tests.CeoTablePaginationTests.Delivered_invoice_pages_do_not_page_totals_or_change_the_saved_scope(size: 25)",
+      "result": "PASS",
+      "duration": "00:00:07.4358959",
+      "source": "PTCenter.Tests/CeoTablePaginationTests.cs:72"
+    },
+    {
+      "id": "TST-652BD7B65873",
+      "test": "PTCenter.Tests.CeoTablePaginationTests.Delivered_invoice_pages_do_not_page_totals_or_change_the_saved_scope(size: 50)",
+      "result": "PASS",
+      "duration": "00:00:07.0335170",
+      "source": "PTCenter.Tests/CeoTablePaginationTests.cs:72"
+    },
+    {
+      "id": "TST-095AD951FD85",
+      "test": "PTCenter.Tests.CeoTablePaginationTests.Directory_pages_use_requested_sizes_real_totals_and_stable_order(size: 10)",
+      "result": "PASS",
+      "duration": "00:00:07.1945006",
+      "source": "PTCenter.Tests/CeoTablePaginationTests.cs:54"
+    },
+    {
+      "id": "TST-9F4BE179CC4C",
+      "test": "PTCenter.Tests.CeoTablePaginationTests.Directory_pages_use_requested_sizes_real_totals_and_stable_order(size: 25)",
+      "result": "PASS",
+      "duration": "00:00:06.8180060",
+      "source": "PTCenter.Tests/CeoTablePaginationTests.cs:54"
+    },
+    {
+      "id": "TST-5CE95EF110B2",
+      "test": "PTCenter.Tests.CeoTablePaginationTests.Directory_pages_use_requested_sizes_real_totals_and_stable_order(size: 50)",
+      "result": "PASS",
+      "duration": "00:00:07.5156954",
+      "source": "PTCenter.Tests/CeoTablePaginationTests.cs:54"
+    },
+    {
+      "id": "TST-7C349DAFCED3",
+      "test": "PTCenter.Tests.CeoTablePaginationTests.Financial_report_paging_retains_full_filtered_totals_and_disjoint_rows",
+      "result": "PASS",
+      "duration": "00:00:12.0499098",
+      "source": "PTCenter.Tests/CeoTablePaginationTests.cs:88"
+    },
+    {
+      "id": "TST-652C30F2A933",
+      "test": "PTCenter.Tests.CeoTablePaginationTests.Unsupported_sizes_and_non_administrative_reads_remain_rejected",
+      "result": "PASS",
+      "duration": "00:00:03.0610496",
+      "source": "PTCenter.Tests/CeoTablePaginationTests.cs:110"
+    },
+    {
+      "id": "TST-9B52CD705427",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Existing_administrative_read_scope_remains_available(role: \"Admin\")",
+      "result": "PASS",
+      "duration": "00:00:01.9694277",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:19"
+    },
+    {
+      "id": "TST-23023A863182",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Existing_administrative_read_scope_remains_available(role: \"Owner\")",
+      "result": "PASS",
+      "duration": "00:00:01.4688524",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:19"
+    },
+    {
+      "id": "TST-60046AF0B78A",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Finance_reports_use_allocations_and_current_balances_exclude_waived_and_preserve_historical_company",
+      "result": "PASS",
+      "duration": "00:00:03.8017735",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:88"
+    },
+    {
+      "id": "TST-269CBE86C356",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Future_appointments_block_deactivation_and_hours_or_role_changes_without_reassignment",
+      "result": "PASS",
+      "duration": "00:00:01.3157447",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:70"
+    },
+    {
+      "id": "TST-6E6771AA0665",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Invalid_copay_cannot_create_a_patient_or_rewrite_approval_terms(copay: -1)",
+      "result": "PASS",
+      "duration": "00:00:02.1967056",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:38"
+    },
+    {
+      "id": "TST-94F23130F8CA",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Invalid_copay_cannot_create_a_patient_or_rewrite_approval_terms(copay: 0.001)",
+      "result": "PASS",
+      "duration": "00:00:01.8722870",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:38"
+    },
+    {
+      "id": "TST-F74FF3DB1D56",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Invalid_copay_cannot_create_a_patient_or_rewrite_approval_terms(copay: 101)",
+      "result": "PASS",
+      "duration": "00:00:01.7681473",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:38"
+    },
+    {
+      "id": "TST-43FAC5C12659",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Linked_company_cannot_be_deleted_deactivation_retains_agreements_and_blocks_new_patient_selection",
+      "result": "PASS",
+      "duration": "00:00:01.7543312",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:80"
+    },
+    {
+      "id": "TST-56C87ECD41CF",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Overview_uses_posted_Cairo_receipts_and_delivered_liability_instead_of_invoice_face_amounts",
+      "result": "PASS",
+      "duration": "00:00:02.3279538",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:27"
+    },
+    {
+      "id": "TST-A8D8AF020F9B",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Settings_persist_identity_and_actor_reject_stale_edits_and_do_not_change_bookings",
+      "result": "PASS",
+      "duration": "00:00:02.0442723",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:45"
+    },
+    {
+      "id": "TST-FC799D25CD7E",
+      "test": "PTCenter.Tests.CeoWorkspaceTests.Staff_paging_excludes_patients_and_deactivation_preserves_identity_and_invalidates_existing_token",
+      "result": "PASS",
+      "duration": "00:00:02.9659046",
+      "source": "PTCenter.Tests/CeoWorkspaceTests.cs:58"
+    },
+    {
+      "id": "TST-8268B36ABC6E",
+      "test": "PTCenter.Tests.ClinicCalendarHttpTests.Appointment_Doctor_and_Reception_queries_share_Cairo_midnight_and_DST_bounds(day: \"2026-04-24\", first: \"2026-04-23T22:00:00Z\", next: \"2026-04-24T21:00:00Z\")",
+      "result": "PASS",
+      "duration": "00:00:04.7006431",
+      "source": "PTCenter.Tests/ClinicCalendarHttpTests.cs:18"
+    },
+    {
+      "id": "TST-41ECC1A83393",
+      "test": "PTCenter.Tests.ClinicCalendarHttpTests.Appointment_Doctor_and_Reception_queries_share_Cairo_midnight_and_DST_bounds(day: \"2026-10-29\", first: \"2026-10-28T21:00:00Z\", next: \"2026-10-29T22:00:00Z\")",
+      "result": "PASS",
+      "duration": "00:00:04.1801435",
+      "source": "PTCenter.Tests/ClinicCalendarHttpTests.cs:18"
+    },
+    {
+      "id": "TST-1EA85BE9CE4D",
+      "test": "PTCenter.Tests.ClinicCalendarHttpTests.Appointment_Doctor_and_Reception_queries_share_Cairo_midnight_and_DST_bounds(day: \"2030-02-05\", first: \"2030-02-04T22:00:00Z\", next: \"2030-02-05T22:00:00Z\")",
+      "result": "PASS",
+      "duration": "00:00:04.7357773",
+      "source": "PTCenter.Tests/ClinicCalendarHttpTests.cs:18"
+    },
+    {
+      "id": "TST-9A9D3F5572C0",
+      "test": "PTCenter.Tests.CourseFinanceHttpTests.Concurrent_course_batches_receipts_and_starts_cannot_duplicate_charges_or_overspend_coverage",
+      "result": "PASS",
+      "duration": "00:00:07.5057241",
+      "source": "PTCenter.Tests/CourseFinanceHttpTests.cs:17"
+    },
+    {
+      "id": "TST-963BC9B70224",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Competing_reschedules_cannot_create_a_third_overlap_or_change_saved_money",
+      "result": "PASS",
+      "duration": "00:00:08.7183249",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:168"
+    },
+    {
+      "id": "TST-801297A8491E",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Doctor_cannot_mutate_finances_prescriptions_or_Senior_assessments(path: \"/api/Assessments/Add\")",
+      "result": "PASS",
+      "duration": "00:00:03.3549309",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:92"
+    },
+    {
+      "id": "TST-256688608401",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Doctor_cannot_mutate_finances_prescriptions_or_Senior_assessments(path: \"/api/Billing/payments\")",
+      "result": "PASS",
+      "duration": "00:00:03.7167731",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:92"
+    },
+    {
+      "id": "TST-DDE55F2DA2D6",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Doctor_cannot_mutate_finances_prescriptions_or_Senior_assessments(path: \"/api/Bookings\")",
+      "result": "PASS",
+      "duration": "00:00:03.4707939",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:92"
+    },
+    {
+      "id": "TST-29FBC6710AE3",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Doctor_cannot_mutate_finances_prescriptions_or_Senior_assessments(path: \"/api/Bookings/accounts/course:1/payments\")",
+      "result": "PASS",
+      "duration": "00:00:03.2618846",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:92"
+    },
+    {
+      "id": "TST-C68B637D5EA3",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Doctor_cannot_mutate_finances_prescriptions_or_Senior_assessments(path: \"/api/Finance/appointments/1/payments\")",
+      "result": "PASS",
+      "duration": "00:00:03.4448028",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:92"
+    },
+    {
+      "id": "TST-E50BF940A916",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Doctor_cannot_mutate_finances_prescriptions_or_Senior_assessments(path: \"/api/Finance/insurance/claims\")",
+      "result": "PASS",
+      "duration": "00:00:03.5618017",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:92"
+    },
+    {
+      "id": "TST-6936046A1B0E",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Doctor_cannot_mutate_finances_prescriptions_or_Senior_assessments(path: \"/api/TreatmentPlanSessions/Add\")",
+      "result": "PASS",
+      "duration": "00:00:03.3973084",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:92"
+    },
+    {
+      "id": "TST-49D9E3CB5FCA",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Doctor_cannot_mutate_finances_prescriptions_or_Senior_assessments(path: \"/api/TreatmentPlans/Add\")",
+      "result": "PASS",
+      "duration": "00:00:03.5492499",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:92"
+    },
+    {
+      "id": "TST-FF6C84F3F56D",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.HTTP_drafts_end_retry_and_Reception_departure_preserve_one_clinical_completion",
+      "result": "PASS",
+      "duration": "00:00:05.1047573",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:97"
+    },
+    {
+      "id": "TST-0CD66466B7EA",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Real_Doctor_login_scopes_schedule_clinical_reads_and_blocks_patient_and_other_Doctor",
+      "result": "PASS",
+      "duration": "00:00:04.9613558",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:65"
+    },
+    {
+      "id": "TST-2383C6D94253",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Simultaneous_actual_starts_cannot_exceed_two_rooms_and_return_structured_conflicts",
+      "result": "PASS",
+      "duration": "00:00:04.7851863",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:131"
+    },
+    {
+      "id": "TST-33BE5367EF15",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Three_simultaneous_booking_mutations_share_the_same_two_patient_capacity_rule",
+      "result": "PASS",
+      "duration": "00:00:03.9263155",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:151"
+    },
+    {
+      "id": "TST-9FCF2E4E8AD6",
+      "test": "PTCenter.Tests.DoctorWorkspaceHttpTests.Two_Seniors_claiming_the_same_free_clinical_review_produce_one_owner_and_no_financial_records",
+      "result": "PASS",
+      "duration": "00:00:05.5736806",
+      "source": "PTCenter.Tests/DoctorWorkspaceHttpTests.cs:117"
+    },
+    {
+      "id": "TST-0C51E5BC2F34",
+      "test": "PTCenter.Tests.DocumentUploadPolicyTests.Upload_checks_signature_size_and_authorization_and_preserves_existing_document_on_replacement_failure",
+      "result": "PASS",
+      "duration": "00:00:03.3972300",
+      "source": "PTCenter.Tests/DocumentUploadPolicyTests.cs:39"
+    },
+    {
+      "id": "TST-EC7ECAC53FC7",
+      "test": "PTCenter.Tests.DocumentUploadPolicyTests.Upload_replay_returns_one_document_and_changed_content_cannot_reuse_the_original_operation",
+      "result": "PASS",
+      "duration": "00:00:03.2319166",
+      "source": "PTCenter.Tests/DocumentUploadPolicyTests.cs:23"
+    },
+    {
+      "id": "TST-869C0B42AA9F",
+      "test": "PTCenter.Tests.FinancialApiAuditTests.Real_reception_login_has_explicit_financial_errors_and_idempotent_Online_receipts",
+      "result": "PASS",
+      "duration": "00:00:03.2023951",
+      "source": "PTCenter.Tests/FinancialApiAuditTests.cs:15"
+    },
+    {
+      "id": "TST-55801DD587F1",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.CEO_can_submit_and_settle_earned_claims_while_patient_and_insurer_cash_remain_separate",
+      "result": "PASS",
+      "duration": "00:00:02.8714925",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:129"
+    },
+    {
+      "id": "TST-3DCB57DFF4E0",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.CSV_escapes_formula_like_text_and_keeps_all_pages",
+      "result": "PASS",
+      "duration": "00:00:02.1470400",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:108"
+    },
+    {
+      "id": "TST-5391CE59872E",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Cairo_date_filters_are_half_open_on_normal_and_DST_days(date: \"2026-04-24\", hours: 23)",
+      "result": "PASS",
+      "duration": "00:00:02.7860064",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:79"
+    },
+    {
+      "id": "TST-0D77A53A2844",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Cairo_date_filters_are_half_open_on_normal_and_DST_days(date: \"2026-10-29\", hours: 25)",
+      "result": "PASS",
+      "duration": "00:00:02.0452858",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:79"
+    },
+    {
+      "id": "TST-14D130328517",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Cairo_date_filters_are_half_open_on_normal_and_DST_days(date: \"2026-11-06\", hours: 24)",
+      "result": "PASS",
+      "duration": "00:00:02.7817713",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:79"
+    },
+    {
+      "id": "TST-B58CE0E2B7CF",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Collection_rejects_waivers_insurer_money_overpayment_and_stale_balances_and_retries_once",
+      "result": "PASS",
+      "duration": "00:00:03.9445148",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:95"
+    },
+    {
+      "id": "TST-06B49F551F01",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Concurrent_invoice_collections_cannot_spend_the_same_balance_twice",
+      "result": "PASS",
+      "duration": "00:00:01.7270518",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:154"
+    },
+    {
+      "id": "TST-28E02CC081A0",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Groups_before_pagination_and_reconciles_filter_expansion_and_exports",
+      "result": "PASS",
+      "duration": "00:00:02.8494565",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:57"
+    },
+    {
+      "id": "TST-8BC62B7917B9",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Numeric_invoice_retry_keys_remain_distinct_receipts",
+      "result": "PASS",
+      "duration": "00:00:01.7489601",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:162"
+    },
+    {
+      "id": "TST-A7FC61A83394",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.One_patient_preserves_multiple_historical_companies_and_pricing_agreements",
+      "result": "PASS",
+      "duration": "00:00:03.9378167",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:144"
+    },
+    {
+      "id": "TST-1B1CF265C920",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Receipt_dates_methods_and_service_delivery_have_distinct_meanings",
+      "result": "PASS",
+      "duration": "00:00:03.1772453",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:70"
+    },
+    {
+      "id": "TST-484BF31E03BF",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Reception_cannot_manage_claims_and_invalid_filters_are_rejected",
+      "result": "PASS",
+      "duration": "00:00:01.2686713",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:86"
+    },
+    {
+      "id": "TST-2ABD4E6DFE43",
+      "test": "PTCenter.Tests.GroupedBillingHttpTests.Saved_account_preview_rejects_changed_allocations_and_preserves_a_single_receipt_on_retry",
+      "result": "PASS",
+      "duration": "00:00:01.5661491",
+      "source": "PTCenter.Tests/GroupedBillingHttpTests.cs:114"
+    },
+    {
+      "id": "TST-87F261206FA8",
+      "test": "PTCenter.Tests.IdentityStoreAvailabilityTests.Unavailable_identity_store_fails_closed_with_safe_503_and_valid_session_recovers",
+      "result": "PASS",
+      "duration": "00:00:00.9502887",
+      "source": "PTCenter.Tests/IdentityStoreAvailabilityTests.cs:12"
+    },
+    {
+      "id": "TST-96139F3E1609",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.Allocation_changes_overpayment_unsubmitted_and_invalid_cheques_are_explicitly_rejected",
+      "result": "PASS",
+      "duration": "00:00:04.4790075",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:137"
+    },
+    {
+      "id": "TST-1C22264612E4",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.Cheques_are_confined_to_selected_months_and_explicit_multi_month_receipt_is_counted_once",
+      "result": "PASS",
+      "duration": "00:00:05.7573602",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:113"
+    },
+    {
+      "id": "TST-660E0C7E77ED",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.Company_month_groups_before_pagination_and_preserves_historical_company_delivery_and_patient_scope",
+      "result": "PASS",
+      "duration": "00:00:03.9312245",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:64"
+    },
+    {
+      "id": "TST-9E17CAF015F9",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.December_cheque_settles_October_across_patients_once_and_preserves_balance_and_audit_allocations",
+      "result": "PASS",
+      "duration": "00:00:05.4477485",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:98"
+    },
+    {
+      "id": "TST-44DAC8EBFEF5",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.Duplicate_cheques_double_clicks_and_lost_response_reconciliation_never_create_another_receipt",
+      "result": "PASS",
+      "duration": "00:00:04.3527148",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:129"
+    },
+    {
+      "id": "TST-6716BA83ED27",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.Filtered_account_expansion_history_and_statement_reconcile_across_pages_and_keep_claim_references",
+      "result": "PASS",
+      "duration": "00:00:03.8522058",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:154"
+    },
+    {
+      "id": "TST-8FD8B12FF618",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.Monthly_submissions_retain_individual_claims_and_multiple_batch_references_and_retry_once",
+      "result": "PASS",
+      "duration": "00:00:05.3191903",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:75"
+    },
+    {
+      "id": "TST-C778A0C55E48",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.Non_finance_roles_cannot_read_or_mutate_company_month_cheque_finance(role: \"Doctor\")",
+      "result": "PASS",
+      "duration": "00:00:03.6040279",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:148"
+    },
+    {
+      "id": "TST-42B99289C3D5",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.Non_finance_roles_cannot_read_or_mutate_company_month_cheque_finance(role: \"Patient\")",
+      "result": "PASS",
+      "duration": "00:00:03.5344585",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:148"
+    },
+    {
+      "id": "TST-98BEC123CD6D",
+      "test": "PTCenter.Tests.InsuranceMonthHttpTests.Non_finance_roles_cannot_read_or_mutate_company_month_cheque_finance(role: \"Receptionist\")",
+      "result": "PASS",
+      "duration": "00:00:03.7928152",
+      "source": "PTCenter.Tests/InsuranceMonthHttpTests.cs:148"
+    },
+    {
+      "id": "TST-E9B2FD1175DE",
+      "test": "PTCenter.Tests.LegacyClinicalAuthorizationTests.Draft_plan_rejects_non_Doctor_wrong_gender_and_locked_Doctor_but_allows_owner_and_supervisor",
+      "result": "PASS",
+      "duration": "00:00:04.0957850",
+      "source": "PTCenter.Tests/LegacyClinicalAuthorizationTests.cs:59"
+    },
+    {
+      "id": "TST-12E5D489EFC2",
+      "test": "PTCenter.Tests.LegacyClinicalAuthorizationTests.Signed_assessment_and_prescription_cannot_be_silently_changed_even_by_owner_or_supervisor(user: \"access.ceo\")",
+      "result": "PASS",
+      "duration": "00:00:03.6387231",
+      "source": "PTCenter.Tests/LegacyClinicalAuthorizationTests.cs:47"
+    },
+    {
+      "id": "TST-31D9F0014686",
+      "test": "PTCenter.Tests.LegacyClinicalAuthorizationTests.Signed_assessment_and_prescription_cannot_be_silently_changed_even_by_owner_or_supervisor(user: \"clinical.senior\")",
+      "result": "PASS",
+      "duration": "00:00:03.9088849",
+      "source": "PTCenter.Tests/LegacyClinicalAuthorizationTests.cs:47"
+    },
+    {
+      "id": "TST-CFF622956A64",
+      "test": "PTCenter.Tests.LegacyClinicalAuthorizationTests.Unassigned_Senior_cannot_mutate_legacy_assessment_plan_or_sessions",
+      "result": "PASS",
+      "duration": "00:00:04.3927815",
+      "source": "PTCenter.Tests/LegacyClinicalAuthorizationTests.cs:21"
+    },
+    {
+      "id": "TST-64EDBFDA6F87",
+      "test": "PTCenter.Tests.NotificationInboxHttpTests.A_failed_inbox_insert_rolls_back_the_actual_check_in",
+      "result": "PASS",
+      "duration": "00:00:03.7348104",
+      "source": "PTCenter.Tests/NotificationInboxHttpTests.cs:88"
+    },
+    {
+      "id": "TST-E3103831AB98",
+      "test": "PTCenter.Tests.NotificationInboxHttpTests.Arrival_is_private_persistent_and_distinct_from_booking_and_read_state",
+      "result": "PASS",
+      "duration": "00:00:07.1805689",
+      "source": "PTCenter.Tests/NotificationInboxHttpTests.cs:20"
+    },
+    {
+      "id": "TST-09C46997E740",
+      "test": "PTCenter.Tests.NotificationInboxHttpTests.Inbox_denies_anonymous_and_patient_identities",
+      "result": "PASS",
+      "duration": "00:00:00.7763813",
+      "source": "PTCenter.Tests/NotificationInboxHttpTests.cs:78"
+    },
+    {
+      "id": "TST-D28A91B9C80B",
+      "test": "PTCenter.Tests.NotificationInboxHttpTests.Reassessment_routes_by_eligibility_and_survives_as_a_current_result",
+      "result": "PASS",
+      "duration": "00:00:05.5284543",
+      "source": "PTCenter.Tests/NotificationInboxHttpTests.cs:117"
+    },
+    {
+      "id": "TST-5E65F2BE219C",
+      "test": "PTCenter.Tests.PatientReceiptAuditHttpTests.Patient_deposit_and_collection_record_the_authenticated_employee_without_trusting_client_actor_fields",
+      "result": "PASS",
+      "duration": "00:00:04.2125398",
+      "source": "PTCenter.Tests/PatientReceiptAuditHttpTests.cs:12"
+    },
+    {
+      "id": "TST-E3CDBFFE071D",
+      "test": "PTCenter.Tests.PatientRegistrationHttpTests.Future_or_missing_birth_date_cannot_create_an_identity_or_change_an_existing_patient",
+      "result": "PASS",
+      "duration": "00:00:02.5723914",
+      "source": "PTCenter.Tests/PatientRegistrationHttpTests.cs:40"
+    },
+    {
+      "id": "TST-96F57931873C",
+      "test": "PTCenter.Tests.PatientRegistrationHttpTests.Internal_username_collision_is_retried_without_changing_existing_accounts_or_fabricating_email",
+      "result": "PASS",
+      "duration": "00:00:02.7573636",
+      "source": "PTCenter.Tests/PatientRegistrationHttpTests.cs:90"
+    },
+    {
+      "id": "TST-8C7A17416503",
+      "test": "PTCenter.Tests.PatientRegistrationHttpTests.No_username_registration_preserves_real_email_and_concurrent_retries_create_one_patient",
+      "result": "PASS",
+      "duration": "00:00:03.1933538",
+      "source": "PTCenter.Tests/PatientRegistrationHttpTests.cs:66"
+    },
+    {
+      "id": "TST-32C313B79D4F",
+      "test": "PTCenter.Tests.PatientRegistrationHttpTests.Unused_patient_can_be_deleted_but_linked_history_and_identity_remain_visible",
+      "result": "PASS",
+      "duration": "00:00:03.0675328",
+      "source": "PTCenter.Tests/PatientRegistrationHttpTests.cs:19"
+    },
+    {
+      "id": "TST-B8D0DD4A1301",
+      "test": "PTCenter.Tests.Pr6MergeHttpTests.Merge_legacy_insurer_settlement_can_recover_a_committed_receipt_but_cannot_create_new_cash",
+      "result": "PASS",
+      "duration": "00:00:04.4189111",
+      "source": "PTCenter.Tests/Pr6MergeIntegrationTests.cs:106"
+    },
+    {
+      "id": "TST-68D6E737F0F1",
+      "test": "PTCenter.Tests.Pr6MergeHttpTests.Merge_legacy_username_is_ignored_and_registration_replay_retains_unverified_real_email",
+      "result": "PASS",
+      "duration": "00:00:02.9254354",
+      "source": "PTCenter.Tests/Pr6MergeIntegrationTests.cs:81"
+    },
+    {
+      "id": "TST-44E82B3B8794",
+      "test": "PTCenter.Tests.ProfileRescheduleHttpTests.Real_reception_login_can_reschedule_and_reconcile_while_nonstaff_and_clinical_only_writes_are_denied",
+      "result": "PASS",
+      "duration": "00:00:04.1106989",
+      "source": "PTCenter.Tests/PatientProfileRescheduleTests.cs:147"
+    },
+    {
+      "id": "TST-401EF4CF36EB",
+      "test": "PTCenter.Tests.RealtimeRefreshHttpTests.Committed_arrival_reaches_assigned_Doctor_and_Senior_but_not_an_unassigned_Doctor",
+      "result": "PASS",
+      "duration": "00:00:04.9857005",
+      "source": "PTCenter.Tests/RealtimeRefreshHttpTests.cs:17"
+    },
+    {
+      "id": "TST-F2456E99497D",
+      "test": "PTCenter.Tests.RealtimeRefreshHttpTests.Hub_denies_non_staff_and_closes_a_deactivated_connection",
+      "result": "PASS",
+      "duration": "00:00:03.8518783",
+      "source": "PTCenter.Tests/RealtimeRefreshHttpTests.cs:76"
+    },
+    {
+      "id": "TST-1775D9A3EC46",
+      "test": "PTCenter.Tests.RealtimeRefreshHttpTests.Rollback_validation_and_idempotent_replay_do_not_publish_success",
+      "result": "PASS",
+      "duration": "00:00:05.4997834",
+      "source": "PTCenter.Tests/RealtimeRefreshHttpTests.cs:45"
+    },
+    {
+      "id": "TST-1D6755CCB1C9",
+      "test": "PTCenter.Tests.ReassessmentIntegrationTests.Free_review_roundtrip_preserves_clinical_and_financial_state_and_rejects_conflicting_retries(patientId: 1)",
+      "result": "PASS",
+      "duration": "00:00:06.3767064",
+      "source": "PTCenter.Tests/ReassessmentIntegrationTests.cs:48"
+    },
+    {
+      "id": "TST-4F607F9AFF95",
+      "test": "PTCenter.Tests.ReassessmentIntegrationTests.Free_review_roundtrip_preserves_clinical_and_financial_state_and_rejects_conflicting_retries(patientId: 2)",
+      "result": "PASS",
+      "duration": "00:00:06.4177514",
+      "source": "PTCenter.Tests/ReassessmentIntegrationTests.cs:48"
+    },
+    {
+      "id": "TST-DA87E8A581C0",
+      "test": "PTCenter.Tests.ReassessmentIntegrationTests.Senior_detail_returns_saved_plan_and_final_clinical_history_from_the_requested_course",
+      "result": "PASS",
+      "duration": "00:00:04.5898668",
+      "source": "PTCenter.Tests/ReassessmentIntegrationTests.cs:15"
+    },
+    {
+      "id": "TST-B58DB5EABE87",
+      "test": "PTCenter.Tests.ReceptionAcceptanceHttpTests.Concurrent_room_reservations_use_saved_capacity_and_report_actual_multiple_occupants",
+      "result": "PASS",
+      "duration": "00:00:04.5476210",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:83"
+    },
+    {
+      "id": "TST-5A8766B1E5EA",
+      "test": "PTCenter.Tests.ReceptionAcceptanceHttpTests.Patient_registration_generates_unique_internal_usernames_without_fake_email_under_concurrency_and_sorts_before_pagination",
+      "result": "PASS",
+      "duration": "00:00:03.5468206",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:121"
+    },
+    {
+      "id": "TST-370E36B42E86",
+      "test": "PTCenter.Tests.ReceptionAcceptanceHttpTests.Reception_cannot_collect_insurer_money_but_CEO_can_use_ledger_and_claim_endpoints",
+      "result": "PASS",
+      "duration": "00:00:02.8345386",
+      "source": "PTCenter.Tests/ReceptionAcceptanceTests.cs:112"
+    },
+    {
+      "id": "TST-CA3225EA7EB1",
+      "test": "PTCenter.Tests.ReceptionAccessTests.CEO_retains_staff_and_insurer_administration_while_an_unrecognized_role_is_rejected",
+      "result": "PASS",
+      "duration": "00:00:00.8873524",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:165"
+    },
+    {
+      "id": "TST-8DCE005FFD10",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Directory_exposes_only_clinicians_and_safe_availability_without_staff_account_fields",
+      "result": "PASS",
+      "duration": "00:00:00.8113826",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:94"
+    },
+    {
+      "id": "TST-91A46CC8A56C",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Appointments/GetAll?PageNumber=1&PageSize=100\")",
+      "result": "PASS",
+      "duration": "00:00:00.9151933",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-50CE9FB15C22",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Assessments/GetAll?patientId=1\")",
+      "result": "PASS",
+      "duration": "00:00:02.3208185",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-A112C566BD00",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Assessments/GetById/1\")",
+      "result": "PASS",
+      "duration": "00:00:01.1040032",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-C54FC335E202",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Billing/invoices\")",
+      "result": "PASS",
+      "duration": "00:00:00.8976207",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-1958FF7253DB",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Billing/patients\")",
+      "result": "PASS",
+      "duration": "00:00:00.9750400",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-DA82BAB696D2",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Bookings/accounts\")",
+      "result": "PASS",
+      "duration": "00:00:01.7223807",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-A54900E67748",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Bookings/clinicians/workload\")",
+      "result": "PASS",
+      "duration": "00:00:02.2534011",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-75A984CA04C5",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Bookings/patients\")",
+      "result": "PASS",
+      "duration": "00:00:01.5409508",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-26BD9F80C755",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Bookings/patients/1\")",
+      "result": "PASS",
+      "duration": "00:00:02.0686907",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-8C45F27C9683",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Bookings/patients/1/clinicians\")",
+      "result": "PASS",
+      "duration": "00:00:01.9403890",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-244B63E2528B",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/InsuranceCompanies/GetAll\")",
+      "result": "PASS",
+      "duration": "00:00:01.0278076",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-DAA9AD271E7C",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/InsuranceCompanies/GetById/1\")",
+      "result": "PASS",
+      "duration": "00:00:01.1188568",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-7C57DDB451EC",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/InsuranceDocuments?patientId=2\")",
+      "result": "PASS",
+      "duration": "00:00:00.9178325",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-E7D04622F0DB",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Patients/GetAll?PageNumber=1&PageSize=100\")",
+      "result": "PASS",
+      "duration": "00:00:01.1998913",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-909FA5E99F39",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Patients/GetById/1\")",
+      "result": "PASS",
+      "duration": "00:00:01.9652926",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-7C07AA465FA0",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Receptionist/clinicians\")",
+      "result": "PASS",
+      "duration": "00:00:01.2828469",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-8DB1F4EE81E3",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Receptionist/dashboard-stats\")",
+      "result": "PASS",
+      "duration": "00:00:01.8419558",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-095A7CCA6AF9",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Receptionist/today-sessions?PageNumber=1&Page\"···)",
+      "result": "PASS",
+      "duration": "00:00:01.0944115",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-EF7F1F0263AD",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Rooms\")",
+      "result": "PASS",
+      "duration": "00:00:00.9285033",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-628C519849EB",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/Rooms/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.9566173",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-904867BC4D9D",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/TreatmentPlanSessions/GetAll?treatmentPlanId=\"···)",
+      "result": "PASS",
+      "duration": "00:00:01.3030626",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-39E467B6665B",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/TreatmentPlans/GetAll?patientId=1\")",
+      "result": "PASS",
+      "duration": "00:00:01.2382335",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-345B5BC316C2",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Every_reception_read_accepts_a_real_Receptionist_login_and_blocks_nonstaff(url: \"/api/TreatmentPlans/GetById/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.8992252",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:83"
+    },
+    {
+      "id": "TST-F3365ACCF58C",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Partial_patient_edit_preserves_unsupplied_identity_insurance_and_funding_fields",
+      "result": "PASS",
+      "duration": "00:00:00.8716815",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:148"
+    },
+    {
+      "id": "TST-ECEDD7C5A7CD",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Patient_scoped_documents_can_be_uploaded_read_downloaded_updated_and_deleted_only_by_staff",
+      "result": "PASS",
+      "duration": "00:00:01.2791760",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:195"
+    },
+    {
+      "id": "TST-0618CEAE5CAE",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"DELETE\", url: \"/api/Appointments/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.1460156",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-0EF33C8433CE",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"DELETE\", url: \"/api/InsuranceDocuments/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.1520109",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-B1C9CA02CF7B",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"DELETE\", url: \"/api/Patients/Delete/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.1464404",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-65116AC0490E",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"DELETE\", url: \"/api/Rooms/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.1358400",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-7A7EF8FE2B7E",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PATCH\", url: \"/api/Appointments/1/status\")",
+      "result": "PASS",
+      "duration": "00:00:00.1372749",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-C4DD27D88EEC",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PATCH\", url: \"/api/Rooms/1/maintenance\")",
+      "result": "PASS",
+      "duration": "00:00:00.1565533",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-446001173DFF",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Appointments\")",
+      "result": "PASS",
+      "duration": "00:00:00.1417675",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-ABC0DE8ECEBF",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Billing/payments\")",
+      "result": "PASS",
+      "duration": "00:00:00.1410645",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-AB2ED95541B0",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Bookings\")",
+      "result": "PASS",
+      "duration": "00:00:00.1364808",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-61CA096523E6",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Bookings/accounts/test/payments\")",
+      "result": "PASS",
+      "duration": "00:00:00.1387934",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-CEA3C53E1B32",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Bookings/preview\")",
+      "result": "PASS",
+      "duration": "00:00:00.1399459",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-5F833BBD7374",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Finance/appointments/1/payments\")",
+      "result": "PASS",
+      "duration": "00:00:00.1421968",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-D86ABF16632C",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Finance/insurance/claims\")",
+      "result": "PASS",
+      "duration": "00:00:00.1520596",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-EFF11268C317",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Finance/insurance/claims/1/settlements\")",
+      "result": "PASS",
+      "duration": "00:00:00.1536889",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-313E6979F707",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/InsuranceDocuments/Add\")",
+      "result": "PASS",
+      "duration": "00:00:00.1396432",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-56CCC3B9D743",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Patients/Add\")",
+      "result": "PASS",
+      "duration": "00:00:00.1377389",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-7E78873B85AD",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Rooms\")",
+      "result": "PASS",
+      "duration": "00:00:00.1367865",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-16C320DABFAF",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"POST\", url: \"/api/Rooms/availability\")",
+      "result": "PASS",
+      "duration": "00:00:00.2707096",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-F9EDA53B1D0F",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PUT\", url: \"/api/Appointments/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.1390567",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-5C9D7E25DC6D",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PUT\", url: \"/api/Bookings/appointments/1/schedule\")",
+      "result": "PASS",
+      "duration": "00:00:00.1644344",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-82D424D0ED32",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PUT\", url: \"/api/Bookings/appointments/1/status\")",
+      "result": "PASS",
+      "duration": "00:00:00.1591686",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-4ED7AA00F102",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PUT\", url: \"/api/InsuranceDocuments/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.1517110",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-4FC8CC855B2E",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PUT\", url: \"/api/Patients/Update/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.1371698",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-9FED7FBA06FD",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PUT\", url: \"/api/Receptionist/appointments/1/cancel\")",
+      "result": "PASS",
+      "duration": "00:00:00.1410762",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-9B29BD094B44",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PUT\", url: \"/api/Receptionist/appointments/1/status\")",
+      "result": "PASS",
+      "duration": "00:00:00.1431891",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-4B74F151802B",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Reception_mutations_reject_anonymous_and_Patient_role_requests_before_model_binding(method: \"PUT\", url: \"/api/Rooms/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.1417116",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:185"
+    },
+    {
+      "id": "TST-DF67FA7EC667",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_can_manage_rooms_and_patients_but_Doctor_cannot_change_clerical_records",
+      "result": "PASS",
+      "duration": "00:00:01.2941797",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:126"
+    },
+    {
+      "id": "TST-C8F62AEEC72D",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"DELETE\", url: \"/api/Assessments/Delete/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.7866530",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-F5FAA0359A27",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"DELETE\", url: \"/api/InsuranceCompanies/Delete/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.7788634",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-CDD7BD2D6DED",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"DELETE\", url: \"/api/TreatmentPlanSessions/Delete/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.7494705",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-2AB81D12DD49",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"DELETE\", url: \"/api/TreatmentPlans/Delete/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.7493103",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-4752D498A986",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"DELETE\", url: \"/api/Users/Delete?userId=access-doctor\")",
+      "result": "PASS",
+      "duration": "00:00:00.7698021",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-24E7024AD7CE",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"GET\", url: \"/api/Users/GetAll\")",
+      "result": "PASS",
+      "duration": "00:00:00.7636126",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-41ACEE9FF91E",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"GET\", url: \"/api/Users/GetProfile\")",
+      "result": "PASS",
+      "duration": "00:00:00.7593119",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-8C96DB589814",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"POST\", url: \"/api/Assessments/Add\")",
+      "result": "PASS",
+      "duration": "00:00:00.7480885",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-FAB7D9577C2D",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"POST\", url: \"/api/Bookings/assessments/1/complete\")",
+      "result": "PASS",
+      "duration": "00:00:00.8223840",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-3550CE09460B",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"POST\", url: \"/api/Bookings/assessments/complete\")",
+      "result": "PASS",
+      "duration": "00:00:00.7563687",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-0BDB9E3E1B5D",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"POST\", url: \"/api/InsuranceCompanies/Add\")",
+      "result": "PASS",
+      "duration": "00:00:00.7412212",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-574D613269AE",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"POST\", url: \"/api/TreatmentPlanSessions/Add\")",
+      "result": "PASS",
+      "duration": "00:00:00.7336040",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-A98AB14C0DB0",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"POST\", url: \"/api/TreatmentPlans/Add\")",
+      "result": "PASS",
+      "duration": "00:00:00.7599638",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-99AB2D5D968F",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"POST\", url: \"/api/Users/Add\")",
+      "result": "PASS",
+      "duration": "00:00:00.8068448",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-AC8D7F0DB687",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"POST\", url: \"/api/Users/Update?userId=access-doctor\")",
+      "result": "PASS",
+      "duration": "00:00:00.9116354",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-055D1549FC53",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"PUT\", url: \"/api/Assessments/Update/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.7649027",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-75C99BDAE19F",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"PUT\", url: \"/api/InsuranceCompanies/Update/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.7461724",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-7E0EEA8DE6C5",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"PUT\", url: \"/api/TreatmentPlanSessions/Update/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.9024864",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-B1A2C9D9FB7B",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"PUT\", url: \"/api/TreatmentPlans/Update/1\")",
+      "result": "PASS",
+      "duration": "00:00:00.7749536",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-6DA19071BFC5",
+      "test": "PTCenter.Tests.ReceptionAccessTests.Receptionist_cannot_administer_accounts_insurers_or_author_clinical_records(method: \"PUT\", url: \"/api/Users/ChangePassword?userId=access-doctor\")",
+      "result": "PASS",
+      "duration": "00:00:00.8579232",
+      "source": "PTCenter.Tests/ReceptionAccessTests.cs:118"
+    },
+    {
+      "id": "TST-7DFDD5923671",
+      "test": "PTCenter.Tests.StaffWorkingHoursHttpTests.Ceo_creates_staff_with_hours_edits_days_and_ranges_and_booking_uses_the_saved_schedule",
+      "result": "PASS",
+      "duration": "00:00:02.0050133",
+      "source": "PTCenter.Tests/StaffWorkingHoursHttpTests.cs:30"
+    },
+    {
+      "id": "TST-A0896761DEC0",
+      "test": "PTCenter.Tests.StaffWorkingHoursHttpTests.Invalid_or_overlapping_hours_do_not_create_or_partially_update_a_user",
+      "result": "PASS",
+      "duration": "00:00:01.2901751",
+      "source": "PTCenter.Tests/StaffWorkingHoursHttpTests.cs:65"
+    },
+    {
+      "id": "TST-5744BFDE3565",
+      "test": "PTCenter.Tests.StaffWorkingHoursHttpTests.Omitted_hours_are_preserved_and_explicit_empty_hours_clear_the_schedule",
+      "result": "PASS",
+      "duration": "00:00:06.0760489",
+      "source": "PTCenter.Tests/StaffWorkingHoursHttpTests.cs:81"
+    },
+    {
+      "id": "TST-E0053E027585",
+      "test": "PTCenter.Tests.StaffWorkingHoursHttpTests.Receptionist_cannot_manage_users_and_booking_has_no_working_hours_actions",
+      "result": "PASS",
+      "duration": "00:00:00.9759865",
+      "source": "PTCenter.Tests/StaffWorkingHoursHttpTests.cs:93"
+    },
+    {
+      "id": "TST-650E5C2B2350",
+      "test": "PTCenter.Tests.UnsignedAssessmentHttpTests.Departed_assessment_remains_actionable_across_dates_and_signoff_alone_delivers_it",
+      "result": "PASS",
+      "duration": "00:00:10.9369739",
+      "source": "PTCenter.Tests/UnsignedAssessmentHttpTests.cs:19"
+    }
+  ]
+}

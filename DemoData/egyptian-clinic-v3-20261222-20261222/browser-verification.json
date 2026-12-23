@@ -1,0 +1,808 @@
+[
+  {
+    "id": "BROWSER-RECEPTIONIST-EN-receptionist-dashboard",
+    "role": "Receptionist",
+    "language": "en",
+    "route": "/receptionist/dashboard",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 56,
+    "businessResponses": [
+      {
+        "url": "/api/clinic-identity",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/today-sessions?PageNumber=1&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=1&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/notifications/badge",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/clinicians",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=2&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/ReassessmentRequests",
+        "status": 200
+      },
+      {
+        "url": "/api/Rooms",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/dashboard-stats",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "اطف سمير\n\tأبانوب هاني شفيق\tغرفة تدريب 4\tPending\t\n\n03:00 PM\t\nأأ\nأبانوب أشرف فؤاد\n\tمحمود سامح إبراهيم\tغرفة تدريب 4\tPending\t\n\n03:00 PM\t\nيخ\nياسمين خالد حسين\n\tنور أحمد يوسف\tغرفة تدريب 3\tPending\t\n\n03:00 PM\t\nرن\nرنا نبيل عادل\n\tمريم عادل فوزي\tغرفة تدريب 3\tPending\t\n\n04:00 PM\t\nهع\nهبة عاطف سمير\n\tهبة طارق مصطفى\tغرفة تدريب 5\tPending\t\n\n04:00 PM\t\nنأ\nنور أشرف فؤاد\n\tدينا شريف عادل\tغرفة تدريب 5\tPending\t\n\n04:00 PM\t\nشخ\nشريف خالد حسين\n\tأبانوب هاني شفيق\tغرفة تدريب 4\tPending\t\n\n04:00 PM\t\nمس\nمريم سمير ناجي\n\tنور أحمد يوسف\tغرفة تدريب 3\tPending\t\n\n04:00 PM\t\nكن\nكريم نبيل عادل\n\tمحمود سامح إبراهيم\tغرفة تدريب 4\tPending\t\n\n05:00 PM\t\nطع\nطارق عاطف سمير\n\tأحمد محمد حسن\tغرفة تدريب 2\tPending\t\n\n05:00 PM\t\nمأ\nمينا أشرف فؤاد\n\tعمر خالد حسين\tغرفة تدريب 2\tPending\t\n\n05:00 PM\t\nنخ\nنهى خالد حسين\n\tهبة طارق مصطفى\tغرفة تدريب 5\tPending\t\n\n05:00 PM\t\nدع\nدينا عماد لطفي\n\tدينا شريف عادل\tغرفة تدريب 5\tPending\t\n\n05:00 PM\t\nمس\nمحمود سمير ناجي\n\tأبانوب هاني شفيق\tغرفة تدريب 4\tPending\t\n\n06:00 PM\t\nيع\nياسمين عاطف سمير\n\tمريم عادل فوزي\tغرفة تدريب 3\tPending\t\n\n06:00 PM\t\nآأ\nآية أشرف فؤاد\n\tنور أحمد يوسف\tغرفة تدريب 3\tPending\t\n\n06:00 PM\t\nعع\nعمر عماد لطفي\n\tعمر خالد حسين\tغرفة تدريب 2\tPending\t\n\n06:00 PM\t\nسس\nسارة سمير ناجي\n\tهبة طارق مصطفى\tغرفة تدريب 5\tPending\t\n\n06:00 PM\t\nيس\nيوسف سمير ناجي\n\tأحمد محمد حسن\tغرفة تدريب 2\tPending\t\n\n06:00 PM\t\nهن\nهبة نبيل عادل\n\tدينا شريف عادل\tغرفة تدريب 5\tPending\t\n\n07:00 PM\t\nأش\nأبانوب شفيق جرجس\n\tأبانوب هاني شفيق\tغرفة تدريب 4\tPending\t\n\n07:00 PM\t\nشع\nشريف عاطف سمير\n\tمحمود سامح إبراهيم\tغرفة تدريب 4\tPending\t\n\n07:00 PM\t\nرع\nرنا عماد لطفي\n\tنور أحمد يوسف\tغرفة تدريب 3\tPending\t\n\n07:00 PM\t\nمس\nمنى سمير ناجي\n\tمريم عادل فوزي\tغرفة تدريب 3\tPending\t\n\n08:00 PM\t\nنش\nنور شفيق جرجس\n\tهبة طارق مصطفى\tغرفة تدريب 5\tPending\t\n\n08:00 PM\t\nنع\nنهى عاطف سمير\n\tدينا شريف عادل\tغرفة تدريب 5\tPending\t\n\n08:00 PM\t\nمأ\nمحمد أشرف فؤاد\n\tأبانوب هاني شفيق\tغرفة تدريب 4\tPending\t",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-RECEPTIONIST-EN-receptionist-patients",
+    "role": "Receptionist",
+    "language": "en",
+    "route": "/receptionist/patients",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 120,
+    "businessResponses": [
+      {
+        "url": "/api/InsuranceCompanies/GetAll",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=1&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=2&PageSize=100",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "ل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nApproved\n\tMay 14, 2026\t\n\n\nنس\nنور سمير ناجي\n\tFemale\t01090000107\tCash\tDec 8, 2026\t\n\n\nنش\nنور شفيق جرجس\n\tFemale\t01090000047\tCash\tNov 27, 2026\t\n\n\nنم\nنور محمد حسن\n\tFemale\t01090000007\tCash\tDec 12, 2026\t\n\n\nنه\nنور هاني منصور\n\tFemale\t01090000087\tInsurance\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nApproved\n\tOct 28, 2026\t\n\n\nهخ\nهبة خالد حسين\n\tFemale\t01090000075\tInsurance\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nApproved\n\tNov 27, 2026\t\n\n\nهع\nهبة عادل فوزي\n\tFemale\t01090000015\tInsurance\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nApproved\n\tDec 15, 2026\t\n\n\nهع\nهبة عاطف سمير\n\tFemale\t01090000055\tCash\tNov 27, 2026\t\n\n\nهع\nهبة عماد لطفي\n\tFemale\t01090000095\tCash\tNov 27, 2026\t\n\n\nهم\nهبة مصطفى علي\n\tFemale\t01090000035\tCash\tJul 9, 2026\t\n\n\nهن\nهبة نبيل عادل\n\tFemale\t01090000115\tCash\tNov 27, 2026\t\n\n\nيخ\nياسمين خالد حسين\n\tFemale\t01090000077\tCash\tNov 27, 2026\t\n\n\nيع\nياسمين عادل فوزي\n\tFemale\t01090000017\tCash\tDec 17, 2026\t\n\n\nيع\nياسمين عاطف سمير\n\tFemale\t01090000057\tInsurance\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nApproved\n\tNov 27, 2026\t\n\n\nيع\nياسمين عماد لطفي\n\tFemale\t01090000097\tCash\tNov 27, 2026\t\n\n\nيم\nياسمين مصطفى علي\n\tFemale\t01090000037\tCash\tJul 23, 2026\t\n\n\nين\nياسمين نبيل عادل\n\tFemale\t01090000117\tInsurance\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nApproved\n\tOct 13, 2026\t\n\n\nيأ\nيوسف أشرف فؤاد\n\tMale\t01090000064\tCash\tNov 27, 2026\t\n\n\nيس\nيوسف سامح إبراهيم\n\tMale\t01090000024\tInsurance\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nApproved\n\tApr 23, 2026\t\n\n\nيس\nيوسف سمير ناجي\n\tMale\t01090000104\tCash\tNov 27, 2026\t\n\n\nيش\nيوسف شفيق جرجس\n\tMale\t01090000044\tCash\tApr 23, 2026\t\n\n\nيم\nيوسف محمد حسن\n\tMale\t01090000004\tCash\tDec 12, 2026\t\n\n\nيه\nيوسف هاني منصور\n\tMale\t01090000084\tInsurance\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nApproved\n\tOct 28, 2026\t",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-PATIENT-SEARCH-EN",
+    "status": "PASS",
+    "detail": "Synthetic exact phone search yielded the one actual registered patient."
+  },
+  {
+    "id": "BROWSER-RECEPTIONIST-EN-receptionist-schedule",
+    "role": "Receptionist",
+    "language": "en",
+    "route": "/receptionist/schedule",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 0,
+    "businessResponses": [
+      {
+        "url": "/api/Patients/GetAll?PageNumber=1&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/Bookings/checkout-review",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/clinicians",
+        "status": 200
+      },
+      {
+        "url": "/api/Absences?date=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/dashboard-stats",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=2&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/Rooms",
+        "status": 200
+      },
+      {
+        "url": "/api/Absences/affected",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/today-sessions?PageNumber=1&PageSize=100",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "In\n04:00 PM\n05:00 PM\nهبة عاطف سمير\nهبة طارق مصطفى\nغرفة تدريب 5\nPending\nCheck-In\n04:00 PM\n05:00 PM\nنور أشرف فؤاد\nدينا شريف عادل\nغرفة تدريب 5\nPending\nCheck-In\n04:00 PM\n05:00 PM\nشريف خالد حسين\nأبانوب هاني شفيق\nغرفة تدريب 4\nPending\nCheck-In\n04:00 PM\n05:00 PM\nمريم سمير ناجي\nنور أحمد يوسف\nغرفة تدريب 3\nPending\nCheck-In\n04:00 PM\n05:00 PM\nكريم نبيل عادل\nمحمود سامح إبراهيم\nغرفة تدريب 4\nPending\nCheck-In\n05:00 PM\n06:00 PM\nطارق عاطف سمير\nأحمد محمد حسن\nغرفة تدريب 2\nPending\nCheck-In\n05:00 PM\n06:00 PM\nمينا أشرف فؤاد\nعمر خالد حسين\nغرفة تدريب 2\nPending\nCheck-In\n05:00 PM\n06:00 PM\nنهى خالد حسين\nهبة طارق مصطفى\nغرفة تدريب 5\nPending\nCheck-In\n05:00 PM\n06:00 PM\nدينا عماد لطفي\nدينا شريف عادل\nغرفة تدريب 5\nPending\nCheck-In\n05:00 PM\n06:00 PM\nمحمود سمير ناجي\nأبانوب هاني شفيق\nغرفة تدريب 4\nPending\nCheck-In\n06:00 PM\n07:00 PM\nياسمين عاطف سمير\nمريم عادل فوزي\nغرفة تدريب 3\nPending\nCheck-In\n06:00 PM\n07:00 PM\nآية أشرف فؤاد\nنور أحمد يوسف\nغرفة تدريب 3\nPending\nCheck-In\n06:00 PM\n07:00 PM\nعمر عماد لطفي\nعمر خالد حسين\nغرفة تدريب 2\nPending\nCheck-In\n06:00 PM\n07:00 PM\nسارة سمير ناجي\nهبة طارق مصطفى\nغرفة تدريب 5\nPending\nCheck-In\n06:00 PM\n07:00 PM\nيوسف سمير ناجي\nأحمد محمد حسن\nغرفة تدريب 2\nPending\nCheck-In\n06:00 PM\n07:00 PM\nهبة نبيل عادل\nدينا شريف عادل\nغرفة تدريب 5\nPending\nCheck-In\n07:00 PM\n08:00 PM\nأبانوب شفيق جرجس\nأبانوب هاني شفيق\nغرفة تدريب 4\nPending\nCheck-In\n07:00 PM\n08:00 PM\nشريف عاطف سمير\nمحمود سامح إبراهيم\nغرفة تدريب 4\nPending\nCheck-In\n07:00 PM\n08:00 PM\nرنا عماد لطفي\nنور أحمد يوسف\nغرفة تدريب 3\nPending\nCheck-In\n07:00 PM\n08:00 PM\nمنى سمير ناجي\nمريم عادل فوزي\nغرفة تدريب 3\nPending\nCheck-In\n08:00 PM\n09:00 PM\nنور شفيق جرجس\nهبة طارق مصطفى\nغرفة تدريب 5\nPending\nCheck-In\n08:00 PM\n09:00 PM\nنهى عاطف سمير\nدينا شريف عادل\nغرفة تدريب 5\nPending\nCheck-In\n08:00 PM\n09:00 PM\nمحمد أشرف فؤاد\nأبانوب هاني شفيق\nغرفة تدريب 4\nPending\nCheck-In",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-RECEPTIONIST-EN-receptionist-bookings",
+    "role": "Receptionist",
+    "language": "en",
+    "route": "/receptionist/bookings",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 0,
+    "businessResponses": [
+      {
+        "url": "/api/Bookings/patients?PageNumber=1&PageSize=100",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "Skip to main content\nPhysical Therapy Center\nReception\nBookings\n08:44:12 pm\nTue, 22 Dec 2026\nCairo\nEnglish\n99+\ndemo.reception.1\nReceptionist\nD\nBookings\nAppointments\nToday's Schedule\n1\nPatient & treatment plan\nRegister a new patient\nPatient *\nSelect a patient\nPlanned sessions\n—\nBooked sessions\n—\nCompleted Sessions\n—\n2\nAppointment details\nDoctor *\n \nRoom *\n \nSessions to book\nDate *\nStart time *\n+15\n+30\nDuration\n60 minutes\n\nCairo time. Type a time or use +15 / +30 min. Preview checks availability.\n\nEnd date and time: Dec 22, 2026, 10:00 PM\n\n3\nPricing and payment\nUnit price (EGP) *\nEGP\nDiscount type\nNo discount\nPercentage\nFixed discount (EGP)\nDiscount\nEGP\nAmount paying now (EGP)\nEGP\nPayment Method\nNot selected\nCash\nVisa\nOnline\nNext session patient share (EGP)\n—\nInstallment arrangement (not payments)\nPreview appointments\nBooking Summary\nPatient\nNot selected\nTreatment course\n— sessions\nBooking\n0 appointments\nCourse total\n—\nDiscount\n—\nNet course total\n—\nPaying now\nEGP 0.00\nRemaining\n—\n\nPreview appointments to calculate charges and check availability before confirming.\n\nConfirm booking\nCancel\n\nThe discount applies to each session. Each session must be paid in full before starting.",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-RECEPTIONIST-EN-receptionist-billing",
+    "role": "Receptionist",
+    "language": "en",
+    "route": "/receptionist/billing",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 21,
+    "businessResponses": [
+      {
+        "url": "/api/Billing/patients?page=1&pageSize=20&dateBasis=Invoice",
+        "status": 200
+      },
+      {
+        "url": "/api/Billing/filter-options",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "شفيق جرجس\n01090000046\nSelf-pay\n\t13\tEGP 4,400.00\tEGP 4,400.00\tEGP 1,950.00\t\nEGP 2,450.00\nPartially paid\n\t\nView invoices\nCollect\n\n\nأه\nأبانوب هاني منصور\n01090000086\nSelf-pay\n\t13\tEGP 3,800.00\tEGP 3,800.00\tEGP 3,200.00\t\nEGP 600.00\nPartially paid\n\t\nView invoices\nCollect\n\n\nأخ\nأحمد خالد حسين\n01090000080\nSelf-pay\n\t13\tEGP 3,330.00\tEGP 3,330.00\tEGP 3,330.00\t\nEGP 0.00\nPatient share settled\n\t\nView invoices\nCollect\n\n\nأع\nأحمد عادل فوزي\n01090000020\nSelf-pay\n\t1\tEGP 0.00\tEGP 0.00\tEGP 0.00\t\nEGP 0.00\nNon-collectible\n\t\nView invoices\nCollect\n\n\nأع\nأحمد عاطف سمير\n01090000060\nMixed\nشركة النيل للتأمين التجريبي\n\t13\tEGP 3,000.00\tEGP 600.00\tEGP 600.00\t\nEGP 0.00\nPatient share settled\n\t\nView invoices\nCollect\n\n\nأع\nأحمد عماد لطفي\n01090000100\nSelf-pay\n\t13\tEGP 3,885.00\tEGP 3,885.00\tEGP 3,885.00\t\nEGP 0.00\nPatient share settled\n\t\nView invoices\nCollect\n\n\nأم\nأحمد مصطفى علي\n01090000040\nSelf-pay\n\t9\tEGP 2,590.00\tEGP 2,590.00\tEGP 2,590.00\t\nEGP 0.00\nPatient share settled\n\t\nView invoices\nCollect\n\n\nأن\nأحمد نبيل عادل\n01090000120\nMixed\nشركة النيل للتأمين التجريبي\n\t19\tEGP 5,500.00\tEGP 1,100.00\tEGP 400.00\t\nEGP 700.00\nPartially paid\n\t\nView invoices\nCollect\n\n\nدخ\nدينا خالد حسين\n01090000071\nSelf-pay\n\t11\tEGP 3,950.00\tEGP 3,950.00\tEGP 2,450.00\t\nEGP 1,500.00\nPartially paid\n\t\nView invoices\nCollect\n\n\nدع\nدينا عادل فوزي\n01090000011\nSelf-pay\n\t1\tEGP 200.00\tEGP 200.00\tEGP 200.00\t\nEGP 0.00\nPatient share settled\n\t\nView invoices\nCollect\n\n\nدع\nدينا عاطف سمير\n01090000051\nMixed\nشركة النيل للتأمين التجريبي\n\t13\tEGP 3,900.00\tEGP 1,950.00\tEGP 975.00\t\nEGP 975.00\nPartially paid\n\t\nView invoices\nCollect\n\n\nدع\nدينا عماد لطفي\n01090000091\nSelf-pay\n\t11\tEGP 2,950.00\tEGP 2,950.00\tEGP 1,300.00\t\nEGP 1,650.00\nPartially paid\n\t\nView invoices\nCollect\n1–20 / 110 patients\nPrevious\n1\n2\n3\n4\n5\n6\nNext\n\nOpen details for saved funding, service and account information.",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-SENIOR-EN-senior-dashboard",
+    "role": "Senior",
+    "language": "en",
+    "route": "/senior/dashboard",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 0,
+    "businessResponses": [
+      {
+        "url": "/api/clinic-identity",
+        "status": 200
+      },
+      {
+        "url": "/api/Bookings/assessments/tasks",
+        "status": 200
+      },
+      {
+        "url": "/api/Bookings/clinicians/workload",
+        "status": 200
+      },
+      {
+        "url": "/api/notifications/badge",
+        "status": 200
+      },
+      {
+        "url": "/api/Doctor/schedule?date=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/ReassessmentRequests",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "Success\nLogged in successfully\nSkip to main content\nPhysical Therapy Center\nSenior Therapist\nDashboard\n08:44:17 pm\nTue, 22 Dec 2026\nCairo\nEnglish\n99+\ndemo.senior.male\nSenior Therapist\nD\nDashboard\nPENDING TASKS\n3\nAssessments and open reassessments\nASSESSMENTS\n1\nAwaiting assessment\nDOCTORS AVAILABLE\n8\n0 Doctors Busy\nToday's Tasks\nAssessments (1)\nReassessment (2)\nعع\nعمر عادل فوزي\nDec 22, 2026 · 12:00 PM\n·\nيوسف أشرف فؤاد\nIn Progress\nComplete assessment\nTreatment coverage\nNo covered treatments today.\nLive Capacity View\nأبانوب هاني شفيق\n0/2\nأحمد محمد حسن\n0/2\nدينا شريف عادل\n0/2\nعمر خالد حسين\n0/2\nمحمود سامح إبراهيم\n1/2\nمريم عادل فوزي\n0/2\nنور أحمد يوسف\n0/2\nهبة طارق مصطفى\n0/2",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-DOCTOR-EN-doctor-dashboard",
+    "role": "Doctor",
+    "language": "en",
+    "route": "/doctor/dashboard",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 6,
+    "businessResponses": [
+      {
+        "url": "/api/clinic-identity",
+        "status": 200
+      },
+      {
+        "url": "/api/notifications/badge",
+        "status": 200
+      },
+      {
+        "url": "/api/Doctor/schedule?date=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/ReassessmentRequests",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "uccessfully\nSkip to main content\nPhysical Therapy Center\nDoctor\nDoctor workspace\n08:44:19 pm\nTue, 22 Dec 2026\nCairo\nEnglish\n87\ndemo.doctor.03\nDoctor\nD\nDoctor workspace\n\nDec 22, 2026\n\n‹\n›\nToday\nScheduled on selected day\n6\nArrived / waiting\n0\nCurrently treating\n1 / 2\nClinically completed\n1\nDay’s schedule\nAll statuses\nScheduled\nArrived / waiting\nTreatment in progress\nTreatment finished\nPatient departed\nCancelled\nNo-show\nCompleted / historical attendance unknown\nPLANNED APPOINTMENT\tPATIENT\tSESSION / ROOM\tSTATUS\tACTION\n11:00 AM\n12:00 PM\n\t\nكخ\nكريم خالد حسين\nMale · 01090000074\n\tSession 6 · غرفة تدريب 4\nPhysicalTherapy · 60 minutes\n\tPatient departed\tView notes\n12:00 PM\n01:00 PM\n\t\nمش\nمحمد شفيق جرجس\nMale · 01090000050\n\tSession 6 · غرفة تدريب 4\nPhysicalTherapy · 60 minutes\n\tTreatment in progress\n524 min elapsed\n\tContinue session\n01:00 PM\n02:00 PM\n\t\nشع\nشريف عماد لطفي\nMale · 01090000098\n\tSession 6 · غرفة تدريب 4\nPhysicalTherapy · 60 minutes\n\tScheduled\nWaiting for Reception to record arrival.\n\tOpen patient\n03:00 PM\n04:00 PM\n\t\nأأ\nأبانوب أشرف فؤاد\nMale · 01090000066\n\tSession 6 · غرفة تدريب 4\nPhysicalTherapy · 60 minutes\n\tScheduled\nWaiting for Reception to record arrival.\n\tOpen patient\n04:00 PM\n05:00 PM\n\t\nكن\nكريم نبيل عادل\nMale · 01090000114\n\tSession 6 · غرفة تدريب 4\nPhysicalTherapy · 60 minutes\n\tScheduled\nWaiting for Reception to record arrival.\n\tOpen patient\n07:00 PM\n08:00 PM\n\t\nشع\nشريف عاطف سمير\nMale · 01090000058\n\tSession 6 · غرفة تدريب 4\nPhysicalTherapy · 60 minutes\n\tScheduled\nWaiting for Reception to record arrival.\n\tOpen patient\nActive treatments\n1 / 2\nمش\nمحمد شفيق جرجس\nغرفة تدريب 4 · Session 6\n\n524 min elapsed\n\nContinue session\nUp next\nشع\nشريف عماد لطفي\n01:00 PM · غرفة تدريب 4\nScheduled\nأأ\nأبانوب أشرف فؤاد\n03:00 PM · غرفة تدريب 4\nScheduled\nSenior reassessment\n0 requests pending\n›",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-CEO-EN-ceo",
+    "role": "Ceo",
+    "language": "en",
+    "route": "/ceo",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 0,
+    "businessResponses": [
+      {
+        "url": "/api/clinic-identity",
+        "status": 200
+      },
+      {
+        "url": "/api/notifications/badge",
+        "status": 200
+      },
+      {
+        "url": "/api/ceo/overview?from=2026-12-01&to=2026-12-22",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "Success\nLogged in successfully\nSkip to main content\nPhysical Therapy Center\nCEO\nOverview\n08:44:22 pm\nTue, 22 Dec 2026\nCairo\nEnglish\ndemo.ceo\nCEO\nD\nOverview\nFrom\nTo\nApply\nPrint\n\nCollection period · Africa/Cairo · 2026-12-01 — 2026-12-22\n\nPatient collections\nEGP 88,772.73\nView report\nInsurer collections\nEGP 9,858.31\nView report\nPatient outstanding\nEGP 90,883.24\nCurrent balances\nEarned insurer receivables\nEGP 23,124.97\nCurrent balances\nActual collections by Cairo day\nPatients\nInsurers\n2026-12-01\nEGP 3,145.83\nEGP 0.00\n2026-12-03\nEGP 400.00\nEGP 0.00\n2026-12-05\nEGP 1,945.83\nEGP 0.00\n2026-12-07\nEGP 38,626.90\nEGP 0.00\n2026-12-10\nEGP 10,462.50\nEGP 0.00\n2026-12-13\nEGP 11,262.50\nEGP 0.00\n2026-12-16\nEGP 8,629.17\nEGP 0.00\n2026-12-19\nEGP 10,662.50\nEGP 0.00\n2026-12-20\nEGP 200.00\nEGP 0.00\n2026-12-22\nEGP 3,437.50\nEGP 9,858.31\nInsurance finance\nUnsubmitted services\n0\nOutstanding claims\n111\nAbsence recovery\n0\n\nPlanned insurer liability: EGP 84,833.25\n\nAppointment activity\nScheduled visits\n394\nClinically completed\n292\nCancelled\n9\nNoShow\n4\n\nService counts use scheduled starts; clinical completion uses recorded end timestamps.\n\nView report\nClinical occupancy\nClinical occupancy: 2\nActive room capacity: 9\nAvailable room slots: 7\n\nRoom slots exclude inactive rooms; clinician eligibility is checked when booking or starting treatment.\n\nBalances are current at generation time. Generated: Dec 22, 2026, 01:00 PM · EGP · Africa/Cairo",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-CEO-EN-ceo-insurance",
+    "role": "Ceo",
+    "language": "en",
+    "route": "/ceo/insurance",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 3,
+    "businessResponses": [
+      {
+        "url": "/api/Billing/filter-options",
+        "status": 200
+      },
+      {
+        "url": "/api/Finance/insurance/companies?page=1&pageSize=20&dateBasis=Invoice",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "Success\nLogged in successfully\nSkip to main content\nPhysical Therapy Center\nCEO\nInsurance finance\n08:44:23 pm\nTue, 22 Dec 2026\nCairo\nEnglish\ndemo.ceo\nCEO\nD\nInsurance finance\nInsurance companies\nManage companies\nCompany search\nFilters\nApply\nDelivered sessions\n211\nEarned insurer liability\nEGP 46,249.94\nSubmitted claims\nEGP 46,249.94\nActual insurer receipts\nEGP 23,124.97\nRemaining insurer balance\nEGP 23,124.97\nCompany accounts\n3 companies\n211 delivered invoices\nCOMPANY\tEARNED\tACTUAL RECEIPTS\tREMAINING\tACTIONS\n\nشا\nشركة النيل للتأمين التجريبي\n\tEGP 46,249.94\tEGP 23,124.97\tEGP 23,124.97\tOpen account\n\nشا\nشركة الأمان للتأمين التجريبي\n\tEGP 0.00\tEGP 0.00\tEGP 0.00\tOpen account\n\nشا\nشركة الدلتا للرعاية التجريبية\n\tEGP 0.00\tEGP 0.00\tEGP 0.00\tOpen account\nShowing 1–3 of 3 companies\nRows per page\n10\n20\n25\n50\n1",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-INSURANCE-ACCOUNT-EN",
+    "status": "PASS",
+    "detail": "Opened actual insurer account and its service-month view from the real company list."
+  },
+  {
+    "id": "BROWSER-CEO-EN-ceo-insurance-companies",
+    "role": "Ceo",
+    "language": "en",
+    "route": "/ceo/insurance/companies",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 3,
+    "businessResponses": [
+      {
+        "url": "/api/InsuranceCompanies/Search",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "Skip to main content\nPhysical Therapy Center\nCEO\nInsurance finance\nInsurance Companies\n08:44:25 pm\nTue, 22 Dec 2026\nCairo\nEnglish\ndemo.ceo\nCEO\nD\nInsurance Companies\nInsurance companies\nInsurance finance\nAdd company\n\nDeactivation prevents new selection. Saved agreements, claims and receipts stay unchanged.\n\nSearch\nFilters\nApply\nClear\nInsurance companies\n3 Records\nCOMPANY NAME\tSTATUS\tHOTLINE\tPATIENTS\tACTIONS\n\nش\nشركة الأمان للتأمين التجريبي\n#3\n\tActive\t19000\t1\t\nEdit\nInsurance finance\n\n\nش\nشركة الدلتا للرعاية التجريبية\n#2\n\tActive\t19000\t0\t\nEdit\nInsurance finance\n\n\nش\nشركة النيل للتأمين التجريبي\n#1\n\tActive\t19000\t40\t\nEdit\nInsurance finance\nShowing 1–3 of 3 records\nRows per page\n10\n20\n25\n50\n1",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-CEO-EN-ceo-staff",
+    "role": "Ceo",
+    "language": "en",
+    "route": "/ceo/staff",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 16,
+    "businessResponses": [
+      {
+        "url": "/api/ceo/staff",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "Skip to main content\nPhysical Therapy Center\nCEO\nStaff\n08:44:27 pm\nTue, 22 Dec 2026\nCairo\nEnglish\ndemo.ceo\nCEO\nD\nStaff\nStaff\nManage absence coverage\nAdd staff\nSearch\nRole\nAll\nAdmin\nOwner\nDoctor\nSenior\nReceptionist\nCeo\nFilters\nApply\nClear\nStaff\n16 Records\nNAME\tROLE\tSTATUS\tFUTURE APPOINTMENTS\tWORKING HOURS\tACTIONS\n\nS\nSuperAdmin\nSuperAdmin\n\tAdmin\tActive\t0\t0\t\nEdit\nDeactivate\n\n\nأ\nأبانوب شفيق جرجس\ndemo.reception.2\n\tReceptionist\tActive\t0\t0\t\nEdit\nDeactivate\n\n\nأ\nأبانوب هاني شفيق\ndemo.doctor.07\n\tDoctor\tActive\t49\t6\t\nEdit\nDeactivate\n\n\nأ\nأحمد محمد حسن\ndemo.doctor.01\n\tDoctor\tActive\t39\t6\t\nEdit\nDeactivate\n\n\nد\nدينا شريف عادل\ndemo.doctor.04\n\tDoctor\tActive\t44\t6\t\nEdit\nDeactivate\n\n\nس\nسارة مصطفى علي\ndemo.reception.1\n\tReceptionist\tActive\t0\t0\t\nEdit\nDeactivate\n\n\nع\nعمر خالد حسين\ndemo.doctor.05\n\tDoctor\tActive\t44\t6\t\nEdit\nDeactivate\n\n\nك\nكريم عادل يوسف\ndemo.admin\n\tAdmin\tActive\t0\t0\t\nEdit\nDeactivate\n\n\nم\nمحمود سامح إبراهيم\ndemo.doctor.03\n\tDoctor\tActive\t39\t6\t\nEdit\nDeactivate\n\n\nم\nمريم سمير فؤاد\ndemo.owner\n\tOwner\tActive\t0\t0\t\nEdit\nDeactivate\n\n\nم\nمريم عادل فوزي\ndemo.doctor.02\n\tDoctor\tActive\t32\t6\t\nEdit\nDeactivate\n\n\nم\nمنى عاطف سمير\ndemo.senior.female\n\tSenior\tActive\t3\t6\t\nEdit\nDeactivate\n\n\nم\nمينا رامي منصور\ndemo.ceo\n\tCeo\tActive\t0\t0\t\nEdit\nDeactivate\n\n\nن\nنور أحمد يوسف\ndemo.doctor.06\n\tDoctor\tActive\t45\t6\t\nEdit\nDeactivate\n\n\nه\nهبة طارق مصطفى\ndemo.doctor.08\n\tDoctor\tActive\t44\t6\t\nEdit\nDeactivate\n\n\nي\nيوسف أشرف فؤاد\ndemo.senior.male\n\tSenior\tActive\t4\t6\t\nEdit\nDeactivate\nShowing 1–16 of 16 records\nRows per page\n10\n20\n25\n50\n1",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-CEO-STAFF-PAGINATION-EN",
+    "status": "PASS",
+    "detail": "Changed real server page size to 10, then opened page 2 with different rows and the accurate remaining staff count."
+  },
+  {
+    "id": "BROWSER-CEO-EN-ceo-reports",
+    "role": "Ceo",
+    "language": "en",
+    "route": "/ceo/reports",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 1366,
+      "document": 1366,
+      "direction": "ltr"
+    },
+    "rows": 20,
+    "businessResponses": [
+      {
+        "url": "/api/ceo/report-options",
+        "status": 200
+      },
+      {
+        "url": "/api/ceo/reports/patient-collections?to=2026-12-22&from=2026-12-01",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "ails\nstart:egyptian-clinic-v3-20261222-20261222/visit-pay-346\n#allocation:662\n\tآية شفيق جرجس\tDec 22, 2026, 09:55 AM\tUnavailable\tEGP 275.00\tEGP 0.00\tDetails\nstart:egyptian-clinic-v3-20261222-20261222/visit-pay-466\n#allocation:663\n\tمريم أشرف فؤاد\tDec 22, 2026, 09:55 AM\tUnavailable\tEGP 275.00\tEGP 0.00\tDetails\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-336:338\n#allocation:659\n\tمينا شفيق جرجس\tDec 22, 2026, 08:55 AM\tشركة النيل للتأمين التجريبي #1\tEGP 50.00\tEGP 0.00\tDetails\nstart:egyptian-clinic-v3-20261222-20261222/visit-pay-566\n#allocation:660\n\tدينا خالد حسين\tDec 22, 2026, 08:55 AM\tUnavailable\tEGP 375.00\tEGP 0.00\tDetails\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-794:856\n#allocation:661\n\tكريم عماد لطفي\tDec 22, 2026, 08:55 AM\tUnavailable\tEGP 350.00\tEGP 0.00\tDetails\negyptian-clinic-v3-20261222-20261222/assessment-011:0\n#allocation:1\n\tدينا عادل فوزي\tDec 20, 2026, 11:00 AM\tUnavailable\tEGP 200.00\tEGP 0.00\tDetails\nstart:egyptian-clinic-v3-20261222-20261222/visit-pay-325\n#allocation:657\n\tنور شفيق جرجس\tDec 19, 2026, 07:55 PM\tUnavailable\tEGP 375.00\tEGP 0.00\tDetails\nstart:egyptian-clinic-v3-20261222-20261222/visit-pay-445\n#allocation:658\n\tنهى عاطف سمير\tDec 19, 2026, 07:55 PM\tUnavailable\tEGP 375.00\tEGP 0.00\tDetails\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-315:315\n#allocation:654\n\tأبانوب شفيق جرجس\tDec 19, 2026, 06:55 PM\tUnavailable\tEGP 350.00\tEGP 0.00\tDetails\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-435:451\n#allocation:655\n\tشريف عاطف سمير\tDec 19, 2026, 06:55 PM\tUnavailable\tEGP 350.00\tEGP 0.00\tDetails\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-783:843\n#allocation:656\n\tرنا عماد لطفي\tDec 19, 2026, 06:55 PM\tشركة النيل للتأمين التجريبي #1\tEGP 162.50\tEGP 0.00\tDetails\nShowing 1–20 of 348 records\nRows per page\n10\n20\n25\n50\n1\n2\n3\n4\n5\n…\n18",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-RECEPTIONIST-AR-receptionist-dashboard",
+    "role": "Receptionist",
+    "language": "ar",
+    "route": "/receptionist/dashboard",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 56,
+    "businessResponses": [
+      {
+        "url": "/api/clinic-identity",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/today-sessions?PageNumber=1&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/dashboard-stats",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=1&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/notifications/badge",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/clinicians",
+        "status": 200
+      },
+      {
+        "url": "/api/Rooms",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=2&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/ReassessmentRequests",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": " سمير\nأبانوب هاني شفيق\nغرفة تدريب 4\nقيد الانتظار\n٠٣:٠٠ م\nأأ\nأبانوب أشرف فؤاد\nمحمود سامح إبراهيم\nغرفة تدريب 4\nقيد الانتظار\n٠٣:٠٠ م\nيخ\nياسمين خالد حسين\nنور أحمد يوسف\nغرفة تدريب 3\nقيد الانتظار\n٠٣:٠٠ م\nرن\nرنا نبيل عادل\nمريم عادل فوزي\nغرفة تدريب 3\nقيد الانتظار\n٠٤:٠٠ م\nهع\nهبة عاطف سمير\nهبة طارق مصطفى\nغرفة تدريب 5\nقيد الانتظار\n٠٤:٠٠ م\nنأ\nنور أشرف فؤاد\nدينا شريف عادل\nغرفة تدريب 5\nقيد الانتظار\n٠٤:٠٠ م\nشخ\nشريف خالد حسين\nأبانوب هاني شفيق\nغرفة تدريب 4\nقيد الانتظار\n٠٤:٠٠ م\nمس\nمريم سمير ناجي\nنور أحمد يوسف\nغرفة تدريب 3\nقيد الانتظار\n٠٤:٠٠ م\nكن\nكريم نبيل عادل\nمحمود سامح إبراهيم\nغرفة تدريب 4\nقيد الانتظار\n٠٥:٠٠ م\nطع\nطارق عاطف سمير\nأحمد محمد حسن\nغرفة تدريب 2\nقيد الانتظار\n٠٥:٠٠ م\nمأ\nمينا أشرف فؤاد\nعمر خالد حسين\nغرفة تدريب 2\nقيد الانتظار\n٠٥:٠٠ م\nنخ\nنهى خالد حسين\nهبة طارق مصطفى\nغرفة تدريب 5\nقيد الانتظار\n٠٥:٠٠ م\nدع\nدينا عماد لطفي\nدينا شريف عادل\nغرفة تدريب 5\nقيد الانتظار\n٠٥:٠٠ م\nمس\nمحمود سمير ناجي\nأبانوب هاني شفيق\nغرفة تدريب 4\nقيد الانتظار\n٠٦:٠٠ م\nيع\nياسمين عاطف سمير\nمريم عادل فوزي\nغرفة تدريب 3\nقيد الانتظار\n٠٦:٠٠ م\nآأ\nآية أشرف فؤاد\nنور أحمد يوسف\nغرفة تدريب 3\nقيد الانتظار\n٠٦:٠٠ م\nعع\nعمر عماد لطفي\nعمر خالد حسين\nغرفة تدريب 2\nقيد الانتظار\n٠٦:٠٠ م\nسس\nسارة سمير ناجي\nهبة طارق مصطفى\nغرفة تدريب 5\nقيد الانتظار\n٠٦:٠٠ م\nيس\nيوسف سمير ناجي\nأحمد محمد حسن\nغرفة تدريب 2\nقيد الانتظار\n٠٦:٠٠ م\nهن\nهبة نبيل عادل\nدينا شريف عادل\nغرفة تدريب 5\nقيد الانتظار\n٠٧:٠٠ م\nأش\nأبانوب شفيق جرجس\nأبانوب هاني شفيق\nغرفة تدريب 4\nقيد الانتظار\n٠٧:٠٠ م\nشع\nشريف عاطف سمير\nمحمود سامح إبراهيم\nغرفة تدريب 4\nقيد الانتظار\n٠٧:٠٠ م\nرع\nرنا عماد لطفي\nنور أحمد يوسف\nغرفة تدريب 3\nقيد الانتظار\n٠٧:٠٠ م\nمس\nمنى سمير ناجي\nمريم عادل فوزي\nغرفة تدريب 3\nقيد الانتظار\n٠٨:٠٠ م\nنش\nنور شفيق جرجس\nهبة طارق مصطفى\nغرفة تدريب 5\nقيد الانتظار\n٠٨:٠٠ م\nنع\nنهى عاطف سمير\nدينا شريف عادل\nغرفة تدريب 5\nقيد الانتظار\n٠٨:٠٠ م\nمأ\nمحمد أشرف فؤاد\nأبانوب هاني شفيق\nغرفة تدريب 4\nقيد الانتظار",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-RECEPTIONIST-AR-receptionist-patients",
+    "role": "Receptionist",
+    "language": "ar",
+    "route": "/receptionist/patients",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 120,
+    "businessResponses": [
+      {
+        "url": "/api/InsuranceCompanies/GetAll",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=1&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=2&PageSize=100",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "ادل\nأنثى\n01090000119\nنقدي\n١٣ أكتوبر ٢٠٢٦\nنأ\nنور أشرف فؤاد\nأنثى\n01090000067\nنقدي\n٢٧ نوفمبر ٢٠٢٦\nنس\nنور سامح إبراهيم\nأنثى\n01090000027\nتأمين\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nمعتمد\n١٤ مايو ٢٠٢٦\nنس\nنور سمير ناجي\nأنثى\n01090000107\nنقدي\n٨ ديسمبر ٢٠٢٦\nنش\nنور شفيق جرجس\nأنثى\n01090000047\nنقدي\n٢٧ نوفمبر ٢٠٢٦\nنم\nنور محمد حسن\nأنثى\n01090000007\nنقدي\n١٢ ديسمبر ٢٠٢٦\nنه\nنور هاني منصور\nأنثى\n01090000087\nتأمين\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nمعتمد\n٢٨ أكتوبر ٢٠٢٦\nهخ\nهبة خالد حسين\nأنثى\n01090000075\nتأمين\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nمعتمد\n٢٧ نوفمبر ٢٠٢٦\nهع\nهبة عادل فوزي\nأنثى\n01090000015\nتأمين\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nمعتمد\n١٥ ديسمبر ٢٠٢٦\nهع\nهبة عاطف سمير\nأنثى\n01090000055\nنقدي\n٢٧ نوفمبر ٢٠٢٦\nهع\nهبة عماد لطفي\nأنثى\n01090000095\nنقدي\n٢٧ نوفمبر ٢٠٢٦\nهم\nهبة مصطفى علي\nأنثى\n01090000035\nنقدي\n٩ يوليو ٢٠٢٦\nهن\nهبة نبيل عادل\nأنثى\n01090000115\nنقدي\n٢٧ نوفمبر ٢٠٢٦\nيخ\nياسمين خالد حسين\nأنثى\n01090000077\nنقدي\n٢٧ نوفمبر ٢٠٢٦\nيع\nياسمين عادل فوزي\nأنثى\n01090000017\nنقدي\n١٧ ديسمبر ٢٠٢٦\nيع\nياسمين عاطف سمير\nأنثى\n01090000057\nتأمين\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nمعتمد\n٢٧ نوفمبر ٢٠٢٦\nيع\nياسمين عماد لطفي\nأنثى\n01090000097\nنقدي\n٢٧ نوفمبر ٢٠٢٦\nيم\nياسمين مصطفى علي\nأنثى\n01090000037\nنقدي\n٢٣ يوليو ٢٠٢٦\nين\nياسمين نبيل عادل\nأنثى\n01090000117\nتأمين\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nمعتمد\n١٣ أكتوبر ٢٠٢٦\nيأ\nيوسف أشرف فؤاد\nذكر\n01090000064\nنقدي\n٢٧ نوفمبر ٢٠٢٦\nيس\nيوسف سامح إبراهيم\nذكر\n01090000024\nتأمين\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nمعتمد\n٢٣ أبريل ٢٠٢٦\nيس\nيوسف سمير ناجي\nذكر\n01090000104\nنقدي\n٢٧ نوفمبر ٢٠٢٦\nيش\nيوسف شفيق جرجس\nذكر\n01090000044\nنقدي\n٢٣ أبريل ٢٠٢٦\nيم\nيوسف محمد حسن\nذكر\n01090000004\nنقدي\n١٢ ديسمبر ٢٠٢٦\nيه\nيوسف هاني منصور\nذكر\n01090000084\nتأمين\nشركة النيل للتأمين التجريبي\nمؤسسة تدريب افتراضية\nمعتمد\n٢٨ أكتوبر ٢٠٢٦",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-PATIENT-SEARCH-AR",
+    "status": "PASS",
+    "detail": "Synthetic exact phone search yielded the one actual registered patient."
+  },
+  {
+    "id": "BROWSER-RECEPTIONIST-AR-receptionist-schedule",
+    "role": "Receptionist",
+    "language": "ar",
+    "route": "/receptionist/schedule",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 0,
+    "businessResponses": [
+      {
+        "url": "/api/Bookings/checkout-review",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/today-sessions?PageNumber=1&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=1&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/clinicians",
+        "status": 200
+      },
+      {
+        "url": "/api/Receptionist/dashboard-stats",
+        "status": 200
+      },
+      {
+        "url": "/api/Rooms",
+        "status": 200
+      },
+      {
+        "url": "/api/Absences?date=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/Patients/GetAll?PageNumber=2&PageSize=100",
+        "status": 200
+      },
+      {
+        "url": "/api/Absences/affected",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "يل الدخول\n٠٤:٠٠ م\n٠٥:٠٠ م\nشريف خالد حسين\nأبانوب هاني شفيق\nغرفة تدريب 4\nقيد الانتظار\nتسجيل الدخول\n٠٤:٠٠ م\n٠٥:٠٠ م\nمريم سمير ناجي\nنور أحمد يوسف\nغرفة تدريب 3\nقيد الانتظار\nتسجيل الدخول\n٠٤:٠٠ م\n٠٥:٠٠ م\nكريم نبيل عادل\nمحمود سامح إبراهيم\nغرفة تدريب 4\nقيد الانتظار\nتسجيل الدخول\n٠٥:٠٠ م\n٠٦:٠٠ م\nطارق عاطف سمير\nأحمد محمد حسن\nغرفة تدريب 2\nقيد الانتظار\nتسجيل الدخول\n٠٥:٠٠ م\n٠٦:٠٠ م\nمينا أشرف فؤاد\nعمر خالد حسين\nغرفة تدريب 2\nقيد الانتظار\nتسجيل الدخول\n٠٥:٠٠ م\n٠٦:٠٠ م\nنهى خالد حسين\nهبة طارق مصطفى\nغرفة تدريب 5\nقيد الانتظار\nتسجيل الدخول\n٠٥:٠٠ م\n٠٦:٠٠ م\nدينا عماد لطفي\nدينا شريف عادل\nغرفة تدريب 5\nقيد الانتظار\nتسجيل الدخول\n٠٥:٠٠ م\n٠٦:٠٠ م\nمحمود سمير ناجي\nأبانوب هاني شفيق\nغرفة تدريب 4\nقيد الانتظار\nتسجيل الدخول\n٠٦:٠٠ م\n٠٧:٠٠ م\nياسمين عاطف سمير\nمريم عادل فوزي\nغرفة تدريب 3\nقيد الانتظار\nتسجيل الدخول\n٠٦:٠٠ م\n٠٧:٠٠ م\nآية أشرف فؤاد\nنور أحمد يوسف\nغرفة تدريب 3\nقيد الانتظار\nتسجيل الدخول\n٠٦:٠٠ م\n٠٧:٠٠ م\nعمر عماد لطفي\nعمر خالد حسين\nغرفة تدريب 2\nقيد الانتظار\nتسجيل الدخول\n٠٦:٠٠ م\n٠٧:٠٠ م\nسارة سمير ناجي\nهبة طارق مصطفى\nغرفة تدريب 5\nقيد الانتظار\nتسجيل الدخول\n٠٦:٠٠ م\n٠٧:٠٠ م\nيوسف سمير ناجي\nأحمد محمد حسن\nغرفة تدريب 2\nقيد الانتظار\nتسجيل الدخول\n٠٦:٠٠ م\n٠٧:٠٠ م\nهبة نبيل عادل\nدينا شريف عادل\nغرفة تدريب 5\nقيد الانتظار\nتسجيل الدخول\n٠٧:٠٠ م\n٠٨:٠٠ م\nأبانوب شفيق جرجس\nأبانوب هاني شفيق\nغرفة تدريب 4\nقيد الانتظار\nتسجيل الدخول\n٠٧:٠٠ م\n٠٨:٠٠ م\nشريف عاطف سمير\nمحمود سامح إبراهيم\nغرفة تدريب 4\nقيد الانتظار\nتسجيل الدخول\n٠٧:٠٠ م\n٠٨:٠٠ م\nرنا عماد لطفي\nنور أحمد يوسف\nغرفة تدريب 3\nقيد الانتظار\nتسجيل الدخول\n٠٧:٠٠ م\n٠٨:٠٠ م\nمنى سمير ناجي\nمريم عادل فوزي\nغرفة تدريب 3\nقيد الانتظار\nتسجيل الدخول\n٠٨:٠٠ م\n٠٩:٠٠ م\nنور شفيق جرجس\nهبة طارق مصطفى\nغرفة تدريب 5\nقيد الانتظار\nتسجيل الدخول\n٠٨:٠٠ م\n٠٩:٠٠ م\nنهى عاطف سمير\nدينا شريف عادل\nغرفة تدريب 5\nقيد الانتظار\nتسجيل الدخول\n٠٨:٠٠ م\n٠٩:٠٠ م\nمحمد أشرف فؤاد\nأبانوب هاني شفيق\nغرفة تدريب 4\nقيد الانتظار\nتسجيل الدخول",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-RECEPTIONIST-AR-receptionist-bookings",
+    "role": "Receptionist",
+    "language": "ar",
+    "route": "/receptionist/bookings",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 0,
+    "businessResponses": [
+      {
+        "url": "/api/Bookings/patients?PageNumber=1&PageSize=100",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "انتقل إلى المحتوى الرئيسي\nالحجوزات\n٠٨:٤٤:٣٥ م\n٢٢‏/١٢‏/٢٠٢٦\nالقاهرة\n99+\nD\nالحجوزات\nالمواعيد\nجدول اليوم\n1\nالمريض والخطة العلاجية\nتسجيل مريض جديد\nالمريض *\nاختر المريض\nالجلسات المخططة\n—\nالجلسات المحجوزة\n—\nالجلسات المكتملة\n—\n2\nتفاصيل المواعيد\nالطبيب *\n \nالغرفة *\n \nالجلسات المطلوب حجزها\nالتاريخ *\nوقت البدء *\n+15\n+30\nالمدة\n٦٠ دقيقة\n\nبتوقيت القاهرة. اكتب الوقت أو أضف ١٥ / ٣٠ دقيقة. تتم مراجعة التوفر عند المعاينة.\n\nتاريخ ووقت الانتهاء: ٢٢ ديسمبر ٢٠٢٦، ١٠:٠٠ م\n\n3\nالتسعير والدفع\nسعر الجلسة (جنيه) *\nEGP\nنوع الخصم\nبدون خصم\nنسبة مئوية\nخصم بقيمة ثابتة (جنيه)\nالخصم\nEGP\nالمبلغ المحصل الآن (جنيه)\nEGP\nطريقة الدفع\nلم يتم الاختيار\nنقدي\nفيزا\nدفع إلكتروني\nحصة المريض للجلسة التالية (جنيه)\n—\nجدول الأقساط (ليس دفعات محصلة)\nمعاينة المواعيد\nملخص الحجز\nالمريض\nلم يتم الاختيار\nالدورة العلاجية\n— جلسات\nالحجز\n0 مواعيد\nإجمالي الدورة\n—\nالخصم\n—\nصافي إجمالي الدورة\n—\nالمحصل الآن\nEGP 0.00\nالمتبقي\n—\n\nعاين المواعيد لحساب الرسوم والتحقق من التوفر قبل تأكيد الحجز.\n\nتأكيد الحجز\nإلغاء\n\nيطبق الخصم على كل جلسة. يجب سداد الجلسة بالكامل قبل بدئها.",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-RECEPTIONIST-AR-receptionist-billing",
+    "role": "Receptionist",
+    "language": "ar",
+    "route": "/receptionist/billing",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 21,
+    "businessResponses": [
+      {
+        "url": "/api/Billing/patients?page=1&pageSize=20&dateBasis=Invoice",
+        "status": 200
+      },
+      {
+        "url": "/api/Billing/filter-options",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "زئي\nعرض الفواتير\nتحصيل\nأش\nأبانوب شفيق جرجس\n01090000046\nدفع ذاتي\n13\n‏٤٬٤٠٠٫٠٠ ج.م.‏\n‏٤٬٤٠٠٫٠٠ ج.م.‏\n‏١٬٩٥٠٫٠٠ ج.م.‏\n‏٢٬٤٥٠٫٠٠ ج.م.‏\nسداد جزئي\nعرض الفواتير\nتحصيل\nأه\nأبانوب هاني منصور\n01090000086\nدفع ذاتي\n13\n‏٣٬٨٠٠٫٠٠ ج.م.‏\n‏٣٬٨٠٠٫٠٠ ج.م.‏\n‏٣٬٢٠٠٫٠٠ ج.م.‏\n‏٦٠٠٫٠٠ ج.م.‏\nسداد جزئي\nعرض الفواتير\nتحصيل\nأخ\nأحمد خالد حسين\n01090000080\nدفع ذاتي\n13\n‏٣٬٣٣٠٫٠٠ ج.م.‏\n‏٣٬٣٣٠٫٠٠ ج.م.‏\n‏٣٬٣٣٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\nحصة المريض مسددة\nعرض الفواتير\nتحصيل\nأع\nأحمد عادل فوزي\n01090000020\nدفع ذاتي\n1\n‏٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\nغير قابل للتحصيل\nعرض الفواتير\nتحصيل\nأع\nأحمد عاطف سمير\n01090000060\nمختلط\nشركة النيل للتأمين التجريبي\n13\n‏٣٬٠٠٠٫٠٠ ج.م.‏\n‏٦٠٠٫٠٠ ج.م.‏\n‏٦٠٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\nحصة المريض مسددة\nعرض الفواتير\nتحصيل\nأع\nأحمد عماد لطفي\n01090000100\nدفع ذاتي\n13\n‏٣٬٨٨٥٫٠٠ ج.م.‏\n‏٣٬٨٨٥٫٠٠ ج.م.‏\n‏٣٬٨٨٥٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\nحصة المريض مسددة\nعرض الفواتير\nتحصيل\nأم\nأحمد مصطفى علي\n01090000040\nدفع ذاتي\n9\n‏٢٬٥٩٠٫٠٠ ج.م.‏\n‏٢٬٥٩٠٫٠٠ ج.م.‏\n‏٢٬٥٩٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\nحصة المريض مسددة\nعرض الفواتير\nتحصيل\nأن\nأحمد نبيل عادل\n01090000120\nمختلط\nشركة النيل للتأمين التجريبي\n19\n‏٥٬٥٠٠٫٠٠ ج.م.‏\n‏١٬١٠٠٫٠٠ ج.م.‏\n‏٤٠٠٫٠٠ ج.م.‏\n‏٧٠٠٫٠٠ ج.م.‏\nسداد جزئي\nعرض الفواتير\nتحصيل\nدخ\nدينا خالد حسين\n01090000071\nدفع ذاتي\n11\n‏٣٬٩٥٠٫٠٠ ج.م.‏\n‏٣٬٩٥٠٫٠٠ ج.م.‏\n‏٢٬٤٥٠٫٠٠ ج.م.‏\n‏١٬٥٠٠٫٠٠ ج.م.‏\nسداد جزئي\nعرض الفواتير\nتحصيل\nدع\nدينا عادل فوزي\n01090000011\nدفع ذاتي\n1\n‏٢٠٠٫٠٠ ج.م.‏\n‏٢٠٠٫٠٠ ج.م.‏\n‏٢٠٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\nحصة المريض مسددة\nعرض الفواتير\nتحصيل\nدع\nدينا عاطف سمير\n01090000051\nمختلط\nشركة النيل للتأمين التجريبي\n13\n‏٣٬٩٠٠٫٠٠ ج.م.‏\n‏١٬٩٥٠٫٠٠ ج.م.‏\n‏٩٧٥٫٠٠ ج.م.‏\n‏٩٧٥٫٠٠ ج.م.‏\nسداد جزئي\nعرض الفواتير\nتحصيل\nدع\nدينا عماد لطفي\n01090000091\nدفع ذاتي\n11\n‏٢٬٩٥٠٫٠٠ ج.م.‏\n‏٢٬٩٥٠٫٠٠ ج.م.‏\n‏١٬٣٠٠٫٠٠ ج.م.‏\n‏١٬٦٥٠٫٠٠ ج.م.‏\nسداد جزئي\nعرض الفواتير\nتحصيل\n1–20 / 110 مرضى\nالسابق\n1\n6\nالتالي\n\nافتح التفاصيل لعرض بيانات التمويل والخدمة والحساب المحفوظة.",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-SENIOR-AR-senior-dashboard",
+    "role": "Senior",
+    "language": "ar",
+    "route": "/senior/dashboard",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 0,
+    "businessResponses": [
+      {
+        "url": "/api/clinic-identity",
+        "status": 200
+      },
+      {
+        "url": "/api/Bookings/clinicians/workload",
+        "status": 200
+      },
+      {
+        "url": "/api/Bookings/assessments/tasks",
+        "status": 200
+      },
+      {
+        "url": "/api/notifications/badge",
+        "status": 200
+      },
+      {
+        "url": "/api/Doctor/schedule?date=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/ReassessmentRequests",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "Success\nLogged in successfully\nانتقل إلى المحتوى الرئيسي\nلوحة التحكم\n٠٨:٤٤:٣٩ م\n٢٢‏/١٢‏/٢٠٢٦\nالقاهرة\n99+\nD\nلوحة التحكم\nالمهام المعلقة\n3\nالتقييمات وطلبات إعادة التقييم المفتوحة\nالتقييمات\n1\nفي انتظار التقييم\nالأطباء المتاحون\n8\n0 أطباء مشغولون\nمهام اليوم\nالتقييمات (1)\nإعادة التقييم (2)\nعع\nعمر عادل فوزي\n٢٢ ديسمبر ٢٠٢٦ · ١٢:٠٠ م\n·\nيوسف أشرف فؤاد\nقيد التنفيذ\nإكمال التقييم\nتغطية جلسات العلاج\nلا توجد جلسات تغطية اليوم.\nالقدرة الاستيعابية الحالية\nأبانوب هاني شفيق\n0/2\nأحمد محمد حسن\n0/2\nدينا شريف عادل\n0/2\nعمر خالد حسين\n0/2\nمحمود سامح إبراهيم\n1/2\nمريم عادل فوزي\n0/2\nنور أحمد يوسف\n0/2\nهبة طارق مصطفى\n0/2",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-DOCTOR-AR-doctor-dashboard",
+    "role": "Doctor",
+    "language": "ar",
+    "route": "/doctor/dashboard",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 6,
+    "businessResponses": [
+      {
+        "url": "/api/clinic-identity",
+        "status": 200
+      },
+      {
+        "url": "/api/Doctor/schedule?date=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/notifications/badge",
+        "status": 200
+      },
+      {
+        "url": "/api/ReassessmentRequests",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "ريض\nملغى\nلم يحضر\nمكتمل / الحضور السابق غير مسجل\nاليوم\nالمكتملة\n١١:٠٠ ص\n١٢:٠٠ م\nكخ\nكريم خالد حسين\nذكر · 01090000074\nالجلسة 6 · غرفة تدريب 4\nPhysicalTherapy · 60 دقيقة\nغادر المريض\nعرض الملاحظات\n١٢:٠٠ م\n٠١:٠٠ م\nمش\nمحمد شفيق جرجس\nذكر · 01090000050\nالجلسة 6 · غرفة تدريب 4\nPhysicalTherapy · 60 دقيقة\nالعلاج جارٍ\n524 دقيقة منقضية\nمتابعة الجلسة\n٠١:٠٠ م\n٠٢:٠٠ م\nشع\nشريف عماد لطفي\nذكر · 01090000098\nالجلسة 6 · غرفة تدريب 4\nPhysicalTherapy · 60 دقيقة\nمجدول\nبانتظار تسجيل حضور المريض بواسطة الاستقبال.\nفتح ملف المريض\n٠٣:٠٠ م\n٠٤:٠٠ م\nأأ\nأبانوب أشرف فؤاد\nذكر · 01090000066\nالجلسة 6 · غرفة تدريب 4\nPhysicalTherapy · 60 دقيقة\nمجدول\nبانتظار تسجيل حضور المريض بواسطة الاستقبال.\nفتح ملف المريض\n٠٤:٠٠ م\n٠٥:٠٠ م\nكن\nكريم نبيل عادل\nذكر · 01090000114\nالجلسة 6 · غرفة تدريب 4\nPhysicalTherapy · 60 دقيقة\nمجدول\nبانتظار تسجيل حضور المريض بواسطة الاستقبال.\nفتح ملف المريض\n٠٧:٠٠ م\n٠٨:٠٠ م\nشع\nشريف عاطف سمير\nذكر · 01090000058\nالجلسة 6 · غرفة تدريب 4\nPhysicalTherapy · 60 دقيقة\nمجدول\nبانتظار تسجيل حضور المريض بواسطة الاستقبال.\nفتح ملف المريض\nقيد العلاج (1)\nمش\nمحمد شفيق جرجس\n\nغرفة تدريب 4 · الجلسة 6\n\nالعلاج جارٍ\n524 دقيقة منقضية\n\n ١٢:٠٠ م – ٠١:٠٠ م\n\nمتابعة الجلسة\nالقادمة (4)\nشع\nشريف عماد لطفي\n\nغرفة تدريب 4 · الجلسة 6\n\nمجدول\nبانتظار تسجيل حضور المريض بواسطة الاستقبال.\n\n ٠١:٠٠ م – ٠٢:٠٠ م\n\nفتح ملف المريض\nأأ\nأبانوب أشرف فؤاد\n\nغرفة تدريب 4 · الجلسة 6\n\nمجدول\nبانتظار تسجيل حضور المريض بواسطة الاستقبال.\n\n ٠٣:٠٠ م – ٠٤:٠٠ م\n\nفتح ملف المريض\nكن\nكريم نبيل عادل\n\nغرفة تدريب 4 · الجلسة 6\n\nمجدول\nبانتظار تسجيل حضور المريض بواسطة الاستقبال.\n\n ٠٤:٠٠ م – ٠٥:٠٠ م\n\nفتح ملف المريض\nشع\nشريف عاطف سمير\n\nغرفة تدريب 4 · الجلسة 6\n\nمجدول\nبانتظار تسجيل حضور المريض بواسطة الاستقبال.\n\n ٠٧:٠٠ م – ٠٨:٠٠ م\n\nفتح ملف المريض\nمكتمل سريرياً (1)\nكخ\nكريم خالد حسين\n\nغرفة تدريب 4 · الجلسة 6\n\nغادر المريض\n\n ١١:٠٠ ص – ١٢:٠٠ م\n\nعرض الملاحظات\nاليوم\nالمراجعات\nالحساب",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-CEO-AR-ceo",
+    "role": "Ceo",
+    "language": "ar",
+    "route": "/ceo",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 0,
+    "businessResponses": [
+      {
+        "url": "/api/clinic-identity",
+        "status": 200
+      },
+      {
+        "url": "/api/notifications/badge",
+        "status": 200
+      },
+      {
+        "url": "/api/ceo/overview?from=2026-12-01&to=2026-12-22",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "Success\nLogged in successfully\nانتقل إلى المحتوى الرئيسي\nنظرة عامة\n٠٨:٤٤:٤٤ م\n٢٢‏/١٢‏/٢٠٢٦\nالقاهرة\nD\nنظرة عامة\nمن\nإلى\nتطبيق\nطباعة\n\nفترة التحصيل · توقيت القاهرة · 2026-12-01 — 2026-12-22\n\nتحصيلات المرضى\n‏٨٨٬٧٧٢٫٧٣ ج.م.‏\nعرض التقرير\nتحصيلات التأمين\n‏٩٬٨٥٨٫٣١ ج.م.‏\nعرض التقرير\nأرصدة المرضى المستحقة\n‏٩٠٬٨٨٣٫٢٤ ج.م.‏\nالأرصدة الحالية\nمستحقات التأمين المكتسبة\n‏٢٣٬١٢٤٫٩٧ ج.م.‏\nالأرصدة الحالية\nالتحصيلات الفعلية حسب يوم القاهرة\nالمرضى\nشركات التأمين\n2026-12-01\n‏٣٬١٤٥٫٨٣ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n2026-12-03\n‏٤٠٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n2026-12-05\n‏١٬٩٤٥٫٨٣ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n2026-12-07\n‏٣٨٬٦٢٦٫٩٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n2026-12-10\n‏١٠٬٤٦٢٫٥٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n2026-12-13\n‏١١٬٢٦٢٫٥٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n2026-12-16\n‏٨٬٦٢٩٫١٧ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n2026-12-19\n‏١٠٬٦٦٢٫٥٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n2026-12-20\n‏٢٠٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n2026-12-22\n‏٣٬٤٣٧٫٥٠ ج.م.‏\n‏٩٬٨٥٨٫٣١ ج.م.‏\nمالية التأمين\nخدمات لم تقدم مطالباتها\n0\nمطالبات غير مسددة\n111\nتغطية الغياب\n0\n\nالتزامات التأمين المخططة: ‏٨٤٬٨٣٣٫٢٥ ج.م.‏\n\nنشاط المواعيد\nالمواعيد المجدولة\n394\nمكتمل سريرياً\n292\nملغي\n9\nلم يحضر\n4\n\nتعتمد أعداد الزيارات على البداية المجدولة والإكمال السريري على توقيت النهاية المسجل.\n\nعرض التقرير\nالإشغال السريري\nالإشغال السريري: 2\nسعة الغرف النشطة: 9\nالسعة المتبقية بالغرف: 7\n\nتستبعد السعة الغرف غير النشطة؛ يتم التحقق من أهلية المعالج عند الحجز أو بدء العلاج.\n\nالأرصدة الحالية محسوبة وقت إنشاء التقرير. وقت الإنشاء: ٢٢ ديسمبر ٢٠٢٦، ٠١:٠٠ م · EGP · Africa/Cairo",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-CEO-AR-ceo-insurance",
+    "role": "Ceo",
+    "language": "ar",
+    "route": "/ceo/insurance",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 3,
+    "businessResponses": [
+      {
+        "url": "/api/Billing/filter-options",
+        "status": 200
+      },
+      {
+        "url": "/api/Finance/insurance/companies?page=1&pageSize=20&dateBasis=Invoice",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "Success\nLogged in successfully\nانتقل إلى المحتوى الرئيسي\nمالية التأمين\n٠٨:٤٤:٤٥ م\n٢٢‏/١٢‏/٢٠٢٦\nالقاهرة\nD\nمالية التأمين\nشركات التأمين\nإدارة الشركات\nبحث الشركات\nالفلاتر\nتطبيق\nالجلسات المنفذة\n211\nمستحقات التأمين المكتسبة\n‏٤٦٬٢٤٩٫٩٤ ج.م.‏\nالمطالبات المقدمة\n‏٤٦٬٢٤٩٫٩٤ ج.م.‏\nتحصيلات التأمين الفعلية\n‏٢٣٬١٢٤٫٩٧ ج.م.‏\nرصيد التأمين المتبقي\n‏٢٣٬١٢٤٫٩٧ ج.م.‏\nحسابات الشركات\n3 شركات\n211 فواتير خدمات منفذة\nشا\nشركة النيل للتأمين التجريبي\n‏٤٦٬٢٤٩٫٩٤ ج.م.‏\n‏٢٣٬١٢٤٫٩٧ ج.م.‏\n‏٢٣٬١٢٤٫٩٧ ج.م.‏\nفتح الحساب\nشا\nشركة الأمان للتأمين التجريبي\n‏٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\nفتح الحساب\nشا\nشركة الدلتا للرعاية التجريبية\n‏٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\n‏٠٫٠٠ ج.م.‏\nفتح الحساب\nعرض 1–3 من 3 شركات\nصفوف لكل صفحة\n10\n20\n25\n50\n1",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-INSURANCE-ACCOUNT-AR",
+    "status": "PASS",
+    "detail": "Opened actual insurer account and its service-month view from the real company list."
+  },
+  {
+    "id": "BROWSER-CEO-AR-ceo-insurance-companies",
+    "role": "Ceo",
+    "language": "ar",
+    "route": "/ceo/insurance/companies",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 3,
+    "businessResponses": [
+      {
+        "url": "/api/InsuranceCompanies/Search",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "انتقل إلى المحتوى الرئيسي\nشركات التأمين\n٠٨:٤٤:٤٧ م\n٢٢‏/١٢‏/٢٠٢٦\nالقاهرة\nD\nشركات التأمين\nشركات التأمين\nمالية التأمين\nإضافة شركة\n\nالإيقاف يمنع الاختيار الجديد مع الحفاظ على الاتفاقيات والمطالبات والإيصالات المحفوظة.\n\nبحث\nالفلاتر\nتطبيق\nمسح\nشركات التأمين\n3 سجلات\nش\nشركة الأمان للتأمين التجريبي\n#3\nنشط\n19000\n1\nتعديل\nمالية التأمين\nش\nشركة الدلتا للرعاية التجريبية\n#2\nنشط\n19000\n0\nتعديل\nمالية التأمين\nش\nشركة النيل للتأمين التجريبي\n#1\nنشط\n19000\n40\nتعديل\nمالية التأمين\nعرض 1–3 من 3 سجلات\nصفوف لكل صفحة\n10\n20\n25\n50\n1",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-CEO-AR-ceo-staff",
+    "role": "Ceo",
+    "language": "ar",
+    "route": "/ceo/staff",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 16,
+    "businessResponses": [
+      {
+        "url": "/api/ceo/staff",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "انتقل إلى المحتوى الرئيسي\nالموظفين\n٠٨:٤٤:٤٩ م\n٢٢‏/١٢‏/٢٠٢٦\nالقاهرة\nD\nالموظفين\nالموظفون\nإدارة تغطية الغياب\nإضافة موظف\nبحث\nالدور\nالكل\nمسؤول\nمالك\nطبيب\nأخصائي أول\nاستقبال\nمدير تنفيذي\nالفلاتر\nتطبيق\nمسح\nالموظفون\n16 سجلات\nS\nSuperAdmin\nSuperAdmin\nمسؤول\nنشط\n0\n0\nتعديل\nإيقاف\nأ\nأبانوب شفيق جرجس\ndemo.reception.2\nاستقبال\nنشط\n0\n0\nتعديل\nإيقاف\nأ\nأبانوب هاني شفيق\ndemo.doctor.07\nطبيب\nنشط\n49\n6\nتعديل\nإيقاف\nأ\nأحمد محمد حسن\ndemo.doctor.01\nطبيب\nنشط\n39\n6\nتعديل\nإيقاف\nد\nدينا شريف عادل\ndemo.doctor.04\nطبيب\nنشط\n44\n6\nتعديل\nإيقاف\nس\nسارة مصطفى علي\ndemo.reception.1\nاستقبال\nنشط\n0\n0\nتعديل\nإيقاف\nع\nعمر خالد حسين\ndemo.doctor.05\nطبيب\nنشط\n44\n6\nتعديل\nإيقاف\nك\nكريم عادل يوسف\ndemo.admin\nمسؤول\nنشط\n0\n0\nتعديل\nإيقاف\nم\nمحمود سامح إبراهيم\ndemo.doctor.03\nطبيب\nنشط\n39\n6\nتعديل\nإيقاف\nم\nمريم سمير فؤاد\ndemo.owner\nمالك\nنشط\n0\n0\nتعديل\nإيقاف\nم\nمريم عادل فوزي\ndemo.doctor.02\nطبيب\nنشط\n32\n6\nتعديل\nإيقاف\nم\nمنى عاطف سمير\ndemo.senior.female\nأخصائي أول\nنشط\n3\n6\nتعديل\nإيقاف\nم\nمينا رامي منصور\ndemo.ceo\nمدير تنفيذي\nنشط\n0\n0\nتعديل\nإيقاف\nن\nنور أحمد يوسف\ndemo.doctor.06\nطبيب\nنشط\n45\n6\nتعديل\nإيقاف\nه\nهبة طارق مصطفى\ndemo.doctor.08\nطبيب\nنشط\n44\n6\nتعديل\nإيقاف\nي\nيوسف أشرف فؤاد\ndemo.senior.male\nأخصائي أول\nنشط\n4\n6\nتعديل\nإيقاف\nعرض 1–16 من 16 سجلات\nصفوف لكل صفحة\n10\n20\n25\n50\n1",
+    "horizontalOverflow": false
+  },
+  {
+    "id": "BROWSER-CEO-STAFF-PAGINATION-AR",
+    "status": "PASS",
+    "detail": "Changed real server page size to 10, then opened page 2 with different rows and the accurate remaining staff count."
+  },
+  {
+    "id": "BROWSER-CEO-AR-ceo-reports",
+    "role": "Ceo",
+    "language": "ar",
+    "route": "/ceo/reports",
+    "status": "PASS",
+    "viewport": {
+      "viewport": 390,
+      "document": 390,
+      "direction": "rtl"
+    },
+    "rows": 20,
+    "businessResponses": [
+      {
+        "url": "/api/ceo/reports/patient-collections?to=2026-12-22&from=2026-12-01",
+        "status": 200
+      },
+      {
+        "url": "/api/ceo/report-options",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "textExcerpt": "/visit-pay-346\n#allocation:662\n\tآية شفيق جرجس\t٢٢ ديسمبر ٢٠٢٦، ٠٩:٥٥ ص\tغير متاح\t‏٢٧٥٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\nstart:egyptian-clinic-v3-20261222-20261222/visit-pay-466\n#allocation:663\n\tمريم أشرف فؤاد\t٢٢ ديسمبر ٢٠٢٦، ٠٩:٥٥ ص\tغير متاح\t‏٢٧٥٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-336:338\n#allocation:659\n\tمينا شفيق جرجس\t٢٢ ديسمبر ٢٠٢٦، ٠٨:٥٥ ص\tشركة النيل للتأمين التجريبي #1\t‏٥٠٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\nstart:egyptian-clinic-v3-20261222-20261222/visit-pay-566\n#allocation:660\n\tدينا خالد حسين\t٢٢ ديسمبر ٢٠٢٦، ٠٨:٥٥ ص\tغير متاح\t‏٣٧٥٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-794:856\n#allocation:661\n\tكريم عماد لطفي\t٢٢ ديسمبر ٢٠٢٦، ٠٨:٥٥ ص\tغير متاح\t‏٣٥٠٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\negyptian-clinic-v3-20261222-20261222/assessment-011:0\n#allocation:1\n\tدينا عادل فوزي\t٢٠ ديسمبر ٢٠٢٦، ١١:٠٠ ص\tغير متاح\t‏٢٠٠٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\nstart:egyptian-clinic-v3-20261222-20261222/visit-pay-325\n#allocation:657\n\tنور شفيق جرجس\t١٩ ديسمبر ٢٠٢٦، ٠٧:٥٥ م\tغير متاح\t‏٣٧٥٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\nstart:egyptian-clinic-v3-20261222-20261222/visit-pay-445\n#allocation:658\n\tنهى عاطف سمير\t١٩ ديسمبر ٢٠٢٦، ٠٧:٥٥ م\tغير متاح\t‏٣٧٥٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-315:315\n#allocation:654\n\tأبانوب شفيق جرجس\t١٩ ديسمبر ٢٠٢٦، ٠٦:٥٥ م\tغير متاح\t‏٣٥٠٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-435:451\n#allocation:655\n\tشريف عاطف سمير\t١٩ ديسمبر ٢٠٢٦، ٠٦:٥٥ م\tغير متاح\t‏٣٥٠٫٠٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\ncourse:egyptian-clinic-v3-20261222-20261222/visit-pay-783:843\n#allocation:656\n\tرنا عماد لطفي\t١٩ ديسمبر ٢٠٢٦، ٠٦:٥٥ م\tشركة النيل للتأمين التجريبي #1\t‏١٦٢٫٥٠ ج.م.‏\t‏٠٫٠٠ ج.م.‏\tالتفاصيل\nعرض 1–20 من 348 سجلات\nصفوف لكل صفحة\n10\n20\n25\n50\n1\n…\n18",
+    "horizontalOverflow": false
+  }
+]

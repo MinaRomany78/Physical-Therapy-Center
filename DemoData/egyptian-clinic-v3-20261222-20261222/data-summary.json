@@ -1,0 +1,22 @@
+{
+  "appointment_status_counts": {
+    "Pending": 342,
+    "Completed": 716,
+    "Cancelled": 11,
+    "NoShow": 7,
+    "InProgress": 4
+  },
+  "today_appointments": 56,
+  "first_appointment_utc": "2026-03-29 07:00:00",
+  "last_appointment_utc": "2027-02-20 09:00:00",
+  "reassessment_states": {
+    "Cancelled": 1,
+    "Completed": 7,
+    "InReview": 2,
+    "Requested": 3
+  },
+  "finished_plans": 28,
+  "patient_receipts": "172254.59",
+  "insurer_receipts": "23124.97",
+  "note": "Receipt totals are actual payments; legacy assessment receipts have NULL PayerType. Appointment counts are persisted rows, not page-length estimates."
+}

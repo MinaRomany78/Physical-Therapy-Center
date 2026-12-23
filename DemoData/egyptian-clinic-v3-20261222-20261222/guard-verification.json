@@ -1,0 +1,17 @@
+[
+  {
+    "id": "GUARD-PRODUCTION",
+    "status": "PASS",
+    "detail": "Production rejected before a data directory was created."
+  },
+  {
+    "id": "GUARD-UNMARKED",
+    "status": "PASS",
+    "detail": "An existing unmarked file was refused and remained byte-for-byte unchanged; no marker or schema was added."
+  },
+  {
+    "id": "GUARD-MARKER",
+    "status": "PASS",
+    "detail": "Mismatched marker rejected with the existing file unchanged."
+  }
+]

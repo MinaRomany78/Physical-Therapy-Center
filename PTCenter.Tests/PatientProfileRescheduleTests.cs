@@ -18,6 +18,7 @@ public sealed partial class BookingDatabaseTests
     private DateOnly CairoDate(DateTime value)=>DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(value,DateTimeKind.Utc),TimeZoneInfo.FindSystemTimeZoneById("Africa/Cairo")));
     private async Task<(BookingReceipt Receipt,int Plan)> ProfileBooking(bool insurance=false)
     {
+        clinicClock.Now = Upcoming.AddDays(-1);
         var plan=await PlanAsync(3,insurance);var request=Treatment(plan,3);request.StartsAt=Enumerable.Range(0,3).Select(i=>Upcoming.AddDays(i)).ToList();
         (await db.TreatmentPlans.FindAsync(plan))!.FrequencyPerWeek=3;await db.SaveChangesAsync();
         request.PricingMode="Package";request.Deposit=insurance?60:100;request.PaymentMethod=PaymentMethod.Cash;
@@ -148,6 +149,7 @@ public class ProfileRescheduleHttpTests
         using var host=new BookingTestHost();using var client=host.CreateClient(new(){BaseAddress=new("https://localhost")});await ReceptionAccessFixture.SeedAsync(host);await ReceptionAccessFixture.LoginAsync(client);
         var context=(await client.GetFromJsonAsync<BookingContext>("/api/Bookings/patients/1"))!;
         var start=new DateTimeOffset(DateTime.UtcNow.Date.AddDays(10).AddHours(10),TimeSpan.Zero);
+        host.Clock.Now = start.AddDays(-1);
         var booking=await client.PostAsJsonAsync("/api/Bookings",new BookingRequest{IdempotencyKey=Guid.NewGuid().ToString(),PatientId=1,ClinicianId="access-doctor",RoomId=1,TreatmentPlanId=context.Plans[0].Id,StartsAt=[start],UnitPrice=100});
         Assert.Equal(HttpStatusCode.OK,booking.StatusCode);var id=(await booking.Content.ReadFromJsonAsync<BookingReceipt>())!.Appointments[0].Id;
         var slotsUrl=$"/api/Bookings/appointments/{id}/reschedule-slots?date={start:yyyy-MM-dd}";
