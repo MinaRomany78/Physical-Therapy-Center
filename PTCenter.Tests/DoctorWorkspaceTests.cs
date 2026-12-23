@@ -47,10 +47,12 @@ public sealed partial class BookingDatabaseTests
         Assert.Equal("Doctor.ConcurrentEdit",(await Assert.ThrowsAsync<ClinicalRuleException>(()=>clinical.SaveAsync(id,draft with {ProgressNotes="Stale writer"},"doctor",false,false))).Code);
         var final=draft with {ExpectedVersion=saved.Notes.Version};var ended=await clinical.SaveAsync(id,final,"doctor",false,true);
         Assert.Equal("TreatmentFinished",ended.Visit.State);Assert.NotNull(ended.Visit.TreatmentEndedAt);Assert.Null(ended.Visit.DepartedAt);
+        Assert.Equal(PTCenter.Application.Contracts.Rooms.StatusRoom.Occupied, (await new RoomService(db).GetByIdAsync(1)).Value.Status);
         Assert.Equal(1,ended.Plan.Completed);Assert.Single(await db.TreatmentSessionRecords.ToListAsync());Assert.NotNull((await db.Invoices.SingleAsync()).DeliveredAt);
         Assert.Equal(ended.Notes.Version,(await clinical.SaveAsync(id,final,"doctor",false,true)).Notes.Version);
         Assert.Equal("Doctor.Finalized",(await Assert.ThrowsAsync<ClinicalRuleException>(()=>clinical.SaveAsync(id,final,"doctor",false,false))).Code);
         await service.TransitionAsync(id,AppointmentStatus.Completed);await service.TransitionAsync(id,AppointmentStatus.Completed);
+        Assert.Equal(PTCenter.Application.Contracts.Rooms.StatusRoom.Available, (await new RoomService(db).GetByIdAsync(1)).Value.Status);
         Assert.Equal(1,(await db.TreatmentPlans.SingleAsync()).CompletedSessions);Assert.Equal("Departed",(await clinical.GetAsync(id,"doctor",false)).Visit.State);
     }
     [Fact] public async Task Full_interval_sweep_allows_two_distinct_rooms_and_rejects_third_partial_overlap()

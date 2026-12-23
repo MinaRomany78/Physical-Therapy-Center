@@ -1,12 +1,17 @@
+using System.Linq.Expressions;
 using PTCenter.Domain.Entities;
 using PTCenter.Domain.Entities.Enums;
 namespace PTCenter.Infrastructure.Services;
 
 public static class ClinicalCapacity
 {
-    public static bool Occupied(Appointment a) => a.ActualCheckIn != null && a.ActualCheckOut == null;
+    public static readonly Expression<Func<Appointment, bool>> Occupancy = a =>
+        a.Status == AppointmentStatus.InProgress && a.ActualCheckIn != null && a.ActualCheckOut == null;
+    private static readonly Func<Appointment, bool> IsOccupied = Occupancy.Compile();
+    public static bool Occupied(Appointment a) => IsOccupied(a);
     public static bool Running(Appointment a) => a.TreatmentStartedAt != null && a.TreatmentEndedAt == null;
-    public static bool Live(Appointment a) => a.Status is not (AppointmentStatus.Cancelled or AppointmentStatus.NoShow or AppointmentStatus.Completed);
+    public static bool Live(Appointment a) =>
+        a.Status is AppointmentStatus.Pending or AppointmentStatus.InProgress && a.ActualCheckOut == null;
     public static int Peak(DateTime start, DateTime end, IEnumerable<Appointment> source, bool actual = false)
     {
         var points = source.Where(a => a.StartTime < end && a.EndTime > start || actual && Occupied(a))

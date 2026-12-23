@@ -286,7 +286,10 @@ public sealed partial class BookingDatabaseTests : IAsyncLifetime
         appointment!.StartTime = DateTime.UtcNow.AddHours(-3); appointment.EndTime = DateTime.UtcNow.AddHours(-2);
         await db.SaveChangesAsync();
         Assert.Equal(PTCenter.Application.Contracts.Rooms.StatusRoom.Occupied, (await rooms.GetByIdAsync(1)).Value.Status);
-        Assert.Single((await rooms.GetAvailableAsync(new() { StartsAt = [start] })).Value);
+        var available = Assert.Single((await rooms.GetAvailableAsync(new() { StartsAt = [start] })).Value);
+        Assert.True(available.AvailableForRequestedTimes);
+        Assert.Equal(PTCenter.Application.Contracts.Rooms.StatusRoom.Occupied, available.Status);
+        Assert.Equal(1, available.CurrentLoad);
         Assert.DoesNotContain("RoomConflict", (await service.PreviewAsync(Assessment())).Appointments[0].Conflicts);
         await service.TransitionAsync(appointment.Id, AppointmentStatus.Completed);
         Assert.Equal(PTCenter.Application.Contracts.Rooms.StatusRoom.Available, (await rooms.GetByIdAsync(1)).Value.Status);

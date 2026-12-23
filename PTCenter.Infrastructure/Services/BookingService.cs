@@ -434,14 +434,20 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
         if (!Enum.IsDefined(status)) throw Rule("InvalidStatus", "Invalid appointment status.");
         if (status is AppointmentStatus.Cancelled or AppointmentStatus.NoShow)
             throw Rule("ReasonedActionRequired", "Use the separate cancellation or no-show action with a reason and a stable operation key.", 409);
-        if (appointment.Status == status) return; // A replay cannot stamp new actual times or complete a session twice.
+        if (appointment.Status == status)
+        {
+            if (status == AppointmentStatus.InProgress && !ClinicalCapacity.Occupied(appointment) ||
+                status == AppointmentStatus.Completed && (appointment.ActualCheckIn == null || appointment.ActualCheckOut == null))
+                throw Rule("ClinicalStateReviewRequired", "The visit status and attendance timestamps are inconsistent. Review its history before recording another attendance action.", 409);
+            return; // A replay cannot stamp new actual times or complete a session twice.
+        }
         if (status == AppointmentStatus.InProgress && appointment.Status == AppointmentStatus.Pending)
         {
             if (DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(appointment.StartTime, DateTimeKind.Utc), ClinicTimeZone)) !=
                 DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(CurrentInstant, ClinicTimeZone).DateTime))
                 throw Rule("ArrivalDate", "Arrival is allowed only on the scheduled appointment date in Africa/Cairo.", 409);
             if (appointment.AppointmentType != "Session") await RequireNotAbsentAsync(appointment);
-            if (appointment.TreatmentStartedAt != null || appointment.TreatmentEndedAt != null || appointment.ActualCheckOut != null ||
+            if (appointment.ActualCheckIn != null || appointment.TreatmentStartedAt != null || appointment.TreatmentEndedAt != null || appointment.ActualCheckOut != null ||
                 appointment.TreatmentPlanSession is { Status: not SessionStatus.Pending })
                 throw Rule("ClinicalStateReviewRequired", "This session has existing clinical activity. Review its history instead of reopening it through arrival.", 409);
             var gate = await new CourseFinanceService(db).GateAsync(id);
@@ -450,12 +456,12 @@ public partial class BookingService(ApplicationDbContext db, TimeProvider? clock
             var clinicianId = appointment.DoctorId ?? appointment.SeniorId;
             if (appointment.InsuranceFunded && !(await ContextAsync(appointment.PatientId)).InsuranceApproved)
                 throw Rule("InsuranceApprovalRequired", "Insurance-funded treatment requires current verified approval.", 409);
-            if (await db.Appointments.AnyAsync(a => a.Id != id && a.ActualCheckIn != null && a.ActualCheckOut == null &&
+            if (await db.Appointments.Where(ClinicalCapacity.Occupancy).AnyAsync(a => a.Id != id &&
                 (a.PatientId == appointment.PatientId ||
                 appointment.SeniorId != null && (a.DoctorId == appointment.SeniorId || a.SeniorId == appointment.SeniorId))))
                 throw Rule("ActualOccupancy", "The patient or room is still occupied. Record departure before reusing the room.", 409);
             var roomCapacity = await db.Rooms.Where(r=>r.Id==appointment.RoomId && r.IsActive).Select(r=>r.Capacity).SingleOrDefaultAsync();
-            var roomLoad = await db.Appointments.CountAsync(a=>a.Id!=id && a.RoomId==appointment.RoomId && a.ActualCheckIn!=null && a.ActualCheckOut==null);
+            var roomLoad = await db.Appointments.Where(ClinicalCapacity.Occupancy).CountAsync(a=>a.Id!=id && a.RoomId==appointment.RoomId);
             if(roomCapacity<=roomLoad) throw Rule("ActualOccupancy","The room has no remaining places. Record departure or choose another room before arrival.",409);
             appointment.ActualCheckIn = CurrentUtc;
             if (appointment.TreatmentPlanSession != null) { appointment.TreatmentPlanSession.CheckIn = appointment.ActualCheckIn; appointment.TreatmentPlanSession.Status = SessionStatus.Pending; }

@@ -22,12 +22,11 @@ public class RoomService(ApplicationDbContext context) : IRoomService
         var latest = intervals.Max(slot => slot.End);
         var rooms = await _context.Rooms.AsNoTracking().Where(room => room.IsActive && room.Capacity > 0).OrderBy(room => room.Id).ToListAsync();
         var reservations = await _context.Appointments.AsNoTracking()
-            .Where(a => a.RoomId != null && (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.InProgress) &&
+            .Where(a => a.RoomId != null && a.ActualCheckOut == null && (a.Status == AppointmentStatus.Pending || a.Status == AppointmentStatus.InProgress) &&
                 (a.Status == AppointmentStatus.InProgress && a.ActualCheckOut == null || a.StartTime < latest && a.EndTime > earliest))
             .ToListAsync();
         var available = rooms.Where(room => intervals.All(slot => ClinicalCapacity.Peak(slot.Start,slot.End,reservations.Where(a=>a.RoomId==room.Id)) < room.Capacity));
-        return Result.Success(available.Select(room => new RoomResponse { Id = room.Id, Name = room.Name, Capacity = room.Capacity,
-            IsActive = room.IsActive, Status = StatusRoom.Available, CurrentLoad = 0 }).ToList());
+        return Result.Success(await MapRoomsAsync(available.ToList(), availableForRequestedTimes: true));
     }
 
     public async Task<Result<List<RoomResponse>>> GetAllAsync()
@@ -37,12 +36,7 @@ public class RoomService(ApplicationDbContext context) : IRoomService
             .OrderBy(x => x.Id)
             .ToListAsync();
 
-        var responses = new List<RoomResponse>();
-
-        foreach (var room in rooms)
-            responses.Add(await MapRoomAsync(room));
-
-        return Result.Success(responses);
+        return Result.Success(await MapRoomsAsync(rooms));
     }
 
     public async Task<Result<RoomResponse>> GetByIdAsync(int id)
@@ -95,7 +89,7 @@ public class RoomService(ApplicationDbContext context) : IRoomService
         if (request.Capacity <= 0)
             return Result.Failure<RoomResponse>(RoomErrors.InvalidCapacity);
 
-        var reservations=await _context.Appointments.AsNoTracking().Where(a=>a.RoomId==id && a.Status!=AppointmentStatus.Cancelled && a.Status!=AppointmentStatus.NoShow && a.Status!=AppointmentStatus.Completed && (a.EndTime>DateTime.UtcNow || a.ActualCheckIn!=null && a.ActualCheckOut==null)).ToListAsync();
+        var reservations=await _context.Appointments.AsNoTracking().Where(a=>a.RoomId==id && a.ActualCheckOut==null && (a.Status==AppointmentStatus.Pending || a.Status==AppointmentStatus.InProgress) && (a.EndTime>DateTime.UtcNow || a.Status==AppointmentStatus.InProgress && a.ActualCheckIn!=null)).ToListAsync();
         if(reservations.Count>0 && (ClinicalCapacity.Peak(reservations.Min(a=>a.StartTime),reservations.Max(a=>a.EndTime),reservations)>request.Capacity || reservations.Count(a=>ClinicalCapacity.Occupied(a))>request.Capacity))
             return Result.Failure<RoomResponse>(new("Room.CapacityReserved","Existing reservations or checked-in patients exceed this capacity. Review the appointments before reducing it.",409));
 
@@ -103,10 +97,9 @@ public class RoomService(ApplicationDbContext context) : IRoomService
         {
             var hasFutureAppointments = await _context.Appointments.AnyAsync(x =>
                 x.RoomId == id &&
-                (x.EndTime > DateTime.UtcNow || x.ActualCheckIn!=null && x.ActualCheckOut==null) &&
-                x.Status != AppointmentStatus.Cancelled &&
-                x.Status != AppointmentStatus.Completed &&
-                x.Status != AppointmentStatus.NoShow);
+                x.ActualCheckOut == null &&
+                (x.Status == AppointmentStatus.Pending || x.Status == AppointmentStatus.InProgress) &&
+                (x.EndTime > DateTime.UtcNow || x.Status == AppointmentStatus.InProgress && x.ActualCheckIn != null));
 
             if (hasFutureAppointments)
                 return Result.Failure<RoomResponse>(
@@ -139,10 +132,9 @@ public class RoomService(ApplicationDbContext context) : IRoomService
         {
             var hasFutureAppointments = await _context.Appointments.AnyAsync(x =>
                 x.RoomId == id &&
-                (x.EndTime > DateTime.UtcNow || x.ActualCheckIn!=null && x.ActualCheckOut==null) &&
-                x.Status != AppointmentStatus.Cancelled &&
-                x.Status != AppointmentStatus.Completed &&
-                x.Status != AppointmentStatus.NoShow);
+                x.ActualCheckOut == null &&
+                (x.Status == AppointmentStatus.Pending || x.Status == AppointmentStatus.InProgress) &&
+                (x.EndTime > DateTime.UtcNow || x.Status == AppointmentStatus.InProgress && x.ActualCheckIn != null));
 
             if (hasFutureAppointments)
                 return Result.Failure(RoomErrors.RoomHasFutureAppointments);
@@ -176,17 +168,20 @@ public class RoomService(ApplicationDbContext context) : IRoomService
         return Result.Success();
     }
 
-    private async Task<RoomResponse> MapRoomAsync(Room room)
-    {
-        var now = DateTime.UtcNow;
+    private async Task<RoomResponse> MapRoomAsync(Room room) => (await MapRoomsAsync([room])).Single();
 
+    private async Task<List<RoomResponse>> MapRoomsAsync(List<Room> rooms, bool? availableForRequestedTimes = null)
+    {
+        if (rooms.Count == 0) return [];
+        var roomIds = rooms.Select(room => room.Id).ToArray();
         var currentAppointments = await _context.Appointments
             .AsNoTracking()
-            .Where(x =>
-                x.RoomId == room.Id && x.ActualCheckIn != null && x.ActualCheckOut == null &&
-                x.Status != AppointmentStatus.Cancelled && x.Status != AppointmentStatus.NoShow)
+            .Where(ClinicalCapacity.Occupancy)
+            .Where(x => x.RoomId != null && roomIds.Contains(x.RoomId.Value))
+            .OrderBy(x => x.Id)
             .Select(x => new
             {
+                x.RoomId,
                 x.DoctorId,
                 DoctorName = x.Doctor != null ? x.Doctor.FullName : _context.Users.Where(u=>u.Id==x.SeniorId).Select(u=>u.FullName).FirstOrDefault(),
                 Occupant = new RoomOccupant(x.Id,x.Patient.ApplicationUser.FullName,x.Doctor != null ? x.Doctor.FullName : _context.Users.Where(u=>u.Id==x.SeniorId).Select(u=>u.FullName).FirstOrDefault(),
@@ -194,27 +189,35 @@ public class RoomService(ApplicationDbContext context) : IRoomService
             })
             .ToListAsync();
 
-        var currentLoad = currentAppointments.Count;
+        // Surface inconsistent legacy attendance for review without inventing departure times or changing history.
+        var visitIssues = await _context.Appointments.AsNoTracking()
+            .Where(x => x.RoomId != null && roomIds.Contains(x.RoomId.Value) &&
+                (x.ActualCheckIn != null && x.ActualCheckOut == null && x.Status != AppointmentStatus.InProgress ||
+                 x.Status == AppointmentStatus.InProgress && (x.ActualCheckIn == null || x.ActualCheckOut != null)))
+            .OrderBy(x => x.Id)
+            .Select(x => new { x.RoomId, Issue = new RoomVisitIssue(x.Id, x.Patient.ApplicationUser.FullName, x.Status.ToString(), x.ActualCheckIn, x.ActualCheckOut) })
+            .ToListAsync();
 
-        var status = !room.IsActive
-            ? StatusRoom.Maintenance
-            : currentLoad > 0
-                ? StatusRoom.Occupied
-                : StatusRoom.Available;
-
-        var doctor = currentAppointments.FirstOrDefault();
-
-        return new RoomResponse
+        var appointmentsByRoom = currentAppointments.ToLookup(x => x.RoomId);
+        var issuesByRoom = visitIssues.ToLookup(x => x.RoomId);
+        return rooms.Select(room =>
         {
-            Id = room.Id,
-            Name = room.Name,
-            Capacity = room.Capacity,
-            IsActive = room.IsActive,
-            Status = status,
-            CurrentLoad = currentLoad,
-            DoctorId = doctor?.DoctorId,
-            DoctorName = doctor?.DoctorName,
-            Occupants = currentAppointments.Select(x=>x.Occupant).ToList()
-        };
+            var appointments = appointmentsByRoom[room.Id].ToList();
+            var doctor = appointments.FirstOrDefault();
+            return new RoomResponse
+            {
+                Id = room.Id,
+                Name = room.Name,
+                Capacity = room.Capacity,
+                IsActive = room.IsActive,
+                Status = !room.IsActive ? StatusRoom.Maintenance : appointments.Count > 0 ? StatusRoom.Occupied : StatusRoom.Available,
+                AvailableForRequestedTimes = availableForRequestedTimes,
+                CurrentLoad = appointments.Count,
+                DoctorId = doctor?.DoctorId,
+                DoctorName = doctor?.DoctorName,
+                Occupants = appointments.Select(x => x.Occupant).ToList(),
+                VisitIssues = issuesByRoom[room.Id].Select(x => x.Issue).ToList()
+            };
+        }).ToList();
     }
 }
